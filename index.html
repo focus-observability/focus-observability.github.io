@@ -122,9 +122,13 @@
       <div class="container is-max-desktop content">
         <h2 class="title is-3 section-title">Experiments</h2>
         <p>We evaluate FOCUS on two simulated tasks, <em>Thread Needle</em> and <em>Insert Fork</em>, and four real-robot tasks, <em>Place Pen in Cup</em>, <em>Insert Straw into Cup</em>, <em>Hang Cup</em>, and <em>Fit Tool into Holder</em>. All datasets contain successful demonstrations with varying visibility during task-critical phases.</p>
+        <h3 class="title is-5" id="focus-extra-cameras">Camera Views for FOCUS-extra</h3>
+        <p>The policy uses the <strong>Exterior</strong> and <strong>Wrist</strong> camera views. The <strong>Extra</strong> view is the auxiliary camera input used to estimate FOCUS-extra scores for each task. It provides a separate perspective for assessing information missing from the policy views.</p>
         <figure>
-          <img src="assets/tasks.webp" width="1800" height="883" loading="lazy" alt="Examples of fully and partially observable demonstrations across two simulated and four real-robot tasks.">
-          <figcaption>Fully and partially observable demonstrations. Green and orange outlines indicate whether the task-critical target is clearly visible or obscured in each view. Human annotations are used for evaluation, not as inputs to FOCUS.</figcaption>
+          <a href="assets/camera-views.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution camera views figure">
+            <img src="assets/camera-views.webp" width="3456" height="1440" loading="lazy" alt="Exterior, Wrist, and Extra camera views for six tasks, with fully and partially observable examples. Extra is the auxiliary camera used by FOCUS-extra.">
+          </a>
+          <figcaption>Camera views for all six tasks. Fully and partially observable labels refer to visibility in the policy views; green and orange outlines indicate whether the task-critical target is visible or hidden in each individual view. Human annotations are used for evaluation, not as inputs to FOCUS. <a href="assets/camera-views.webp" target="_blank" rel="noopener noreferrer">View full-resolution image.</a></figcaption>
         </figure>
       </div>
     </section>
