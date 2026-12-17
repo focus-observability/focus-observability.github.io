@@ -8,54 +8,66 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="FOCUS estimates how well a robot’s observations explain demonstrated actions, then selects demonstrations for imitation learning.">
   <title>FOCUS · What Your Policy Cannot See</title>
+  <link rel="preload" href="assets/google-sans.ttf" as="font" type="font/ttf" crossorigin>
   <style>
-    :root { --ink:#202628; --text:#363d40; --quiet:#5e686a; --line:#dfe5e4; --accent:#087369; --serif:Georgia,"Times New Roman",serif; }
+    @font-face { font-family:"Google Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("assets/google-sans.ttf") format("truetype") }
+    :root { --ink:#303034; --text:#38383c; --quiet:#56585e; --line:#e7e7ea; --accent:#2468ac; --sans:"Google Sans",Arial,sans-serif; --serif:Georgia,"Times New Roman",serif }
     * { box-sizing:border-box }
-    html { scroll-padding-top:24px }
-    body { margin:0; color:var(--text); font:16px/1.68 "Helvetica Neue",Helvetica,Arial,sans-serif; background:white; -webkit-font-smoothing:antialiased }
-    main, nav, footer { width:min(944px, 92%); margin:auto }
+    html { scroll-padding-top:12px }
+    body { margin:0; color:var(--text); font:17px/1.65 Arial,Helvetica,sans-serif; background:#fff; -webkit-font-smoothing:antialiased }
+    main, footer { width:min(940px,92%); margin:auto }
     h1,h2,h3,p,figure { margin:0 }
     a { color:var(--accent); text-decoration:none; text-underline-offset:4px }
     a:hover { text-decoration:underline }
     :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
-    nav, .brand, .links, footer { display:flex; align-items:center; justify-content:space-between }
-    nav { padding:19px 0; border-bottom:1px solid var(--line); line-height:1.3 }
-    .brand { gap:9px; color:var(--ink); letter-spacing:.08em; font-size:17px; font-weight:700 }
-    .brand:hover { text-decoration:none }
-    .brand svg { color:var(--accent) }
-    .links { gap:clamp(14px,3vw,34px); font-size:14px }
-    .links a { color:var(--text) }
-    .links a:hover { color:var(--accent) }
-    header { padding:44px 0 32px; text-align:center }
-    h1,h2 { color:var(--ink); font:normal 32px/1.18 var(--serif); letter-spacing:-.025em; text-wrap:balance }
-    h1 { font-size:clamp(34px,4.7vw,44px); letter-spacing:-.035em }
-    h1 span { display:block; margin:6px auto 0; font-size:.68em; letter-spacing:-.022em }
-    .authors { margin-top:17px; color:var(--quiet); font-size:15px }
+    header { padding:38px 0 32px; text-align:center; font-family:var(--sans) }
+    h1,h2 { color:var(--ink); font:500 31px/1.2 var(--sans); letter-spacing:-.025em; text-wrap:balance }
+    .wordmark { display:flex; justify-content:center; align-items:center; gap:12px; font:650 50px/1.1 var(--sans); color:var(--ink); letter-spacing:-.03em }
+    .wordmark svg { width:44px; height:44px }
+    h1 { margin:16px auto 0; font-size:clamp(28px,3vw,34px); font-weight:500; line-height:1.2 }
+    h1 span { display:block; text-wrap:balance }
+    .authors { margin-top:18px; font-size:19px; line-height:1.4; color:#55565b }
+    nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 25px; margin-top:19px; line-height:1.4 }
+    nav a { display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:500 }
+    nav svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
     img { display:block; width:100%; height:auto }
     figure a { display:block; cursor:zoom-in }
-    figcaption, .note { color:var(--quiet); font-size:14px; line-height:1.55 }
-    figcaption { margin:16px auto 0; max-width:740px; text-align:center; text-wrap:balance }
+    figcaption, .note { color:var(--quiet); font-size:15px; line-height:1.55 }
+    figcaption { margin:15px auto 0; max-width:810px; text-align:center; text-wrap:balance }
     figcaption b { color:var(--ink); font-weight:600 }
-    .demo { display:grid; grid-template-columns:1fr 1fr; gap:18px }
-    .scene { position:relative; display:block; overflow:hidden; border-radius:5px; background:#eee }
-    .scene > img:first-child { aspect-ratio:1.7; object-fit:cover; object-position:center 40% }
-    .scene .detail { position:absolute; bottom:5%; left:3%; width:39%; border:3px solid #fff; border-radius:4px; box-shadow:0 2px 6px #0002 }
-    .action { display:flex; gap:7px; align-items:center; justify-content:center; font-size:15px; line-height:1.3; font-weight:500; margin-top:12px; color:var(--accent) }
-    .action.left { color:#aa5305 }
-    .action svg { width:22px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
-    .opening figcaption { max-width:728px; margin:20px auto 0; font-size:17px; color:var(--text); line-height:1.55; text-wrap:balance }
-    .opening figcaption a, .source { display:inline; font-size:14px; cursor:pointer; white-space:nowrap }
-    section { margin-top:48px; padding-top:42px; border-top:1px solid var(--line) }
-    .copy { max-width:720px; margin-inline:auto }
-    h2 { margin-bottom:20px; text-align:center }
+    .source { display:inline; font-size:14px; cursor:pointer; white-space:nowrap }
+    .opening { max-width:864px; margin:auto; font-family:var(--sans) }
+    .matrix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+    [hidden] { display:none!important }
+    .view { position:relative; border-radius:6px; overflow:hidden; background:#eee }
+    .view img { aspect-ratio:1.48; object-fit:cover }
+    .full img { object-position:center top }
+    .view span { position:absolute; bottom:0; inset-inline:0; background:linear-gradient(transparent,#000a); padding:24px 12px 9px; color:#fff; font-weight:500; font-size:15px; line-height:1.3; text-shadow:0 1px 3px #0007 }
+    .view span:before { content:""; display:inline-block; margin:0 7px 2px 0; background:#65e6c2; width:8px; height:8px; border-radius:50% }
+    .partial span:before { background:#ffb15f }
+    .opening figcaption { margin:12px auto 0; font-size:17px; line-height:1.5; color:var(--text); max-width:800px }
+    .controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px }
+    button { padding:0; border:0; color:inherit; font:inherit; cursor:pointer; background:transparent }
+    .arrow { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; color:#50555c }
+    .arrow:hover { background:#f1f3f5 }
+    .arrow svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-width:2 }
+    .dot { padding:10px 5px }
+    .dot:before { content:""; display:block; background:#c9cdd3; border-radius:50%; width:9px; height:9px }
+    .dot[aria-pressed=true]:before { background:var(--accent) }
+    .pages { display:flex }
+    section { margin-top:48px; padding-top:39px; border-top:1px solid var(--line) }
+    .copy { max-width:840px; margin-inline:auto }
+    h2 { margin-bottom:22px; text-align:center }
     p + p { margin-top:14px }
     strong { color:var(--ink); font-weight:600 }
     .copy p { text-wrap:pretty }
-    .paper-figure { margin:28px auto; max-width:870px }
+    .paper-figure { margin:28px auto; max-width:880px }
     .equation { text-align:center; margin:17px auto; font:21px/1.45 var(--serif); color:var(--ink) }
     sub { vertical-align:sub; line-height:0; font-size:72% }
+    .pick { font-family:var(--sans) }
+    footer { display:flex; justify-content:space-between; align-items:center }
     .pick { display:flex; justify-content:center; gap:24px; margin:24px 0 26px }
-    .pick label { font-size:14px; line-height:1.6; padding:4px 1px; cursor:pointer; color:var(--quiet); border-bottom:2px solid transparent }
+    .pick label { font-size:16px; line-height:1.6; padding:4px 1px; cursor:pointer; color:var(--quiet); border-bottom:2px solid transparent }
     .pick input { position:absolute; width:1px; height:1px; opacity:0 }
     .pick input:checked + label { color:var(--accent); border-color:currentColor }
     .pick input:focus-visible + label { outline:2px solid var(--accent); outline-offset:4px }
@@ -72,50 +84,48 @@
     .offline .plot img { transform:translateY(-7.45%) }
     .panel p { margin:22px auto 0 }
     .panel p.note { margin-top:14px }
-    .note { margin:22px auto 0; max-width:720px }
-    .example { display:grid; grid-template-columns:1fr 42%; gap:52px; align-items:center; max-width:860px; margin-inline:auto }
+    .note { margin:22px auto 0; max-width:840px }
+    .example { display:grid; grid-template-columns:1fr 42%; gap:52px; align-items:center; max-width:900px; margin-inline:auto }
     .example h2 { text-align:left; font-size:29px }
     footer { border-top:1px solid var(--line); padding:24px 0 32px; margin-top:48px; gap:14px; color:var(--quiet); font-size:13px }
     @media(max-width:760px) {
-      body { font-size:15.5px; line-height:1.63 }
-      nav { padding:16px 0 }
-      .brand { font-size:15px; gap:6px }
-      .brand svg { width:21px }
-      .links { font-size:13px; gap:16px }
-      header { padding:34px 0 26px }
-      h1 span { max-width:560px; font-size:24px }
-      .authors { margin-top:14px; font-size:14px }
-      .demo { gap:10px }
-      .scene > img:first-child { aspect-ratio:1.48 }
-      .scene .detail { width:38%; border-width:2px }
+      body { font-size:16px; line-height:1.65 }
+      header { padding:28px 0 24px }
+      .wordmark { font-size:41px; gap:9px }
+      .wordmark svg { width:36px; height:36px }
+      h1 { margin-top:12px; font-size:clamp(21px,4.15vw,28px) }
+      h2 { font-size:26px; margin-bottom:16px }
+      .authors { font-size:17px; margin-top:14px }
+      nav { gap:10px 18px; margin-top:14px }
+      nav a { font-size:15px }
+      .matrix { gap:5px }
+      .view img { aspect-ratio:1.15 }
+      .view span { font-size:13px; padding:19px 7px 6px }
       .opening figcaption { font-size:16px }
-      section { margin-top:34px; padding-top:32px }
-      h2 { font-size:28px; margin-bottom:15px }
+      .controls { margin-top:6px }
+      section { margin-top:32px; padding-top:30px }
       .example { display:block }
-      .example h2 { text-align:center; font-size:27px }
+      .example h2 { text-align:center; font-size:26px }
       .example figure { max-width:350px; margin:26px auto 0 }
       .legend { margin-bottom:8px }
-      .pick { gap:18px; margin:20px auto }
+      .pick { gap:16px; margin:20px auto }
       footer { flex-wrap:wrap }
     }
     @media(max-width:580px) {
-      main,nav,footer { width:calc(100% - 36px) }
-      .links { gap:13px }
-      .links a:last-child { display:none }
-      h1 { font-size:clamp(26px,6.9vw,35px) }
-      h1 span { font-size:clamp(21px,4.85vw,24px); line-height:1.25; max-width:350px }
-      .action { margin-top:8px; gap:4px; font-size:13px }
-      .action svg { width:18px }
-      .scene { overflow:visible; background:none }
-      .scene img { border-radius:3px }
-      .scene .detail { position:static; margin-top:4px; width:100%; border:0; box-shadow:none }
-      #results > .copy p { text-align:left; text-wrap:pretty }
-      .opening figcaption { margin-top:16px; font-size:15px; text-align:left; text-wrap:pretty }
-      .demo { gap:8px }
-      figcaption { text-align:left; font-size:13.5px }
-      .pick label { font-size:13px }
-      .pick { gap:14px }
-      .paper-figure { margin-block:21px }
+      main,nav,footer { width:calc(100% - 32px) }
+      h1 span { max-width:315px; margin:auto }
+      nav { width:100%; gap:12px }
+      nav a { font-size:14px; gap:4px }
+      nav svg { display:none }
+      .view img { aspect-ratio:1 }
+      .view span { position:static; display:block; font-size:clamp(10px,2.75vw,13px); line-height:1.4; padding:4px 0; text-align:center; color:#343638; font-weight:500; background:white; text-shadow:none }
+      .view span:before { width:6px; height:6px; margin:0 4px 1px 0; background:#098778 }
+      .partial span:before { background:#dc811a }
+      .opening figcaption { font-size:15px; margin-top:7px }
+      .paper-figure { margin-block:20px }
+      .pick label { font-size:14px }
+      .pick { gap:12px }
+      figcaption { font-size:14px }
       .paired-image { display:block; overflow:hidden }
       .paired-image img { width:200%; max-width:none }
       .paired-image + .paired-image { margin-top:14px }
@@ -139,49 +149,70 @@
       .paired-image { display:block }
       .paired-image + .paired-image,.plot-hint,.mobile-key { display:none }
     }
-    @media(max-width:420px) {
-      .links { gap:11px; font-size:12.5px }
-      .links a:nth-child(3) { display:none }
-      .pick label { font-size:12.5px }
-    }
   </style>
 </head>
 <body id="top">
-  <nav aria-label="Paper sections">
-    <a class="brand" href="#top">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="12" cy="12" r="4" fill="currentColor"/>
-      </svg>FOCUS
-    </a>
-    <div class="links">
-      <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#analysis">Analysis</a>
-    </div>
-  </nav>
   <main>
     <header>
+      <div class="wordmark">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <g stroke-width="3.8" stroke-linecap="round">
+            <path d="M4 15V9a5 5 0 015-5h6M33 4h6a5 5 0 015 5v6" stroke="#008f80"/>
+            <path d="M4 33v6a5 5 0 005 5h6M33 44h6a5 5 0 005-5v-6" stroke="#e49236"/>
+          </g>
+          <circle cx="24" cy="24" r="12.5" fill="#008f80"/>
+          <path d="M11.5 24a12.5 12.5 0 0025 0" fill="#e49236"/>
+          <circle cx="24" cy="24" r="6.7" fill="white"/>
+        </svg>FOCUS
+      </div>
       <h1>What Your Policy Cannot See:<span>Robot Data Curation via Observability Estimation</span></h1>
       <p class="authors">Anonymous authors</p>
+      <nav aria-label="Paper sections">
+        <a href="#abstract"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Abstract</a>
+        <a href="#method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Method</a>
+        <a href="#experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/></svg>Experiments</a>
+        <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>Results</a>
+      </nav>
     </header>
-    <figure class="opening">
-      <div class="demo">
-        <div>
-          <a class="scene" href="assets/adjust-right-detail.webp" target="_blank" rel="noopener" aria-label="Enlarge the rightward correction">
-            <img src="assets/adjust-right.webp" width="808" height="548" alt="Robot holding a hex key near the yellow holder" fetchpriority="high">
-            <img class="detail" src="assets/adjust-right-detail.webp" width="808" height="472" alt="The key needs to move right to reach the opening.">
-          </a>
-          <span class="action">Adjust right <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19m-6-6 6 6-6 6"/></svg></span>
-        </div>
-        <div>
-          <a class="scene" href="assets/adjust-left-detail.webp" target="_blank" rel="noopener" aria-label="Enlarge the leftward correction">
-            <img src="assets/adjust-left.webp" width="808" height="548" alt="Robot holding the same tool on the other side of the opening" fetchpriority="high">
-            <img class="detail" src="assets/adjust-left-detail.webp" width="808" height="472" alt="The key needs to move left to reach the opening.">
-          </a>
-          <span class="action left"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M22 8H3m6-6-6 6 6 6"/></svg> Adjust left</span>
-        </div>
+    <figure class="opening" aria-label="Compare wrist camera observations">
+      <div class="matrix" >
+        <a class="view full" href="assets/pen-full.webp" target="_blank" rel="noopener" title="Place Pen in Cup"><img src="assets/pen-full.webp" width="600" height="600" alt="Place Pen in Cup wrist view"><span>Cup opening visible</span></a>
+        <a class="view full" href="assets/cup-full.webp" target="_blank" rel="noopener" title="Hang Cup"><img src="assets/cup-full.webp" width="600" height="600" alt="Hang Cup wrist view"><span>Handle visible</span></a>
+        <a class="view full" href="assets/tool-full.webp" target="_blank" rel="noopener" title="Insert Tool into Holder"><img src="assets/tool-full.webp" width="600" height="600" alt="Insert Tool into Holder wrist view"><span>Hole visible</span></a>
+        <a class="view partial" href="assets/pen-partial.webp" target="_blank" rel="noopener" title="Place Pen in Cup"><img src="assets/pen-partial.webp" width="600" height="600" alt="Place Pen in Cup wrist view"><span>Cup opening hidden</span></a>
+        <a class="view partial" href="assets/cup-partial.webp" target="_blank" rel="noopener" title="Hang Cup"><img src="assets/cup-partial.webp" width="600" height="600" alt="Hang Cup wrist view"><span>Handle hidden</span></a>
+        <a class="view partial" href="assets/tool-partial.webp" target="_blank" rel="noopener" title="Insert Tool into Holder"><img src="assets/tool-partial.webp" width="600" height="600" alt="Insert Tool into Holder wrist view"><span>Hole hidden</span></a>
       </div>
-      <figcaption>The two camera views look almost identical, yet the robot needs to move in opposite directions. <strong>FOCUS</strong> selects demonstrations where the policy can see which way to move. <a href="assets/tool-insertion.webp" target="_blank" rel="noopener">Fig. 1 ↗</a></figcaption>
+      <div class="matrix" hidden>
+        <a class="view full" href="assets/needle-full.webp" target="_blank" rel="noopener" title="Thread Needle"><img src="assets/needle-full.webp" width="600" height="600" alt="Thread Needle wrist view"><span>Ring visible</span></a>
+        <a class="view full" href="assets/fork-full.webp" target="_blank" rel="noopener" title="Insert Fork on Holder"><img src="assets/fork-full.webp" width="600" height="600" alt="Insert Fork on Holder wrist view"><span>Slot visible</span></a>
+        <a class="view full" href="assets/ethernet-full.webp" target="_blank" rel="noopener" title="Plug in Ethernet Cable"><img src="assets/ethernet-full.webp" width="600" height="600" alt="Plug in Ethernet Cable wrist view"><span>Port visible</span></a>
+        <a class="view partial" href="assets/needle-partial.webp" target="_blank" rel="noopener" title="Thread Needle"><img src="assets/needle-partial.webp" width="600" height="600" alt="Thread Needle wrist view"><span>Ring hidden</span></a>
+        <a class="view partial" href="assets/fork-partial.webp" target="_blank" rel="noopener" title="Insert Fork on Holder"><img src="assets/fork-partial.webp" width="600" height="600" alt="Insert Fork on Holder wrist view"><span>Slot hidden</span></a>
+        <a class="view partial" href="assets/ethernet-partial.webp" target="_blank" rel="noopener" title="Plug in Ethernet Cable"><img src="assets/ethernet-partial.webp" width="600" height="600" alt="Plug in Ethernet Cable wrist view"><span>Port hidden</span></a>
+      </div>
+      <div class="controls" role="group" aria-label="Demonstration groups">
+        <button class="arrow" aria-label="Previous examples"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
+        <div class="pages">
+          <button class="dot" aria-pressed="true" aria-label="Pen, cup and tool examples"></button>
+          <button class="dot" aria-pressed="false" aria-label="Needle, fork and Ethernet examples"></button>
+        </div>
+        <button class="arrow" aria-label="Next examples"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+      </div>
+      <figcaption>Both rows show successful demonstrations. Only the top row clearly shows the target. <strong>FOCUS</strong> ranks demonstrations by how well the policy’s observations explain the action.</figcaption>
     </figure>
+    <script>
+      const groups = document.querySelectorAll('.matrix')
+      const dots = document.querySelectorAll('.dot')
+      function choose(index) {
+        groups.forEach((group,i) => {
+          group.hidden = i !== index
+          dots[i].setAttribute('aria-pressed',String(i === index))
+        })
+      }
+      dots.forEach((dot,i) => dot.addEventListener('click',()=>choose(i)))
+      document.querySelectorAll('.arrow').forEach(button => button.addEventListener('click',()=>choose(groups[0].hidden ? 0 : 1)))
+    </script>
     <section id="abstract">
       <div class="copy">
         <h2>Abstract</h2>
@@ -192,7 +223,7 @@
     </section>
     <section id="method">
       <div class="copy">
-        <h2>How FOCUS measures observability</h2>
+        <h2>How FOCUS Works</h2>
         <p>Can an extra observation help explain the demonstrator’s action? We fit two models to the same demonstrations. One predicts the action from the current observation. The other also receives an auxiliary observation.</p>
       </div>
       <figure class="paper-figure">
@@ -206,12 +237,12 @@
         <p>At each time step, FOCUS scores the observation using the negative KL divergence between the two action distributions. The expected score equals the negative conditional mutual information.</p>
         <div class="equation" aria-label="The expected step score equals negative conditional mutual information">𝔼[<i>s</i><sub>t</sub>] = −<i>I</i>(<i>A</i>; <i>O</i><sub>aux</sub> | <i>O</i>)</div>
         <p><strong>FOCUS-extra</strong> uses a second exterior camera. <strong>FOCUS-history</strong> uses an earlier observation from the same demonstration. Both can reveal information missing from the current view. A detail that neither observation captures goes undetected.</p>
-        <p>We average the scores across all time steps in a demonstration and keep the highest-scoring demonstrations for policy training.</p>
+        <p>We average the scores across all time steps in a demonstration and keep the highest-scoring demonstrations for policy training. <a href="assets/tool-insertion.webp" target="_blank" rel="noopener">See the tool insertion example in Figure 1 ↗</a></p>
       </div>
     </section>
     <section id="experiments">
       <div class="copy">
-        <h2 id="focus-extra-cameras">What the cameras capture</h2>
+        <h2 id="focus-extra-cameras">Camera Views Across Six Tasks</h2>
         <p>All six tasks use successful demonstrations. We label each demonstration according to whether the exterior and wrist cameras clearly show the target during the critical interaction. For example, the Ethernet plug can hide the port just as the robot needs to align them.</p>
       </div>
       <div class="pick" role="group" aria-label="Compare camera views">
@@ -239,7 +270,7 @@
     </section>
     <section id="results">
       <div class="copy">
-        <h2>Results across six tasks</h2>
+        <h2>Experimental Results</h2>
         <p>At 60% retention, FOCUS-extra improves average success by <strong>17.2 percentage points</strong> and FOCUS-history by <strong>23.8 percentage points</strong> over full-dataset training.</p>
       </div>
       <div class="pick" role="group" aria-label="Compare evaluation metrics">
@@ -276,7 +307,7 @@
     <section id="analysis">
       <div class="example">
         <div>
-          <h2>Observability during tool insertion</h2>
+          <h2>Observability During Tool Insertion</h2>
           <p>As the gripper closes, the wrist camera can lose sight of the target. The scores fall in both demonstrations around the grasp.</p>
           <p>During alignment, the opening becomes visible in one demonstration and stays hidden in the other. The scores separate at this point. FOCUS responds both to brief occlusions and to missing information at a critical step.</p>
         </div>
