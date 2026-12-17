@@ -45,18 +45,20 @@
     .paired figure, .content .paired figure { margin: 0; }
     .paired p { line-height: 1.6; }
     .content figure + p { margin-top: 20px; }
-    .content .cameras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
-    .content .cameras figure { margin: 0; }
-    .content .cameras figcaption { margin-top: 6px; }
     .content h3.title { margin: 32px 0 12px; font-size: 20px; scroll-margin-top: 24px; }
     figure a { display: block; cursor: zoom-in; }
-    .history { background: #f7f7f7; }
-    .history figure { align-self: center; }
-    .method-figure { max-width: 434px; justify-self: center; }
+    #analysis { background: #f7f7f7; }
+    .content .view-switch { margin: 20px 0 0; text-align: center; }
+    .view-switch label { display: inline-block; padding: 6px 13px; cursor: pointer; font-size: 15px; color: #555; border-bottom: 2px solid #ddd; }
+    .view-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .view-switch input:focus-visible + label { outline: 2px solid #2674a6; }
+    .view-switch input:checked + label { font-weight: 600; color: #086e62; border-color: #098c7e; }
+    .view-switch figure { display: none; }
+    #policy:checked ~ .policy, #aux:checked ~ .aux { display: block; }
+    @media (max-width: 480px) { .view-switch label { font-size: 13px; padding: 7px 6px; } }
     @media (max-width: 800px) {
       .paired { grid-template-columns: 1fr; gap: 24px; }
       .content .paired figure { max-width: 480px; margin: auto; }
-      .content .cameras { grid-template-columns: repeat(3, 1fr); }
     }
     .footer { padding: 32px 0; margin-top: 28px; background: #fafafa; text-align: center; color: #666; font-size: 13px; }
     .footer p { margin: 0 0 8px; }
@@ -70,7 +72,6 @@
       .section { padding: 26px 0; }
       .abstract { text-align: left; }
       .equation { font-size: 18px; }
-      .content .cameras { grid-template-columns: repeat(2, 1fr); }
       .publication-links .button { padding: 0 11px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -100,10 +101,10 @@
     <section class="hero teaser">
       <div class="container is-max-desktop">
         <div class="hero-body">
-          <p class="tldr">A tool can sit just to the left or right of a hole. When the hole is hidden, the two situations look alike, yet the robot must move in opposite directions. <strong>FOCUS</strong> selects demonstrations that show the policy which way to move.</p>
+          <p class="tldr">When a tool hides the hole beneath it, the robot may see nearly identical images whether it needs to move left or right. <strong>FOCUS</strong> ranks demonstrations by how well the policy’s observations explain the demonstrator’s actions.</p>
           <figure>
-          <a href="assets/insertion.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/insertion.webp" width="2700" height="884" fetchpriority="high" alt="Two tool positions require opposite corrections. FOCUS ranks demonstrations by how clearly the policy observations explain the action.">
+          <a href="assets/tool-insertion.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/tool-insertion.webp" width="2700" height="1009" fetchpriority="high" alt="Similar camera views require opposite corrections during tool insertion. FOCUS keeps demonstrations where the observations explain the action.">
           </a>
           
         </figure>
@@ -113,108 +114,78 @@
     <section class="section abstract-section" id="abstract">
       <div class="container is-max-desktop content">
         <h2 class="title is-3 section-title has-text-centered">Abstract</h2>
-        <div class="abstract"><p>Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action beyond what is contained in the policy observation. We instantiate this idea using conditional mutual information between the auxiliary observation and actions given policy observations. We use the resulting observability scores to rank demonstrations, filter those with low observability, and train imitation learning policies on the retained data. Empirically, our scores generally rank demonstrations in agreement with human observability judgments across two simulated and three real-robot manipulation tasks. FOCUS improves success rates by an average of 25.2 percentage points over full-dataset training at 60% retention.</p></div>
+        <div class="abstract"><p>Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action beyond what is contained in the policy observation. We instantiate this idea using conditional mutual information between the auxiliary observation and actions given policy observations. We use the resulting observability scores to rank demonstrations, filter those with low observability, and train imitation learning policies on the retained data. Empirically, our scores generally rank demonstrations in agreement with human observability judgments across two simulated and four real-robot manipulation tasks. FOCUS improves success rates by an average of 17.2 (FOCUS-extra) and 23.8 (FOCUS-history) percentage points over full-dataset training at 60% retention.</p></div>
       </div>
     </section>
     <section class="section" id="method">
       <div class="container is-max-desktop content">
-        <div class="paired">
-          <div>
-            <h2 class="title is-3 section-title">Method</h2>
-            <p>How much does an extra observation change the predicted action? FOCUS fits two models to the same demonstrations. One predicts the action from the current observation. The other also sees an auxiliary observation.</p>
-            <p>At each step, we score the observation by the negative KL divergence between these two action distributions. The expected score is the negative conditional mutual information.</p>
-            <div class="equation" aria-label="Expected step score equals negative conditional mutual information">𝔼[<i>s</i><sub>t</sub>] = −<i>I</i>(<i>A</i>; <i>O</i><sub>aux</sub> | <i>O</i>)</div>
-            <p>If the extra view reveals the cup opening and changes the predicted action, the score falls. We average scores across all steps in each demonstration and keep the highest-scoring demonstrations for training.</p>
-          </div>
-          <figure class="method-figure">
-          <a href="assets/scoring.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/scoring.webp" width="1580" height="1821" loading="lazy" alt="With the cup opening visible, the two action distributions agree. When it is occluded, the extra view shifts the predicted action.">
+        <h2 class="title is-3 section-title">Quantifying Observability</h2>
+        <p>How much does an extra observation change the predicted action? FOCUS fits two models to the same demonstrations. One predicts the action from the current observation. The other also receives an auxiliary observation.</p>
+        <figure>
+          <a href="assets/action-predictions.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/action-predictions.webp" width="2520" height="964" loading="lazy" alt="When the cup opening is visible, the two predicted action distributions agree. When it is hidden, the extra view changes the prediction.">
           </a>
-          
+          <figcaption>A small change in the predicted action distribution gives a high score. A large change suggests that the original observation is missing information.</figcaption>
         </figure>
-        </div>
+        <p>At each time step, FOCUS scores the observation by the negative KL divergence between the two action distributions. In expectation, this score equals the negative conditional mutual information.</p>
+        <div class="equation" aria-label="Expected step score equals negative conditional mutual information">𝔼[<i>s</i><sub>t</sub>] = −<i>I</i>(<i>A</i>; <i>O</i><sub>aux</sub> | <i>O</i>)</div>
+        <p><strong>FOCUS-extra</strong> uses a second exterior camera. <strong>FOCUS-history</strong> uses an earlier observation from the same demonstration. Either can reveal information missing from the current view, but neither can detect a detail that both observations miss.</p>
+        <p>We average the scores over all time steps in each demonstration, rank the demonstrations and retain the highest-scoring ones for policy training.</p>
       </div>
     </section>
     <section class="section" id="experiments">
       <div class="container is-max-desktop content">
-        <div class="paired">
-          <div>
-            <h2 class="title is-3 section-title">Experiments</h2>
-            <p>We collect successful demonstrations for two simulated tasks in robosuite and three real-world tasks with a Franka Panda. The same action can be easy or difficult to explain depending on what the cameras capture.</p>
-            <p>Each pair shows the exterior and wrist cameras. The left pair shows a fully observable demonstration and the right pair shows a partially observable one. Teal outlines mark views that contain the target. Orange outlines mark views that miss it.</p>
-            <p>In <em>Hang Cup</em>, for example, the exterior camera shows the cup, but the wrist camera can miss the handle. The policy then has little information about how to align the handle with the peg.</p>
-            <p>Human annotators judge visibility during the critical part of each demonstration. We use these labels to evaluate rankings and build a human-curated reference set. FOCUS computes its scores without labels.</p>
-          </div>
-          <figure>
-          <a href="assets/observability.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/observability.webp" width="1500" height="2355" loading="lazy" alt="Exterior and wrist views for all five tasks. In the partially observable examples, the needle ring, fork slot, cup opening, cup handle or holder hole is hard to see.">
+        <h2 class="title is-3 section-title">Experiments</h2>
+        <p>We evaluate FOCUS on two simulated tasks in robosuite (<em>Thread Needle</em> and <em>Insert Fork on Holder</em>) and four tasks on a Franka Panda (<em>Place Pen in Cup</em>, <em>Hang Cup</em>, <em>Insert Tool into Holder</em> and <em>Plug in Ethernet Cable</em>).</p>
+        <h3 class="title is-5" id="focus-extra-cameras">Camera Views and Observability</h3>
+        <p>All demonstrations succeed. We label each one according to whether the policy’s exterior and wrist cameras clearly show the target during the critical interaction. In the Ethernet task, for example, the plug can hide the port just as the robot needs to align them.</p>
+        <div class="view-switch" role="group" aria-label="Compare camera views">
+          <input type="radio" id="policy" name="views"><label for="policy">Policy views</label>
+          <input type="radio" id="aux" name="views" checked><label for="aux">Policy views + extra camera</label>
+          <figure class="policy">
+          <a href="assets/policy-views.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/policy-views.webp" width="2600" height="1482" loading="lazy" alt="Exterior and wrist views of fully and partially observable demonstrations for six tasks, including plugging in an Ethernet cable.">
           </a>
-          
+          <figcaption>Each pair shows the exterior and wrist views. Teal indicates that the target is in view. Orange indicates that it is out of view.</figcaption>
+        </figure>
+          <figure class="aux">
+          <a href="assets/auxiliary-views.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/auxiliary-views.webp" width="2820" height="1373" loading="lazy" alt="For each of six tasks, an additional exterior camera shows the target in the partially observable example.">
+          </a>
+          <figcaption>The last column of each group shows the extra camera for the partially observable example. FOCUS-extra uses this view for scoring only.</figcaption>
         </figure>
         </div>
-        <h3 class="title is-5" id="focus-extra-cameras">Camera Views for FOCUS-extra</h3>
-        <p>The policy receives an exterior view, a wrist view, robot state and a language instruction. <strong>FOCUS-extra</strong> uses the second exterior camera shown below to score demonstrations. The policy never sees this view.</p>
-        <div class="cameras">
-          <figure>
-          <a href="assets/extra-needle.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/extra-needle.webp" width="357" height="357" loading="lazy" alt="Auxiliary exterior view for Thread Needle">
-          </a>
-          <figcaption>Thread Needle</figcaption>
-        </figure>
-<figure>
-          <a href="assets/extra-fork.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/extra-fork.webp" width="357" height="357" loading="lazy" alt="Auxiliary exterior view for Insert Fork on Holder">
-          </a>
-          <figcaption>Insert Fork on Holder</figcaption>
-        </figure>
-<figure>
-          <a href="assets/extra-pen.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/extra-pen.webp" width="357" height="357" loading="lazy" alt="Auxiliary exterior view for Place Pen in Cup">
-          </a>
-          <figcaption>Place Pen in Cup</figcaption>
-        </figure>
-<figure>
-          <a href="assets/extra-cup.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/extra-cup.webp" width="357" height="357" loading="lazy" alt="Auxiliary exterior view for Hang Cup">
-          </a>
-          <figcaption>Hang Cup</figcaption>
-        </figure>
-<figure>
-          <a href="assets/extra-tool.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/extra-tool.webp" width="357" height="357" loading="lazy" alt="Auxiliary exterior view for Insert Tool into Holder">
-          </a>
-          <figcaption>Insert Tool into Holder</figcaption>
-        </figure>
-        </div>
+        <p>We fine-tune π<sub>0.5</sub> with LoRA on the retained demonstrations. The policy receives the exterior and wrist images, robot state and a language instruction, and predicts 16-step action chunks. FOCUS selects demonstrations without human labels.</p>
       </div>
     </section>
     <section class="section" id="results">
       <div class="container is-max-desktop content">
-        <h2 class="title is-3 section-title">Policy Learning Results</h2>
-        <p>With <strong>60% of demonstrations retained</strong>, π<sub>0.5</sub> policies fine-tuned on FOCUS-extra selections improve success by an average of <strong>25.2 percentage points</strong> over training on the full dataset. They also outperform equally sized random subsets on all five tasks.</p>
+        <h2 class="title is-3 section-title">Results Across Six Tasks</h2>
+        <p>At <strong>60% retention</strong>, average success across the six tasks improves by <strong>17.2 percentage points with FOCUS-extra</strong> and <strong>23.8 percentage points with FOCUS-history</strong> compared with training on the full dataset.</p>
         <figure>
-          <a href="assets/five-tasks.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/five-tasks.webp" width="3100" height="1260" loading="lazy" alt="Offline observability and closed-loop policy success on five tasks. At 40% filtered, FOCUS-extra beats both full-data training and matched random subsets on each task.">
+          <a href="assets/six-tasks.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/six-tasks.webp" width="3024" height="2750" loading="lazy" alt="Human-rated observability and policy success for FOCUS-extra, FOCUS-history and baselines on two simulated and four real-robot tasks.">
           </a>
-          <figcaption>The horizontal axis shows the fraction removed. Filtering 40% leaves 60% for training. Shading in the top row shows variation across three density-model seeds.</figcaption>
+          <figcaption>The horizontal axis shows the fraction of demonstrations removed. A value of 0.4 means that 60% remain for training. Shading shows the standard error across three density-model seeds.</figcaption>
         </figure>
-        <p><strong>Offline ranking.</strong> The top row shows the mean human label among retained demonstrations (1 for partially observable, 2 for fully observable). FOCUS-extra tracks human selection closely on pen and tool insertion. Agreement is weaker when even the extra camera struggles to resolve the needle ring or the cup handle.</p>
-        <p><strong>Closed-loop success.</strong> The bottom row shows one policy training run per condition, evaluated over 100 rollouts per simulated task and 20 per real-robot task. Removing 60% instead of 40% improves success on Place Pen in Cup but reduces it on the other four tasks.</p>
+        <p><strong>Offline ranking.</strong> Panel (a) shows the mean human label among retained demonstrations (1 for partially observable, 2 for fully observable). History helps identify poorly observed Ethernet demonstrations, while the extra camera aligns more closely with human judgments on tool insertion.</p>
+        <p><strong>Closed-loop success.</strong> In panel (b), at 60% retention, FOCUS-history reaches 55% success on Plug in Ethernet Cable, compared with 15% for FOCUS-extra and full-data training. On Thread Needle, FOCUS-extra falls below full-data training at the same retention ratio.</p>
+        <p>We train one policy per condition and evaluate it over 100 rollouts on Thread Needle, 200 on Insert Fork on Holder and 20 per real-robot task. These rollouts measure performance for each trained policy. They do not measure variation across independent training runs.</p>
       </div>
     </section>
-    <section class="section history" id="analysis">
+    <section class="section" id="analysis">
       <div class="container is-max-desktop content">
         <div class="paired">
           <div>
-            <h2 class="title is-3 section-title">Using Observation History</h2>
-            <p>When the fork blocks the slot, an earlier frame may still show its position. <strong>FOCUS-history</strong> uses a single past observation as the auxiliary input, so it needs no extra camera.</p>
-            <p>On <em>Insert Fork on Holder</em>, both variants outperform full-dataset training at all three filtering ratios. FOCUS-history falls below random selection at 40% filtered. We have evaluated this variant on fork insertion only.</p>
+            <h2 class="title is-3 section-title">What Does the Score Capture?</h2>
+            <p>During tool insertion, the wrist camera can lose sight of the target as the gripper closes. Both demonstrations receive lower scores around the grasp.</p>
+            <p>During alignment, the opening becomes visible in one demonstration but remains hidden in the other. The scores separate at this point. The example illustrates how the score responds to both brief occlusions and missing information at a critical step.</p>
           </div>
           <figure>
-          <a href="assets/history.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
-            <img src="assets/history.webp" width="1800" height="1003" loading="lazy" alt="On fork insertion, history and an extra camera give similar rankings up to 50% filtered. Policy success with history varies more across filtering ratios.">
+          <a href="assets/alignment.webp" target="_blank" rel="noopener noreferrer" title="View full resolution">
+            <img src="assets/alignment.webp" width="1270" height="1458" loading="lazy" alt="Wrist images and illustrative scores for grasping and aligning a tool in fully and partially observable demonstrations.">
           </a>
-          
+          <figcaption>Arrows connect wrist images to their corresponding time steps. The score curves are illustrative.</figcaption>
         </figure>
         </div>
       </div>
