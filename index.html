@@ -514,17 +514,33 @@
     .bar-legend{gap:5px 24px;flex-wrap:wrap;font-weight:500;font-size:15px;margin:0 0 18px}
     .bar-legend span{gap:6px}
     .bar-legend span:before{content:"";background:var(--bar);width:12px;height:12px;border-radius:2px}
-    .task-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin:9px 0 18px}
-    .task-plot h4{font-size:18px;font-weight:560;line-height:1.3;margin:0 0 27px}
+    .bar-legend .baseline-key:before{background:none;border-top:2px dashed #52627a;width:20px;height:0;border-radius:0}
+    .task-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 36px;margin:9px 0 28px}
+    .task-plot h4{font-size:18px;font-weight:560;line-height:1.3;margin:0 0 4px}
+    .task-gains{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--sub);margin-bottom:30px;font-variant-numeric:tabular-nums}
+    .task-gains span{white-space:nowrap}
+    .task-gains b{color:var(--extra-ink);font-weight:630}
+    .task-gains .m3 b{color:var(--focus-ink)}
     .bar-area{position:relative;display:flex;align-items:end;justify-content:space-evenly;height:clamp(148px,14vw,178px);margin:0 4px 0 39px;font-variant-numeric:tabular-nums}
     .tick,.reference{position:absolute;width:100%;left:0;border-top:1px solid #e0e5eb;pointer-events:none}
     .tick:first-child{border-color:#abb6c4}
     .tick span{position:absolute;right:calc(100% + 6px);transform:translateY(-52%);font-size:12px;color:var(--sub)}
-    .reference{border-top:1px dashed #52627a;z-index:1}
-    .bar-area .bar{width:12%;height:var(--h);border-radius:4px 4px 0 0;position:relative;background:var(--bar);transition:height .4s cubic-bezier(.22,.73,.26,1);cursor:pointer;scroll-margin-top:200px}
+    .reference{bottom:var(--base);border-top:1.5px dashed #52627a;z-index:1}
+    @property --endpoint{syntax:"<percentage>";inherits:false;initial-value:0%}
+    .bar-area .bar{
+      --endpoint:var(--end);
+      position:relative;width:12%;bottom:min(var(--base),var(--endpoint));
+      height:calc(max(var(--endpoint),var(--base)) - min(var(--endpoint),var(--base)));
+      background:var(--bar);border-radius:3px 3px 0 0;cursor:pointer;scroll-margin-top:200px
+    }
+    .bar-area .bar[data-direction=down]{border-radius:0 0 3px 3px}
     .bar-area .bar:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:24px}
-    .bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:15px;line-height:1.36;font-weight:580;background:#fffffff2;padding:0 2px;border-radius:3px;z-index:2}
-    .bar:is(:hover,:focus){outline:2px solid #344044;outline-offset:1px}
+    .bar b{left:50%;transform:translateX(-50%);position:absolute;bottom:100%;font-size:15px;line-height:1.36;font-weight:580;background:#fffffff2;padding:0 2px;border-radius:3px;z-index:2}
+    .bar[data-direction=down] b{top:100%;bottom:auto}
+    .bar[data-direction=down]:before{top:0;bottom:auto}
+    .bar[data-direction=equal]{box-shadow:0 0 0 1.5px var(--bar);z-index:1}
+    .bar[data-direction=equal] b{bottom:2px}
+    .bar:is(:hover,:focus){outline:2px solid #344044;outline-offset:1px;z-index:3}
     .bar:is(:hover,:focus):after{content:attr(data-tip);position:absolute;bottom:calc(100% + 24px);width:122px;left:50%;transform:translateX(-50%);background:#233236;color:white;padding:7px 4px;border-radius:6px;z-index:3;white-space:pre;text-align:center;font:500 14px/1.4 var(--sans)}
     .bar.m0:after{margin-left:34px}
     .bar:last-child:after{margin-left:-36px}
@@ -540,8 +556,9 @@
       .bar-legend{font-size:13px;gap:4px 13px}
       .bar-legend span{gap:4px}
       .bar-legend span:before{width:10px;height:10px}
-      .task-plots{gap:21px 13px}
-      .task-plot h4{display:grid;align-items:center;text-wrap:balance;font-size:14px;height:36px;line-height:1.2;margin-bottom:21px}
+      .task-plots{gap:30px 13px}
+      .task-gains{font-size:12px;gap:2px 9px;margin-bottom:23px}
+      .task-plot h4{display:grid;align-items:center;text-wrap:balance;font-size:14px;height:36px;line-height:1.2;margin-bottom:3px}
       .bar-area{height:130px;margin:0 0 0 31px}
       .bar b{font-size:12px;padding:0 1px}
       .tick span{font-size:10px;right:calc(100% + 3px)}
@@ -576,10 +593,10 @@
       .bar-area .bar:nth-last-child(4){--lag:60ms}
       .bar-area .bar:nth-last-child(5){--lag:40ms}
       .bar-area .bar:nth-last-child(6){--lag:20ms}
-      .bar-area .bar{transition-delay:var(--lag,0ms)}
+      .bar-area .bar{transition:--endpoint .4s ease-out var(--lag,0ms)}
       .mean-row b,.mean-row strong,.bar b{transition:opacity .16s ease calc(.21s + var(--lag,0ms))}
       .waiting .mean-track i{transform:scaleX(0)}
-      .bar-area.waiting .bar{height:0}
+      .bar-area.waiting .bar{--endpoint:var(--base);box-shadow:none}
       .waiting .mean-row b,.waiting .mean-row strong,.waiting .bar b{opacity:0}
       .waiting .mean-track i,.waiting .mean-row b,.waiting .mean-row strong,.bar-area.waiting .bar,.waiting .bar b{transition:none}
     }
@@ -987,65 +1004,77 @@
         </div>
       </figure></div>
       <figure class="breakdown">
-        <div class="bar-legend"><span class="m0">All data</span><span class="m4">Random</span><span class="m1">DemInf</span><span class="m6">QoQ</span><span class="m5">Human-curated</span><span class="m2">FOCUS-extra</span><span class="m3">FOCUS-history</span></div>
+        <div class="bar-legend"><span class="baseline-key">All data</span><span class="m4">Random</span><span class="m1">DemInf</span><span class="m6">QoQ</span><span class="m5">Human-curated</span><span class="m2">FOCUS-extra</span><span class="m3">FOCUS-history</span></div>
         <div class="task-plots" id="task-plots"><div class="task-plot" role="group" aria-label="Place Pen in Cup">
-            <h4>Place Pen in Cup</h4><div class="bar-area" data-base="35">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:35%"></div><div class="bar m0" data-v40="35" data-v60="35" data-v80="35" data-method="All data" style="--h:35%"
-              tabindex="0" role="img" aria-label="All data, 35% success"><b>35</b></div><div class="bar m4" data-v40="15" data-v60="20" data-v80="30" data-method="Random" style="--h:20%"
-              tabindex="0" role="img" aria-label="Random, 20% success"><b>20</b></div><div class="bar m1" data-v40="30" data-v60="35" data-v80="65" data-method="DemInf" style="--h:35%"
-              tabindex="0" role="img" aria-label="DemInf, 35% success"><b>35</b></div><div class="bar m5" data-v40="100" data-v60="70" data-v80="35" data-method="Human-curated" style="--h:70%"
-              tabindex="0" role="img" aria-label="Human-curated, 70% success"><b>70</b></div><div class="bar m2" data-v40="90" data-v60="85" data-v80="40" data-method="FOCUS-extra" style="--h:85%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 85% success"><b>85</b></div><div class="bar m3" data-v40="75" data-v60="80" data-v80="45" data-method="FOCUS-history" style="--h:80%"
+            <h4>Place Pen in Cup</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>+50 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+45 pp</b></span></div>
+            <div class="bar-area" data-base="35" data-low="10" data-high="100" style="--base:27.777778%">
+            <div class="tick" style="bottom:0.000000%"><span>10%</span></div><div class="tick" style="bottom:33.333333%"><span>40%</span></div><div class="tick" style="bottom:66.666667%"><span>70%</span></div><div class="tick" style="bottom:100.000000%"><span>100%</span></div><div class="reference"></div><div class="bar m0" data-v40="35" data-v60="35" data-v80="35" data-method="All data" style="--end:27.777778%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 35% success"><b>35</b></div><div class="bar m4" data-v40="15" data-v60="20" data-v80="30" data-method="Random" style="--end:11.111111%" data-direction="down"
+              tabindex="0" role="img" aria-label="Random, 20% success"><b>20</b></div><div class="bar m1" data-v40="30" data-v60="35" data-v80="65" data-method="DemInf" style="--end:27.777778%" data-direction="equal"
+              tabindex="0" role="img" aria-label="DemInf, 35% success"><b>35</b></div><div class="bar m5" data-v40="100" data-v60="70" data-v80="35" data-method="Human-curated" style="--end:66.666667%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 70% success"><b>70</b></div><div class="bar m2" data-v40="90" data-v60="85" data-v80="40" data-method="FOCUS-extra" style="--end:83.333333%" data-direction="up"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 85% success"><b>85</b></div><div class="bar m3" data-v40="75" data-v60="80" data-v80="45" data-method="FOCUS-history" style="--end:77.777778%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 80% success"><b>80</b></div></div>
           </div><div class="task-plot" role="group" aria-label="Insert Tool into Holder">
-            <h4>Insert Tool into Holder</h4><div class="bar-area" data-base="60">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:60%"></div><div class="bar m0" data-v40="60" data-v60="60" data-v80="60" data-method="All data" style="--h:60%"
-              tabindex="0" role="img" aria-label="All data, 60% success"><b>60</b></div><div class="bar m4" data-v40="65" data-v60="50" data-v80="55" data-method="Random" style="--h:50%"
-              tabindex="0" role="img" aria-label="Random, 50% success"><b>50</b></div><div class="bar m1" data-v40="80" data-v60="65" data-v80="70" data-method="DemInf" style="--h:65%"
-              tabindex="0" role="img" aria-label="DemInf, 65% success"><b>65</b></div><div class="bar m5" data-v40="90" data-v60="85" data-v80="80" data-method="Human-curated" style="--h:85%"
-              tabindex="0" role="img" aria-label="Human-curated, 85% success"><b>85</b></div><div class="bar m2" data-v40="75" data-v60="90" data-v80="80" data-method="FOCUS-extra" style="--h:90%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 90% success"><b>90</b></div><div class="bar m3" data-v40="65" data-v60="80" data-v80="75" data-method="FOCUS-history" style="--h:80%"
+            <h4>Insert Tool into Holder</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>+30 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+20 pp</b></span></div>
+            <div class="bar-area" data-base="60" data-low="50" data-high="90" style="--base:25.000000%">
+            <div class="tick" style="bottom:0.000000%"><span>50%</span></div><div class="tick" style="bottom:25.000000%"><span>60%</span></div><div class="tick" style="bottom:50.000000%"><span>70%</span></div><div class="tick" style="bottom:75.000000%"><span>80%</span></div><div class="tick" style="bottom:100.000000%"><span>90%</span></div><div class="reference"></div><div class="bar m0" data-v40="60" data-v60="60" data-v80="60" data-method="All data" style="--end:25.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 60% success"><b>60</b></div><div class="bar m4" data-v40="65" data-v60="50" data-v80="55" data-method="Random" style="--end:0.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="Random, 50% success"><b>50</b></div><div class="bar m1" data-v40="80" data-v60="65" data-v80="70" data-method="DemInf" style="--end:37.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="DemInf, 65% success"><b>65</b></div><div class="bar m5" data-v40="90" data-v60="85" data-v80="80" data-method="Human-curated" style="--end:87.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 85% success"><b>85</b></div><div class="bar m2" data-v40="75" data-v60="90" data-v80="80" data-method="FOCUS-extra" style="--end:100.000000%" data-direction="up"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 90% success"><b>90</b></div><div class="bar m3" data-v40="65" data-v60="80" data-v80="75" data-method="FOCUS-history" style="--end:75.000000%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 80% success"><b>80</b></div></div>
           </div><div class="task-plot" role="group" aria-label="Plug in Ethernet Cable">
-            <h4>Plug in Ethernet Cable</h4><div class="bar-area" data-base="15">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:15%"></div><div class="bar m0" data-v40="15" data-v60="15" data-v80="15" data-method="All data" style="--h:15%"
-              tabindex="0" role="img" aria-label="All data, 15% success"><b>15</b></div><div class="bar m4" data-v40="0" data-v60="5" data-v80="0" data-method="Random" style="--h:5%"
-              tabindex="0" role="img" aria-label="Random, 5% success"><b>5</b></div><div class="bar m1" data-v40="20" data-v60="10" data-v80="5" data-method="DemInf" style="--h:10%"
-              tabindex="0" role="img" aria-label="DemInf, 10% success"><b>10</b></div><div class="bar m5" data-v40="25" data-v60="40" data-v80="50" data-method="Human-curated" style="--h:40%"
-              tabindex="0" role="img" aria-label="Human-curated, 40% success"><b>40</b></div><div class="bar m2" data-v40="15" data-v60="15" data-v80="10" data-method="FOCUS-extra" style="--h:15%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 15% success"><b>15</b></div><div class="bar m3" data-v40="20" data-v60="55" data-v80="40" data-method="FOCUS-history" style="--h:55%"
+            <h4>Plug in Ethernet Cable</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>0 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+40 pp</b></span></div>
+            <div class="bar-area" data-base="15" data-low="0" data-high="60" style="--base:25.000000%">
+            <div class="tick" style="bottom:0.000000%"><span>0%</span></div><div class="tick" style="bottom:33.333333%"><span>20%</span></div><div class="tick" style="bottom:66.666667%"><span>40%</span></div><div class="tick" style="bottom:100.000000%"><span>60%</span></div><div class="reference"></div><div class="bar m0" data-v40="15" data-v60="15" data-v80="15" data-method="All data" style="--end:25.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 15% success"><b>15</b></div><div class="bar m4" data-v40="0" data-v60="5" data-v80="0" data-method="Random" style="--end:8.333333%" data-direction="down"
+              tabindex="0" role="img" aria-label="Random, 5% success"><b>5</b></div><div class="bar m1" data-v40="20" data-v60="10" data-v80="5" data-method="DemInf" style="--end:16.666667%" data-direction="down"
+              tabindex="0" role="img" aria-label="DemInf, 10% success"><b>10</b></div><div class="bar m5" data-v40="25" data-v60="40" data-v80="50" data-method="Human-curated" style="--end:66.666667%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 40% success"><b>40</b></div><div class="bar m2" data-v40="15" data-v60="15" data-v80="10" data-method="FOCUS-extra" style="--end:25.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 15% success"><b>15</b></div><div class="bar m3" data-v40="20" data-v60="55" data-v80="40" data-method="FOCUS-history" style="--end:91.666667%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 55% success"><b>55</b></div></div>
           </div><div class="task-plot" role="group" aria-label="Hang Cup">
-            <h4>Hang Cup</h4><div class="bar-area" data-base="60">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:60%"></div><div class="bar m0" data-v40="60" data-v60="60" data-v80="60" data-method="All data" style="--h:60%"
-              tabindex="0" role="img" aria-label="All data, 60% success"><b>60</b></div><div class="bar m4" data-v40="55" data-v60="55" data-v80="55" data-method="Random" style="--h:55%"
-              tabindex="0" role="img" aria-label="Random, 55% success"><b>55</b></div><div class="bar m1" data-v40="70" data-v60="60" data-v80="60" data-method="DemInf" style="--h:60%"
-              tabindex="0" role="img" aria-label="DemInf, 60% success"><b>60</b></div><div class="bar m5" data-v40="85" data-v60="75" data-v80="75" data-method="Human-curated" style="--h:75%"
-              tabindex="0" role="img" aria-label="Human-curated, 75% success"><b>75</b></div><div class="bar m2" data-v40="50" data-v60="65" data-v80="55" data-method="FOCUS-extra" style="--h:65%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 65% success"><b>65</b></div><div class="bar m3" data-v40="55" data-v60="65" data-v80="60" data-method="FOCUS-history" style="--h:65%"
+            <h4>Hang Cup</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>+5 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+5 pp</b></span></div>
+            <div class="bar-area" data-base="60" data-low="50" data-high="90" style="--base:25.000000%">
+            <div class="tick" style="bottom:0.000000%"><span>50%</span></div><div class="tick" style="bottom:25.000000%"><span>60%</span></div><div class="tick" style="bottom:50.000000%"><span>70%</span></div><div class="tick" style="bottom:75.000000%"><span>80%</span></div><div class="tick" style="bottom:100.000000%"><span>90%</span></div><div class="reference"></div><div class="bar m0" data-v40="60" data-v60="60" data-v80="60" data-method="All data" style="--end:25.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 60% success"><b>60</b></div><div class="bar m4" data-v40="55" data-v60="55" data-v80="55" data-method="Random" style="--end:12.500000%" data-direction="down"
+              tabindex="0" role="img" aria-label="Random, 55% success"><b>55</b></div><div class="bar m1" data-v40="70" data-v60="60" data-v80="60" data-method="DemInf" style="--end:25.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="DemInf, 60% success"><b>60</b></div><div class="bar m5" data-v40="85" data-v60="75" data-v80="75" data-method="Human-curated" style="--end:62.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 75% success"><b>75</b></div><div class="bar m2" data-v40="50" data-v60="65" data-v80="55" data-method="FOCUS-extra" style="--end:37.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 65% success"><b>65</b></div><div class="bar m3" data-v40="55" data-v60="65" data-v80="60" data-method="FOCUS-history" style="--end:37.500000%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 65% success"><b>65</b></div></div>
           </div><div class="task-plot" role="group" aria-label="Insert Fork">
-            <h4>Insert Fork</h4><div class="bar-area" data-base="49">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:49%"></div><div class="bar m0" data-v40="49" data-v60="49" data-v80="49" data-method="All data" style="--h:49%"
-              tabindex="0" role="img" aria-label="All data, 49% success"><b>49</b></div><div class="bar m4" data-v40="51" data-v60="62" data-v80="35" data-method="Random" style="--h:62%"
-              tabindex="0" role="img" aria-label="Random, 62% success"><b>62</b></div><div class="bar m1" data-v40="69" data-v60="60" data-v80="48" data-method="DemInf" style="--h:60%"
-              tabindex="0" role="img" aria-label="DemInf, 60% success"><b>60</b></div><div class="bar m6" data-v40="54" data-v60="40" data-v80="48" data-method="QoQ" style="--h:40%"
-              tabindex="0" role="img" aria-label="QoQ, 40% success"><b>40</b></div><div class="bar m5" data-v40="84" data-v60="75" data-v80="74" data-method="Human-curated" style="--h:75%"
-              tabindex="0" role="img" aria-label="Human-curated, 75% success"><b>75</b></div><div class="bar m2" data-v40="98" data-v60="82" data-v80="72" data-method="FOCUS-extra" style="--h:82%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 82% success"><b>82</b></div><div class="bar m3" data-v40="81" data-v60="78" data-v80="70" data-method="FOCUS-history" style="--h:78%"
+            <h4>Insert Fork</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>+33 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+29 pp</b></span></div>
+            <div class="bar-area" data-base="49" data-low="20" data-high="100" style="--base:36.250000%">
+            <div class="tick" style="bottom:0.000000%"><span>20%</span></div><div class="tick" style="bottom:25.000000%"><span>40%</span></div><div class="tick" style="bottom:50.000000%"><span>60%</span></div><div class="tick" style="bottom:75.000000%"><span>80%</span></div><div class="tick" style="bottom:100.000000%"><span>100%</span></div><div class="reference"></div><div class="bar m0" data-v40="49" data-v60="49" data-v80="49" data-method="All data" style="--end:36.250000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 49% success"><b>49</b></div><div class="bar m4" data-v40="51" data-v60="62" data-v80="35" data-method="Random" style="--end:52.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="Random, 62% success"><b>62</b></div><div class="bar m1" data-v40="69" data-v60="60" data-v80="48" data-method="DemInf" style="--end:50.000000%" data-direction="up"
+              tabindex="0" role="img" aria-label="DemInf, 60% success"><b>60</b></div><div class="bar m6" data-v40="54" data-v60="40" data-v80="48" data-method="QoQ" style="--end:25.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="QoQ, 40% success"><b>40</b></div><div class="bar m5" data-v40="84" data-v60="75" data-v80="74" data-method="Human-curated" style="--end:68.750000%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 75% success"><b>75</b></div><div class="bar m2" data-v40="98" data-v60="82" data-v80="72" data-method="FOCUS-extra" style="--end:77.500000%" data-direction="up"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 82% success"><b>82</b></div><div class="bar m3" data-v40="81" data-v60="78" data-v80="70" data-method="FOCUS-history" style="--end:72.500000%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 78% success"><b>78</b></div></div>
           </div><div class="task-plot" role="group" aria-label="Thread Needle">
-            <h4>Thread Needle</h4><div class="bar-area" data-base="50">
-            <div class="tick" style="bottom:0%"><span>0%</span></div><div class="tick" style="bottom:50%"><span>50%</span></div><div class="tick" style="bottom:100%"><span>100%</span></div><div class="reference" style="bottom:50%"></div><div class="bar m0" data-v40="50" data-v60="50" data-v80="50" data-method="All data" style="--h:50%"
-              tabindex="0" role="img" aria-label="All data, 50% success"><b>50</b></div><div class="bar m4" data-v40="27" data-v60="26" data-v80="40" data-method="Random" style="--h:26%"
-              tabindex="0" role="img" aria-label="Random, 26% success"><b>26</b></div><div class="bar m1" data-v40="23" data-v60="30" data-v80="49" data-method="DemInf" style="--h:30%"
-              tabindex="0" role="img" aria-label="DemInf, 30% success"><b>30</b></div><div class="bar m6" data-v40="27" data-v60="34" data-v80="35" data-method="QoQ" style="--h:34%"
-              tabindex="0" role="img" aria-label="QoQ, 34% success"><b>34</b></div><div class="bar m5" data-v40="62" data-v60="53" data-v80="57" data-method="Human-curated" style="--h:53%"
-              tabindex="0" role="img" aria-label="Human-curated, 53% success"><b>53</b></div><div class="bar m2" data-v40="56" data-v60="35" data-v80="33" data-method="FOCUS-extra" style="--h:35%"
-              tabindex="0" role="img" aria-label="FOCUS-extra, 35% success"><b>35</b></div><div class="bar m3" data-v40="36" data-v60="54" data-v80="46" data-method="FOCUS-history" style="--h:54%"
+            <h4>Thread Needle</h4>
+            <div class="task-gains" aria-label="Change from all data"><span class="m2" data-gain="FOCUS-extra">FOCUS-extra <b>−15 pp</b></span><span class="m3" data-gain="FOCUS-history">FOCUS-history <b>+4 pp</b></span></div>
+            <div class="bar-area" data-base="50" data-low="20" data-high="70" style="--base:60.000000%">
+            <div class="tick" style="bottom:0.000000%"><span>20%</span></div><div class="tick" style="bottom:20.000000%"><span>30%</span></div><div class="tick" style="bottom:40.000000%"><span>40%</span></div><div class="tick" style="bottom:60.000000%"><span>50%</span></div><div class="tick" style="bottom:80.000000%"><span>60%</span></div><div class="tick" style="bottom:100.000000%"><span>70%</span></div><div class="reference"></div><div class="bar m0" data-v40="50" data-v60="50" data-v80="50" data-method="All data" style="--end:60.000000%" data-direction="equal"
+              tabindex="0" role="img" aria-label="All data, 50% success"><b>50</b></div><div class="bar m4" data-v40="27" data-v60="26" data-v80="40" data-method="Random" style="--end:12.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="Random, 26% success"><b>26</b></div><div class="bar m1" data-v40="23" data-v60="30" data-v80="49" data-method="DemInf" style="--end:20.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="DemInf, 30% success"><b>30</b></div><div class="bar m6" data-v40="27" data-v60="34" data-v80="35" data-method="QoQ" style="--end:28.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="QoQ, 34% success"><b>34</b></div><div class="bar m5" data-v40="62" data-v60="53" data-v80="57" data-method="Human-curated" style="--end:66.000000%" data-direction="up"
+              tabindex="0" role="img" aria-label="Human-curated, 53% success"><b>53</b></div><div class="bar m2" data-v40="56" data-v60="35" data-v80="33" data-method="FOCUS-extra" style="--end:30.000000%" data-direction="down"
+              tabindex="0" role="img" aria-label="FOCUS-extra, 35% success"><b>35</b></div><div class="bar m3" data-v40="36" data-v60="54" data-v80="46" data-method="FOCUS-history" style="--end:68.000000%" data-direction="up"
               tabindex="0" role="img" aria-label="FOCUS-history, 54% success"><b>54</b></div></div>
           </div></div>
-        <figcaption>The dashed line marks the success rate with all training data. We evaluated QoQ only in simulation.</figcaption>
+        <figcaption>Bar labels show success rates. Gains are in percentage points (pp) relative to All data. Scales vary by task. QoQ was evaluated only in simulation.</figcaption>
       </figure>
       </section>
       <section id="ranking">
@@ -1806,11 +1835,16 @@ function showRetention(rate){
     }
   }
   for(const area of $$('.bar-area')){
+    const low=Number(area.dataset.low), span=Number(area.dataset.high)-low
+    const plot=area.closest('.task-plot')
     for(const bar of area.querySelectorAll('.bar')){
       const value = Number(bar.dataset['v'+rate])
       const diff = value - Number(area.dataset.base)
       const change = bar.dataset.method==='All data' ? 'baseline' : (diff>0?'+':'')+diff+' pp'
-      bar.style.setProperty('--h',value+'%')
+      bar.style.setProperty('--end',100*(value-low)/span+'%')
+      bar.dataset.direction=diff<0?'down':diff>0?'up':'equal'
+      const label=plot.querySelector('[data-gain="'+bar.dataset.method+'"] b')
+      if(label)label.textContent=change.replace('-','−')
       bar.querySelector('b').textContent=value
       bar.dataset.tip=bar.dataset.method+'\n'+value+'% ('+change+')'
       bar.setAttribute('aria-label',bar.dataset.method+', '+value+'% success, '+change)
