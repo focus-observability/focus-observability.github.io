@@ -201,6 +201,39 @@
 
     #method-animation .scene{min-height:max(75cqw,245px)}
     @media(max-width:600px){#method-animation .scene{min-height:max(80cqw,245px)}}
+    .takeaway{font-size:17px;max-width:810px;text-wrap:balance;margin:24px auto 0}
+    .takeaway strong{display:block;font-size:1.22em;letter-spacing:-.02em;margin-bottom:5px}
+    .takeaway a{font-weight:600;text-decoration:none;white-space:nowrap}
+    .inserts{position:relative}
+    .guess{position:absolute;inset:53% 0 0;display:flex;justify-content:center;align-content:center;gap:6px;flex-wrap:wrap}
+    .guess p{width:100%;font-weight:550;margin-bottom:6px}
+    .guess button,.pair-actions button,#copy-citation{font-size:14px;color:var(--teal);border:1px solid #bbd4cd;border-radius:20px;background:white;padding:7px 13px}
+    .guess button:hover,.pair-actions button:hover,#copy-citation:hover{background:#edf7f4}
+    .answer{min-height:3em;font-size:.91em;color:var(--sub);text-wrap:balance;max-width:95%;margin:5px auto 0}
+    #pane-1-0{align-content:center}
+    #walkthrough .scene{min-height:84cqw}
+    #method h2:not(:first-child){margin-top:36px}
+    .contrast,.history{display:grid;gap:5%;grid-template-columns:1fr 1fr;align-items:start;margin:18px 0}
+    .contrast>div{border-top:2px solid #93bdb5;padding-top:12px}
+    .contrast>div+div{border-color:#daa881}
+    .contrast h3{font-size:20px}
+    .contrast p,.history p{font-size:16px;margin:6px 0 9px}
+    .contrast b{font-size:15px;color:var(--teal);font-weight:560}
+    .contrast div+div b{color:var(--rust)}
+    .history{grid-template-columns:1fr 35%;align-items:center;padding:16px 0 0;margin-top:22px;border-top:1px solid var(--line)}
+    .history figcaption{color:var(--ink);margin:0}
+    .history-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;font-size:14px;font-weight:530;max-width:328px;margin:auto}
+    .history-pair .photo{color:var(--teal);--mark:1;aspect-ratio:1;margin-bottom:6px}
+    .history-pair img{border-radius:4px}
+    @media(max-width:820px){
+      .history{grid-template-columns:1fr;gap:6px}
+      .history-pair{width:100%}
+      .contrast{grid-template-columns:1fr;gap:14px}
+      .takeaway{font-size:15px}
+      .guess button{padding:7px 10px;font-size:13px}
+      .guess p{margin-bottom:0}
+      #walkthrough .scene{min-height:max(86cqw,268px)}
+    }
     .comparison h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:21px}
     .comparison small{font-size:14px;letter-spacing:0;color:var(--sub);font-weight:420}
     .example-set h4{gap:9px;margin-bottom:6px}
@@ -365,6 +398,52 @@
       .waiting .mean-row b,.waiting .mean-row strong,.waiting .bar b{opacity:0}
       .waiting .mean-track i,.waiting .mean-row b,.waiting .mean-row strong,.bar-area.waiting .bar,.waiting .bar b{transition:none}
     }
+    .protocol{margin-bottom:18px;font-size:16px;color:var(--sub)}
+    #exceptions{margin-top:16px}
+    #ranking{--history:#008071;--extra:#d47927;--deminf:#8c80ae}
+    #ranking .chart-heading{margin-top:22px}
+    .choose{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub)}
+    .choose select{font:500 16px var(--sans);padding:6px 26px 6px 9px;max-width:85%;color:var(--ink);background:white;border:1px solid #becdca;border-radius:6px}
+    .ranking{display:grid;align-items:center;grid-template-columns:57fr 36fr;gap:7%;margin:16px 0}
+    .ranking svg{display:block;width:100%;fill:var(--sub);font-size:13px;text-anchor:middle;font-variant-numeric:tabular-nums}
+    .ranking path{stroke:var(--line)}
+    .ranking .cut{stroke:var(--sub);stroke-dasharray:2 3}
+    .ranking polyline{fill:none;stroke:var(--bar);stroke-width:2.4;stroke-linejoin:round}
+    .ranking polyline.m0{stroke-dasharray:5 4;stroke-width:1.6}
+    .ranking circle{stroke:white;stroke-width:1.3;fill:var(--bar)}
+    .ranking figcaption{color:var(--ink);margin:0}
+    .ranking h4{margin:0 0 8px;font-size:18px;letter-spacing:-.02em}
+    .ranking figcaption [data-cut]>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
+    .ranking span:before{content:"";display:inline-block;width:18px;vertical-align:middle;border-top:3px solid var(--bar);margin-right:8px}
+    .ranking .m0:before{border-top-style:dashed}
+    .pair-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+    .pair-actions{display:flex;gap:8px}
+    .pair-actions button{font-size:13px;padding:5px 12px}
+    .pair-actions [aria-pressed=true]{background:var(--teal);color:white}
+    .example-set h4{flex-wrap:wrap;row-gap:0}
+    .wrist-only .example-set video{aspect-ratio:1;max-width:300px;object-fit:cover;object-position:center;margin:auto}
+    .wrist-only .views span:not(:nth-child(2)){visibility:hidden}
+    .wrist-only h4{justify-content:center}
+    .wrist-only .transport{max-width:320px;margin:auto}
+    #citation{position:relative}
+    #copy-citation{position:absolute;top:0;right:0}
+    #citation pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;padding:16px 20px;background:#f4f8f7;border-radius:4px}
+    @media(max-width:820px){
+      .ranking{grid-template-columns:1fr;gap:16px}
+      .ranking h4{font-size:16px}
+      .ranking figcaption [data-cut]>div{padding:4px 0}
+      .ranking svg{font-size:14px}
+      .wrist-only{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .wrist-only .transport time,.wrist-only h4 span{display:none}
+      .wrist-only .transport{display:flex;gap:2px}
+      .wrist-only .transport input{flex:1;width:0;min-width:0}
+      .wrist-only .example-set strong{font-size:13px;text-align:center}
+      #citation pre{font-size:12px;padding:12px}
+    }
+    @media(max-width:480px){
+      .ranking svg{font-size:16px}
+      .ranking svg text[text-anchor=start]{transform:translateY(-1px)}
+    }
   </style>
 </head>
 <body id="top">
@@ -383,7 +462,7 @@
       </div>
 
     <nav aria-label="Paper sections">
-      <a href="#walkthrough">Overview</a><a href="#abstract">Abstract</a><a href="#method">Approach</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#rollouts">Rollouts</a>
+      <a href="#walkthrough">Overview</a><a href="#method">Approach</a><a href="#results">Results</a><a href="#ranking">Ranking</a><a href="#experiments">Demos</a><a href="#abstract">Abstract</a><a href="#rollouts" hidden>Rollouts</a>
     </nav>
     </div>
     <div class="intro">
@@ -399,6 +478,8 @@
         <a href="https://arxiv.org/pdf/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper PDF</a>
         <div id="project"></div>
       </div>
+      <p class="takeaway"><strong>A successful demonstration can still be hard to imitate.</strong>
+        FOCUS selects demonstrations where the robot can see what guided the action. Fine-tuning π<sub>0.5</sub> on the top <b>60%</b> raised mean success from <b>44.8% to 65.3%</b> across six tasks and both FOCUS variants. <a href="#results">+20.5 percentage points ↗</a></p>
     </div>
   </header>
   <main>
@@ -406,9 +487,9 @@
       <figcaption>
         <h3>Which way should the robot move?</h3>
         <div class="steps"><button data-step="0" aria-pressed="true" aria-controls="pane-1-0">
-          <b>1</b><span><strong>Look at the tool tip.</strong>The robot needs to fit the tool into the yellow holder. The gripper hides the opening. The two views look almost identical, yet the close-ups reveal opposite corrections.</span></button><button data-step="1" aria-pressed="false" aria-controls="pane-1-1">
-          <b>2</b><span><strong>Can the robot see why?</strong>Compare two other wrist views. Can you tell which way to move from the image alone? We call this observability. It drops when the opening slips out of view.</span></button><button data-step="2" aria-pressed="false" aria-controls="pane-1-2">
-          <b>3</b><span><strong>Choose examples the robot can learn from.</strong>Even a successful insertion can leave the robot guessing. FOCUS ranks demonstrations by how well the observations explain the actions and keeps the highest-scoring ones.</span></button></div>
+          <b>1</b><span><strong>Look at the tool tip.</strong>Both insertions succeed. Can you tell how to line up the tool with the yellow holder? Look at the gap behind the gripper.</span></button><button data-step="1" aria-pressed="false" aria-controls="pane-1-1">
+          <b>2</b><span><strong>Can the robot see why?</strong>These are two new demonstrations. In C, the wrist view shows the opening. In D, it’s out of frame. We call a view observable when it shows the cues needed to choose the action.</span></button><button data-step="2" aria-pressed="false" aria-controls="pane-1-2">
+          <b>3</b><span><strong>Choose examples the robot can learn from.</strong>Similar images paired with opposite moves can confuse a policy. FOCUS ranks demonstrations by how well the recorded views explain the actions.</span></button></div>
       </figcaption>
       <div class="visual">
         <div class="stage"><div class="scene" id="pane-1-0" ><div class="pair inserts"><div class="full">
@@ -421,10 +502,13 @@
           <div class="photo"><img src="assets/adjust-left.webp" alt="The gripper blocks the alignment point in the exterior view.">
       <i style="left:52%;top:43%;width:25%"></i></div>
           <div class="reveal"><img src="assets/adjust-left-detail.webp" alt="Close-up showing the required correction">
-          <strong>← Move left</strong></div></div></div></div><div class="scene" id="pane-1-1" hidden><div class="pair wrists"><div class="full"><div class="art-label">Wrist camera</div>
+          <strong>← Move left</strong></div></div><div class="guess" role="group" aria-label="Choose the correction for A" hidden>
+       <p>Which way would you move in A?</p>
+       <button data-guess="left">← Left</button><button data-guess="right">Right →</button><button data-guess="unsure">I can’t tell</button>
+       </div></div><div class="answer" aria-live="polite"></div></div><div class="scene" id="pane-1-1" hidden><div class="pair wrists"><div class="full"><div class="art-label">Wrist · Demo C</div>
           <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible">
       <i style="left:66%;top:11%;width:20%"></i></div>
-          <strong class="reveal">Opening in view</strong></div><div class="partial"><div class="art-label">Wrist camera</div>
+          <strong class="reveal">Opening in view</strong></div><div class="partial"><div class="art-label">Wrist · Demo D</div>
           <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden">
       <i style="left:77%;top:11%;width:20%"></i></div>
           <strong class="reveal">Opening out of view</strong></div></div></div><div class="scene" id="pane-1-2" hidden><div class="ranks"><div class="art-label">Observability score · illustrative example</div>
@@ -436,23 +520,23 @@
             <div><i style="width:86.6%"></i></div><b>Keep</b></div><div class="rank-row partial"><span>Demo 6</span>
             <div><i style="width:49.3%"></i></div><b>Filter</b></div><strong class="reveal">Train the policy on demonstrations 3 and 5</strong></div></div></div>
         <div class="playline"><button class="play" aria-label="Play Figure 1"></button>
-          <input type="range" min="0" max="30000" value="0" aria-label="Seek Figure 1">
+          <input type="range" min="0" max="24000" value="0" aria-label="Seek Figure 1">
           <span class="counter">1 / 3</span>
           <a href="https://arxiv.org/pdf/2612.29411#page=2" target="_blank" rel="noopener">Figure 1 ↗</a>
         </div>
       </div>
     </figure>
-    <section id="abstract">
-      <div class="copy">
-        <h2>Abstract</h2>
-        <p>Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action.</p>
-        <p>Our key idea is to test whether an auxiliary observation provides information about the demonstration action beyond what is contained in the policy observation. We instantiate this idea using conditional mutual information between the auxiliary observation and actions given policy observations. We use the resulting observability scores to rank demonstrations, filter those with low observability, and train imitation learning policies on the retained data.</p>
-        <p>Empirically, our scores generally rank demonstrations in agreement with human observability judgments across two simulated and four real-robot manipulation tasks. Across six manipulation tasks, FOCUS improves closed-loop policy success by an average of 20.5 percentage points over training on the full dataset while retaining only 60% of the demonstrations.</p>
-      </div>
-    </section>
+
     <section id="method">
-      <h2>Approach</h2>
-      <p>The robot is holding a pen above a cup. Can it tell which way to move? We train two models on the same demonstrations to predict the next action. Both see the exterior and wrist images and the robot’s state. Only the second model sees the extra camera.</p>
+      <h2>What makes an action hard to predict?</h2>
+      <p>Suppose two moves seem equally likely. That uncertainty alone can’t tell us whether the robot is missing a visual cue.</p>
+      <div class="contrast">
+        <div><h3>Either move works</h3><p>The robot can reach around a cup from either side. Even with a better view, both routes still make sense.</p><b>Two plausible moves → still two</b></div>
+        <div><h3>Only one move works</h3><p>The pen needs to line up with the cup. A better view reveals which side of the rim the pen is on.</p><b>Two plausible moves → one</b></div>
+      </div>
+      <p>FOCUS asks how much the prediction changes when we add information. A large change suggests the original views left out a cue that mattered for the action.</p>
+      <h2>How FOCUS works</h2>
+      <p>We train two models on the same demonstrations to predict the next action. Both see the exterior and wrist images and the robot’s state. In <strong>FOCUS-extra</strong>, the second model also sees a third camera at that instant.</p>
       <figure id="method-animation" class="lesson" aria-label="Figure 2">
       <figcaption>
         <h3>What changes when we add a camera?</h3>
@@ -496,183 +580,33 @@
       <p class="explain">Identical predictions would score 0, the highest possible score.</p>
     </div></div></div>
         <div class="playline"><button class="play" aria-label="Play Figure 2"></button>
-          <input type="range" min="0" max="30000" value="0" aria-label="Seek Figure 2">
+          <input type="range" min="0" max="24000" value="0" aria-label="Seek Figure 2">
           <span class="counter">1 / 3</span>
           <a href="https://arxiv.org/pdf/2612.29411#page=4" target="_blank" rel="noopener">Figure 2 ↗</a>
         </div>
       </div>
     </figure>
-      <div class="how-read"><strong>How to read the curves.</strong> Each position along the horizontal axis represents a possible move. A higher curve means the model considers that move more likely. The curves illustrate one dimension of the action. We compute the score using the full action distribution. A larger change means the policy views left out more information and the step scores lower.</div>
-      <p><strong>FOCUS-extra</strong> uses a third camera at the same instant. <strong>FOCUS-history</strong> uses a frame from one of the policy cameras 40 steps earlier. If both the policy and auxiliary views miss the same cue, FOCUS cannot detect that gap.</p>
+      <div class="how-read"><strong>How to read the curves.</strong> Each position along the horizontal axis represents a possible move. A higher curve means the model considers that move more likely. The curves illustrate one dimension of the action. We compute the score using the full action distribution. We score the original views. If the extra camera changes the prediction substantially, those views get a lower score.</div>
+      <figure class="history">
+        <figcaption><h3>What if there’s no extra camera?</h3>
+          <p><strong>FOCUS-history</strong> gives the second model an image from a policy camera 40 steps earlier. In this Hang Cup demonstration, the wrist camera saw the handle before the gripper covered it.</p>
+          <p>Both variants have a limit. If the original and auxiliary views miss the same cue, the comparison can’t reveal it.</p>
+        </figcaption><div class="history-pair">
+        <div><div class="photo"><img src="data:image/webp;base64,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" alt="The cup handle is visible just to the right of the rim."><i style="left:54%;top:61%;width:19%"></i></div>40 steps earlier</div>
+        <div><div class="photo"><img src="data:image/webp;base64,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" alt="At grasp time the fingers obscure the handle."></div>Current wrist view</div>
+      </div>
+      </figure>
       <details><summary>How we compute the observability score</summary>
         <p>For each valid step, we draw 1,024 actions from the model with the extra information. For each action, we take the log of its density under the base model divided by its density under the augmented model. Averaging these log ratios estimates the negative KL divergence. For FOCUS-history, scoring starts after the first 40 steps.</p>
         <div class="equation"><i>s</i><sub>t</sub> = −D<sub>KL</sub>(<i>q</i><sub>aug</sub> ∥ <i>q</i><sub>base</sub>)</div>
         <p>For the true action distributions, the expected step score equals the negative conditional mutual information between the action and the auxiliary observation given the policy observation.</p>
         <div class="equation">𝔼[<i>s</i><sub>t</sub>] = −<i>I</i>(<i>A</i>; <i>O</i><sub>aux</sub> | <i>O</i>)</div>
       </details>
-    </section>
-    <section id="experiments">
-      <h2>Experimental Setup</h2>
-      <p>We ranked <strong>1,060 successful demonstrations</strong> offline. We collected 360 on a Franka Panda across four tasks using the DROID setup and 700 across two tasks in robosuite simulation. Counts below refer to this ranking evaluation.</p>
-      <p>Watch the wrist camera as the robot lines up with the target. In the <strong class="full">Full</strong> example the target is visible. In the <strong class="partial">Partial</strong> example it is obscured. All three views are synchronized. Only FOCUS-extra uses the third view, and only for scoring. <a href="https://arxiv.org/pdf/2612.29411#page=13">See annotated views ↗</a></p>
-      <div class="gallery"><div class="comparison" id="demo-pen">
-          <h3>Place Pen in Cup<small>60 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Cup opening visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-pen-full.mp4" aria-label="Place Pen in Cup · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Place Pen in Cup · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Place Pen in Cup · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-pen-full.mp4" aria-label="Enlarge Place Pen in Cup · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Cup opening hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-pen-partial.mp4" aria-label="Place Pen in Cup · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Place Pen in Cup · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Place Pen in Cup · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-pen-partial.mp4" aria-label="Enlarge Place Pen in Cup · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="comparison" id="demo-tool">
-          <h3>Insert Tool into Holder<small>119 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Holder opening visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-tool-full.mp4" aria-label="Insert Tool into Holder · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Insert Tool into Holder · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Tool into Holder · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-tool-full.mp4" aria-label="Enlarge Insert Tool into Holder · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Holder opening hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-tool-partial.mp4" aria-label="Insert Tool into Holder · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Insert Tool into Holder · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Tool into Holder · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-tool-partial.mp4" aria-label="Enlarge Insert Tool into Holder · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="comparison" id="demo-ethernet">
-          <h3>Plug in Ethernet Cable<small>85 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Ethernet port visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-ethernet-full.mp4" aria-label="Plug in Ethernet Cable · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Plug in Ethernet Cable · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Plug in Ethernet Cable · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-ethernet-full.mp4" aria-label="Enlarge Plug in Ethernet Cable · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Ethernet port hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-ethernet-partial.mp4" aria-label="Plug in Ethernet Cable · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Plug in Ethernet Cable · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Plug in Ethernet Cable · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-ethernet-partial.mp4" aria-label="Enlarge Plug in Ethernet Cable · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="comparison" id="demo-cup">
-          <h3>Hang Cup<small>96 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Handle visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-cup-full.mp4" aria-label="Hang Cup · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Hang Cup · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Hang Cup · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-cup-full.mp4" aria-label="Enlarge Hang Cup · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Handle hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-cup-partial.mp4" aria-label="Hang Cup · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Hang Cup · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Hang Cup · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-cup-partial.mp4" aria-label="Enlarge Hang Cup · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="comparison" id="demo-fork">
-          <h3>Insert Fork<small>300 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Slot visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-fork-full.mp4" aria-label="Insert Fork · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Insert Fork · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Fork · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-fork-full.mp4" aria-label="Enlarge Insert Fork · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Slot hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-fork-partial.mp4" aria-label="Insert Fork · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Insert Fork · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Fork · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-fork-partial.mp4" aria-label="Enlarge Insert Fork · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <div class="comparison" id="demo-needle">
-          <h3>Thread Needle<small>400 demonstrations</small></h3>
-          <div class="example-set full">
-            <h4><strong>Full</strong><span>Ring visible</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-needle-full.mp4" aria-label="Thread Needle · Full demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Thread Needle · Full"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Thread Needle · Full">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-needle-full.mp4" aria-label="Enlarge Thread Needle · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-          <div class="example-set partial">
-            <h4><strong>Partial</strong><span>Ring hidden</span></h4>
-            <video muted playsinline loop preload="metadata" controls src="assets/demo-needle-partial.mp4" aria-label="Thread Needle · Partial demonstration, exterior, wrist and extra cameras"></video>
-            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
-            <div class="transport" hidden>
-              <button type="button" class="toggle" aria-label="Play Thread Needle · Partial"></button>
-              <input type="range" min="0" max="1000" value="0" aria-label="Seek Thread Needle · Partial">
-              <time>0:00</time>
-              <a class="enlarge" href="assets/demo-needle-partial.mp4" aria-label="Enlarge Thread Needle · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
-            </div>
-          </div>
-        </div></div>
-      <details><summary>Labels, policy training and evaluation</summary>
-        <p>We label each demonstration by whether the policy views together reveal the information needed at critical moments. We use the labels to evaluate the rankings and select a human-curated reference set. Neither FOCUS variant uses them to score demonstrations or train policies.</p>
-        <p>For each task we fine-tune a separate π<sub>0.5</sub> policy with LoRA for each subset, keeping initialization and the number of updates fixed within the task. The policy uses the exterior and wrist views, robot state and a language instruction to predict 16-step action chunks.</p>
-        <p>We evaluate one policy per condition over 20 rollouts per real-robot task and 100 per simulated task. The reported rates do not measure variation across training runs.</p>
-      </details>
+      <p><strong>From scores to actions.</strong> We average step scores within each demonstration, keep the top 40%, 60% or 80% per task and fine-tune π<sub>0.5</sub> with LoRA. At deployment the policy needs only the current exterior and wrist views, robot state and language instruction.</p>
     </section>
     <section id="results">
       <h2>Main Results</h2>
+      <p class="protocol">We test one policy per condition on four real tasks (20 rollouts each) and two simulated tasks (100 each). These rates measure rollout success within a training run. Variation across training runs is unknown.</p>
       <div id="mean-results" aria-live="polite" aria-atomic="true"><figure class="headline" data-summary="40" hidden>
         <figcaption><strong>+14.8 <small>percentage points</small></strong>
         <p>Keeping the top <b>40%</b> of demonstrations raises average policy success from <b>44.8%</b> to <b>59.7%</b> across six tasks and both FOCUS variants.</p></figcaption>
@@ -784,17 +718,251 @@
           </div></div>
         <figcaption>The dashed line marks training on all data. Select a bar to see the difference in percentage points. QoQ was evaluated only in simulation.</figcaption>
       </figure>
+      <p id="exceptions" class="how-read" aria-live="polite"></p>
       <details>
-        <summary>All success rates, baselines and offline ranking</summary>
+        <summary>All success rates, including Random and Human</summary>
         <div class="table-wrap"><table><caption>Policy success (%)</caption><thead><tr><th>Task</th><th>Retained</th><th>All data</th><th>DemInf</th><th>FOCUS-extra</th><th>FOCUS-history</th><th>Random</th><th>Human</th><th>QoQ</th></tr></thead><tbody><tr><th scope="row">Place Pen in Cup</th><td>40%</td><td>35</td><td>30</td><td>90</td><td>75</td><td>15</td><td>100</td><td>–</td></tr><tr><th scope="row">Place Pen in Cup</th><td>60%</td><td>35</td><td>35</td><td>85</td><td>80</td><td>20</td><td>70</td><td>–</td></tr><tr><th scope="row">Place Pen in Cup</th><td>80%</td><td>35</td><td>65</td><td>40</td><td>45</td><td>30</td><td>35</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>40%</td><td>60</td><td>80</td><td>75</td><td>65</td><td>65</td><td>90</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>60%</td><td>60</td><td>65</td><td>90</td><td>80</td><td>50</td><td>85</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>80%</td><td>60</td><td>70</td><td>80</td><td>75</td><td>55</td><td>80</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>40%</td><td>15</td><td>20</td><td>15</td><td>20</td><td>0</td><td>25</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>60%</td><td>15</td><td>10</td><td>15</td><td>55</td><td>5</td><td>40</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>80%</td><td>15</td><td>5</td><td>10</td><td>40</td><td>0</td><td>50</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>40%</td><td>60</td><td>70</td><td>50</td><td>55</td><td>55</td><td>85</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>60%</td><td>60</td><td>60</td><td>65</td><td>65</td><td>55</td><td>75</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>80%</td><td>60</td><td>60</td><td>55</td><td>60</td><td>55</td><td>75</td><td>–</td></tr><tr><th scope="row">Insert Fork</th><td>40%</td><td>49</td><td>69</td><td>98</td><td>81</td><td>51</td><td>84</td><td>54</td></tr><tr><th scope="row">Insert Fork</th><td>60%</td><td>49</td><td>60</td><td>82</td><td>78</td><td>62</td><td>75</td><td>40</td></tr><tr><th scope="row">Insert Fork</th><td>80%</td><td>49</td><td>48</td><td>72</td><td>70</td><td>35</td><td>74</td><td>48</td></tr><tr><th scope="row">Thread Needle</th><td>40%</td><td>50</td><td>23</td><td>56</td><td>36</td><td>27</td><td>62</td><td>27</td></tr><tr><th scope="row">Thread Needle</th><td>60%</td><td>50</td><td>30</td><td>35</td><td>54</td><td>26</td><td>53</td><td>34</td></tr><tr><th scope="row">Thread Needle</th><td>80%</td><td>50</td><td>49</td><td>33</td><td>46</td><td>40</td><td>57</td><td>35</td></tr></tbody></table></div>
         <p class="note">Random samples the same number of demonstrations. Human prioritizes fully observable demonstrations. A dash means the method was not evaluated.</p>
-        <h3>Agreement with human judgments</h3>
-        <p>At 60% retention, both FOCUS variants keep a larger fraction of fully observable demonstrations than DemInf and random selection on all six tasks.</p>
-        <p class="note">In <a href="https://arxiv.org/pdf/2612.29411#page=7">Figure 4(a) ↗</a>, human labels are 2 for fully observable demonstrations and 1 for partially observable ones. Shading shows the standard error across three density-model seeds. The paper plots the fraction removed, so 0.4 corresponds to 60% retained.</p>
       </details>
     </section>
+    <section id="ranking">
+      <h2>Do the rankings agree with human judgments?</h2>
+      <p>We ranked <strong>1,060 successful demonstrations</strong> offline, including 360 on a Franka Panda using the DROID setup and 700 in robosuite simulation. Human annotators marked a demonstration fully observable if the policy views showed the cues needed at critical moments.</p>
+      <p><span data-cut="40" hidden>At <strong>40% retention</strong>, both FOCUS variants selected a higher share of fully observable demonstrations than DemInf or random selection on all six tasks.</span><span data-cut="60">At <strong>60% retention</strong>, both FOCUS variants selected a higher share of fully observable demonstrations than DemInf or random selection on all six tasks.</span><span data-cut="80" hidden>At <strong>80% retention</strong>, FOCUS-history still selected a higher share of fully observable demonstrations than DemInf on all six tasks. On Ethernet, DemInf edged out FOCUS-extra (54.9% vs. 53.9%).</span></p>
+      <div class="chart-heading"><label class="choose">Task <select id="offline-task"><option value="pen">Place Pen in Cup</option><option value="tool">Insert Tool into Holder</option><option value="ethernet">Plug in Ethernet Cable</option><option value="cup">Hang Cup</option><option value="fork">Insert Fork</option><option value="needle">Thread Needle</option></select></label>
+        <div class="rate-control">Data retained<div class="rate-switch" role="group" aria-label="Ranking retention"><button data-rate="40" aria-label="Highlight 40% retained">40%</button><button data-rate="60" aria-label="Highlight 60% retained">60%</button><button data-rate="80" aria-label="Highlight 80% retained">80%</button></div></div>
+      </div><div aria-live="polite"><figure class="ranking" data-task="pen" >
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Place Pen in Cup. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="86.0,154.7 92.7,154.7 99.3,154.7 112.7,154.7 119.3,154.7 126.0,154.7 132.7,154.7 139.3,154.7 152.7,154.7 159.3,154.7 166.0,154.7 172.7,154.7 179.3,154.7 192.7,154.7 199.3,154.7 206.0,154.7 212.7,154.7 219.3,154.7 232.7,154.7 239.3,154.7 246.0,154.7 252.7,154.7 259.3,154.7 272.7,154.7 279.3,154.7 286.0,154.7 292.7,154.7 299.3,154.7 312.7,154.7 319.3,154.7 326.0,154.7 332.7,154.7 339.3,154.7 352.7,154.7 359.3,154.7 366.0,154.7 372.7,154.7 379.3,154.7 392.7,154.7 399.3,154.7 406.0,154.7 412.7,154.7 419.3,154.7 432.7,154.7 439.3,154.7 446.0,154.7"/><polyline class="m1" points="86.0,196.9 92.7,199.9 99.3,202.2 112.7,186.3 119.3,183.5 126.0,186.3 132.7,188.8 139.3,186.3 152.7,186.3 159.3,188.2 166.0,189.9 172.7,188.0 179.3,186.3 192.7,177.7 199.3,179.4 206.0,178.4 212.7,172.4 219.3,171.7 232.7,170.5 239.3,167.8 246.0,169.4 252.7,164.9 259.3,164.6 272.7,162.1 279.3,161.9 286.0,163.5 292.7,161.5 299.3,159.7 312.7,157.8 319.3,157.8 326.0,156.2 332.7,156.1 339.3,156.1 352.7,156.0 359.3,156.0 366.0,157.3 372.7,156.0 379.3,155.9 392.7,155.9 399.3,157.1 406.0,155.8 412.7,155.8 419.3,155.8 432.7,153.6 439.3,153.6 446.0,154.7"/><polyline class="m2" points="86.0,28.0 92.7,28.0 99.3,28.0 112.7,34.3 119.3,33.8 126.0,33.3 132.7,32.9 139.3,32.5 152.7,32.0 159.3,35.5 166.0,35.0 172.7,38.0 179.3,40.7 192.7,51.0 199.3,55.5 206.0,59.7 212.7,66.0 219.3,71.8 232.7,82.3 239.3,87.0 246.0,91.3 252.7,95.4 259.3,99.2 272.7,106.2 279.3,109.4 286.0,112.4 292.7,115.3 299.3,118.0 312.7,123.0 319.3,125.3 326.0,127.5 332.7,129.6 339.3,131.6 352.7,135.4 359.3,137.1 366.0,138.8 372.7,140.4 379.3,142.0 392.7,144.9 399.3,146.3 406.0,147.6 412.7,148.9 419.3,150.1 432.7,152.5 439.3,153.6 446.0,154.7"/><polyline class="m3" points="86.0,28.0 92.7,28.0 99.3,35.9 112.7,34.3 119.3,39.5 126.0,43.8 132.7,42.6 139.3,46.1 152.7,43.8 159.3,46.6 166.0,45.6 172.7,48.0 179.3,47.0 192.7,56.8 199.3,61.0 206.0,67.6 212.7,71.1 219.3,76.7 232.7,86.8 239.3,91.3 246.0,93.4 252.7,97.5 259.3,101.2 272.7,108.1 279.3,111.2 286.0,114.2 292.7,117.0 299.3,119.7 312.7,124.6 319.3,125.3 326.0,127.5 332.7,129.6 339.3,131.6 352.7,135.4 359.3,137.1 366.0,138.8 372.7,140.4 379.3,142.0 392.7,144.9 399.3,146.3 406.0,147.6 412.7,148.9 419.3,150.1 432.7,152.5 439.3,153.6 446.0,154.7"/><g data-cut="40"><path class="cut" d="M206.0 28V218"/><circle class="m3" cx="206.0" cy="67.58327" r="4.5"/><circle class="m2" cx="206.0" cy="59.66673000000003" r="4.5"/><circle class="m1" cx="206.0" cy="178.41673" r="4.5"/><circle class="m0" cx="206.0" cy="154.66673" r="4.5"/></g><g data-cut="60"><path class="cut" d="M286.0 28V218"/><circle class="m3" cx="286.0" cy="114.20376" r="4.5"/><circle class="m2" cx="286.0" cy="112.44436" r="4.5"/><circle class="m1" cx="286.0" cy="163.46296999999998" r="4.5"/><circle class="m0" cx="286.0" cy="154.66673" r="4.5"/></g><g data-cut="80"><path class="cut" d="M366.0 28V218"/><circle class="m3" cx="366.0" cy="138.83327000000003" r="4.5"/><circle class="m2" cx="366.0" cy="138.83327000000003" r="4.5"/><circle class="m1" cx="366.0" cy="157.30563999999998" r="4.5"/><circle class="m0" cx="366.0" cy="154.66673" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 24 of 60 demos</h4><div><span class="m3">FOCUS-history</span><b>79.2%</b></div><div><span class="m2">FOCUS-extra</span><b>83.3%</b></div><div><span class="m1">DemInf</span><b>20.8%</b></div><div><span class="m0">Random</span><b>33.3%</b></div></div><div data-cut="60"><h4>Top 60% · 36 of 60 demos</h4><div><span class="m3">FOCUS-history</span><b>54.6%</b></div><div><span class="m2">FOCUS-extra</span><b>55.6%</b></div><div><span class="m1">DemInf</span><b>28.7%</b></div><div><span class="m0">Random</span><b>33.3%</b></div></div><div data-cut="80"><h4>Top 80% · 48 of 60 demos</h4><div><span class="m3">FOCUS-history</span><b>41.7%</b></div><div><span class="m2">FOCUS-extra</span><b>41.7%</b></div><div><span class="m1">DemInf</span><b>31.9%</b></div><div><span class="m0">Random</span><b>33.3%</b></div></div></figcaption>
+        </figure><figure class="ranking" data-task="tool" hidden>
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Insert Tool into Holder. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="86.3,102.2 93.1,102.2 103.1,102.2 109.9,102.2 116.6,102.2 126.7,102.2 133.4,102.2 143.5,102.2 150.2,102.2 156.9,102.2 167.0,102.2 173.7,102.2 180.5,102.2 190.5,102.2 197.3,102.2 207.3,102.2 214.1,102.2 220.8,102.2 230.9,102.2 237.6,102.2 247.7,102.2 254.4,102.2 261.1,102.2 271.2,102.2 277.9,102.2 284.7,102.2 294.7,102.2 301.5,102.2 311.5,102.2 318.3,102.2 325.0,102.2 335.1,102.2 341.8,102.2 348.5,102.2 358.6,102.2 365.3,102.2 375.4,102.2 382.1,102.2 388.9,102.2 398.9,102.2 405.7,102.2 412.4,102.2 422.5,102.2 429.2,102.2 439.3,102.2 446.0,102.2"/><polyline class="m1" points="86.3,70.2 93.1,68.7 103.1,69.0 109.9,71.3 116.6,73.2 126.7,79.5 133.4,80.4 143.5,79.3 150.2,77.0 156.9,77.9 167.0,77.3 173.7,80.5 180.5,84.2 190.5,84.7 197.3,87.1 207.3,87.4 214.1,88.8 220.8,86.5 230.9,90.2 237.6,90.2 247.7,89.2 254.4,89.8 261.1,90.3 271.2,91.3 277.9,91.3 284.7,91.3 294.7,90.0 301.5,90.9 311.5,90.5 318.3,90.9 325.0,91.3 335.1,92.8 341.8,93.5 348.5,93.8 358.6,93.0 365.3,93.0 375.4,94.2 382.1,96.1 388.9,96.3 398.9,95.9 405.7,96.7 412.4,97.4 422.5,99.2 429.2,99.7 439.3,101.1 446.0,102.2"/><polyline class="m2" points="86.3,28.0 93.1,28.0 103.1,28.0 109.9,29.7 116.6,29.5 126.7,30.6 133.4,30.4 143.5,31.3 150.2,32.1 156.9,32.8 167.0,32.4 173.7,34.7 180.5,35.1 190.5,35.4 197.3,36.4 207.3,35.9 214.1,36.2 220.8,36.5 230.9,38.4 237.6,38.6 247.7,40.1 254.4,41.8 261.1,42.8 271.2,45.5 277.9,48.7 284.7,50.3 294.7,51.1 301.5,53.8 311.5,57.3 318.3,60.1 325.0,62.3 335.1,65.9 341.8,68.7 348.5,69.5 358.6,71.9 365.3,74.3 375.4,78.1 382.1,80.6 388.9,83.0 398.9,86.8 405.7,89.3 412.4,91.6 422.5,95.0 429.2,97.2 439.3,100.3 446.0,102.2"/><polyline class="m3" points="86.3,54.4 93.1,52.9 103.1,48.5 109.9,46.3 116.6,47.6 126.7,54.4 133.4,52.4 143.5,52.0 150.2,51.5 156.9,52.0 167.0,51.8 173.7,52.2 180.5,51.8 190.5,53.0 197.3,52.6 207.3,51.8 214.1,51.4 220.8,53.6 230.9,55.6 237.6,56.9 247.7,58.1 254.4,58.1 261.1,59.2 271.2,60.1 277.9,61.5 284.7,62.3 294.7,64.8 301.5,65.9 311.5,66.9 318.3,69.4 325.0,71.5 335.1,72.2 341.8,73.7 348.5,75.1 358.6,78.4 365.3,80.0 375.4,83.3 382.1,84.7 388.9,86.7 398.9,90.4 405.7,92.8 412.4,94.5 422.5,97.0 429.2,98.0 439.3,100.5 446.0,102.2"/><g data-cut="40"><path class="cut" d="M207.34453781512605 28V218"/><circle class="m3" cx="207.34453781512605" cy="51.75" r="4.5"/><circle class="m2" cx="207.34453781512605" cy="35.91673000000003" r="4.5"/><circle class="m1" cx="207.34453781512605" cy="87.375" r="4.5"/><circle class="m0" cx="207.34453781512605" cy="102.24364000000001" r="4.5"/></g><g data-cut="60"><path class="cut" d="M284.65546218487395 28V218"/><circle class="m3" cx="284.65546218487395" cy="62.34269000000003" r="4.5"/><circle class="m2" cx="284.65546218487395" cy="50.300489999999996" r="4.5"/><circle class="m1" cx="284.65546218487395" cy="91.33327" r="4.5"/><circle class="m0" cx="284.65546218487395" cy="102.24364000000001" r="4.5"/></g><g data-cut="80"><path class="cut" d="M365.327731092437 28V218"/><circle class="m3" cx="365.327731092437" cy="79.99995999999999" r="4.5"/><circle class="m2" cx="365.327731092437" cy="74.33340000000001" r="4.5"/><circle class="m1" cx="365.327731092437" cy="92.99995" r="4.5"/><circle class="m0" cx="365.327731092437" cy="102.24364000000001" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 48 of 119 demos</h4><div><span class="m3">FOCUS-history</span><b>87.5%</b></div><div><span class="m2">FOCUS-extra</span><b>95.8%</b></div><div><span class="m1">DemInf</span><b>68.8%</b></div><div><span class="m0">Random</span><b>60.9%</b></div></div><div data-cut="60"><h4>Top 60% · 71 of 119 demos</h4><div><span class="m3">FOCUS-history</span><b>81.9%</b></div><div><span class="m2">FOCUS-extra</span><b>88.3%</b></div><div><span class="m1">DemInf</span><b>66.7%</b></div><div><span class="m0">Random</span><b>60.9%</b></div></div><div data-cut="80"><h4>Top 80% · 95 of 119 demos</h4><div><span class="m3">FOCUS-history</span><b>72.6%</b></div><div><span class="m2">FOCUS-extra</span><b>75.6%</b></div><div><span class="m1">DemInf</span><b>65.8%</b></div><div><span class="m0">Random</span><b>60.9%</b></div></div></figcaption>
+        </figure><figure class="ranking" data-task="ethernet" hidden>
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Plug in Ethernet Cable. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="88.4,124.1 93.1,124.1 102.5,124.1 111.9,124.1 116.6,124.1 126.0,124.1 135.4,124.1 140.1,124.1 149.5,124.1 158.9,124.1 168.4,124.1 173.1,124.1 182.5,124.1 191.9,124.1 196.6,124.1 206.0,124.1 215.4,124.1 220.1,124.1 229.5,124.1 238.9,124.1 243.6,124.1 253.1,124.1 262.5,124.1 271.9,124.1 276.6,124.1 286.0,124.1 295.4,124.1 300.1,124.1 309.5,124.1 318.9,124.1 328.4,124.1 333.1,124.1 342.5,124.1 351.9,124.1 356.6,124.1 366.0,124.1 375.4,124.1 380.1,124.1 389.5,124.1 398.9,124.1 403.6,124.1 413.1,124.1 422.5,124.1 431.9,124.1 436.6,124.1 446.0,124.1"/><polyline class="m1" points="88.4,119.5 93.1,123.0 102.5,117.7 111.9,114.0 116.6,112.4 126.0,106.2 135.4,101.3 140.1,104.0 149.5,102.8 158.9,104.5 168.4,108.4 173.1,107.8 182.5,106.6 191.9,107.7 196.6,105.2 206.0,102.5 215.4,103.6 220.1,105.0 229.5,105.9 238.9,105.2 243.6,106.4 253.1,102.8 262.5,105.1 271.9,104.5 276.6,103.0 286.0,103.8 295.4,104.5 300.1,104.2 309.5,104.9 318.9,108.8 328.4,109.3 333.1,110.0 342.5,111.4 351.9,110.8 356.6,112.4 366.0,113.7 375.4,114.0 380.1,113.6 389.5,114.8 398.9,116.7 403.6,116.3 413.1,118.1 422.5,118.2 431.9,120.7 436.6,121.9 446.0,124.1"/><polyline class="m2" points="88.4,105.4 93.1,104.0 102.5,112.4 111.9,104.9 116.6,104.0 126.0,98.8 135.4,91.3 140.1,91.3 149.5,97.1 158.9,96.6 168.4,96.2 173.1,96.0 182.5,95.7 191.9,95.4 196.6,95.3 206.0,93.2 215.4,98.4 220.1,98.2 229.5,97.8 238.9,97.5 243.6,97.4 253.1,98.5 262.5,101.0 271.9,100.6 276.6,100.4 286.0,102.5 295.4,103.3 300.1,105.4 309.5,107.2 318.9,107.7 328.4,108.2 333.1,109.0 342.5,112.4 351.9,113.7 356.6,114.4 366.0,115.5 375.4,116.7 380.1,118.1 389.5,118.2 398.9,118.4 403.6,118.8 413.1,119.8 422.5,121.4 431.9,122.2 436.6,123.4 446.0,124.1"/><polyline class="m3" points="88.4,35.0 93.1,34.3 102.5,38.6 111.9,37.0 116.6,36.4 126.0,39.2 135.4,38.0 140.1,37.5 149.5,36.6 158.9,41.2 168.4,40.2 173.1,39.7 182.5,38.9 191.9,42.3 196.6,43.8 206.0,44.8 215.4,50.9 220.1,50.3 229.5,54.0 238.9,54.3 243.6,55.1 253.1,62.5 262.5,67.9 271.9,74.2 276.6,74.5 286.0,78.9 295.4,83.0 300.1,85.5 309.5,89.1 318.9,92.4 328.4,96.6 333.1,97.6 342.5,100.4 351.9,102.1 356.6,103.8 366.0,106.2 375.4,107.6 380.1,108.3 389.5,111.3 398.9,113.3 403.6,113.8 413.1,115.7 422.5,118.2 431.9,120.7 436.6,121.9 446.0,124.1"/><g data-cut="40"><path class="cut" d="M206.0 28V218"/><circle class="m3" cx="206.0" cy="44.76464999999999" r="4.5"/><circle class="m2" cx="206.0" cy="93.19603000000001" r="4.5"/><circle class="m1" cx="206.0" cy="102.50983000000001" r="4.5"/><circle class="m0" cx="206.0" cy="124.11758" r="4.5"/></g><g data-cut="60"><path class="cut" d="M286.0 28V218"/><circle class="m3" cx="286.0" cy="78.91506000000001" r="4.5"/><circle class="m2" cx="286.0" cy="102.50983000000001" r="4.5"/><circle class="m1" cx="286.0" cy="103.75167" r="4.5"/><circle class="m0" cx="286.0" cy="124.11758" r="4.5"/></g><g data-cut="80"><path class="cut" d="M366.0 28V218"/><circle class="m3" cx="366.0" cy="106.23535" r="4.5"/><circle class="m2" cx="366.0" cy="115.54896000000001" r="4.5"/><circle class="m1" cx="366.0" cy="113.6862" r="4.5"/><circle class="m0" cx="366.0" cy="124.11758" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 34 of 85 demos</h4><div><span class="m3">FOCUS-history</span><b>91.2%</b></div><div><span class="m2">FOCUS-extra</span><b>65.7%</b></div><div><span class="m1">DemInf</span><b>60.8%</b></div><div><span class="m0">Random</span><b>49.4%</b></div></div><div data-cut="60"><h4>Top 60% · 51 of 85 demos</h4><div><span class="m3">FOCUS-history</span><b>73.2%</b></div><div><span class="m2">FOCUS-extra</span><b>60.8%</b></div><div><span class="m1">DemInf</span><b>60.1%</b></div><div><span class="m0">Random</span><b>49.4%</b></div></div><div data-cut="80"><h4>Top 80% · 68 of 85 demos</h4><div><span class="m3">FOCUS-history</span><b>58.8%</b></div><div><span class="m2">FOCUS-extra</span><b>53.9%</b></div><div><span class="m1">DemInf</span><b>54.9%</b></div><div><span class="m0">Random</span><b>49.4%</b></div></div></figcaption>
+        </figure><figure class="ranking" data-task="cup" hidden>
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Hang Cup. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="87.7,158.6 96.0,158.6 100.2,158.6 108.5,158.6 116.8,158.6 125.2,158.6 133.5,158.6 141.8,158.6 150.2,158.6 158.5,158.6 166.8,158.6 175.2,158.6 183.5,158.6 191.8,158.6 196.0,158.6 204.3,158.6 212.7,158.6 221.0,158.6 229.3,158.6 237.7,158.6 246.0,158.6 254.3,158.6 262.7,158.6 271.0,158.6 279.3,158.6 287.7,158.6 296.0,158.6 300.2,158.6 308.5,158.6 316.8,158.6 325.2,158.6 333.5,158.6 341.8,158.6 350.2,158.6 358.5,158.6 366.8,158.6 375.2,158.6 383.5,158.6 391.8,158.6 396.0,158.6 404.3,158.6 412.7,158.6 421.0,158.6 429.3,158.6 437.7,158.6 446.0,158.6"/><polyline class="m1" points="87.7,192.7 96.0,196.9 100.2,198.5 108.5,188.4 116.8,184.5 125.2,188.0 133.5,190.9 141.8,190.5 150.2,190.1 158.5,187.5 166.8,187.4 175.2,185.3 183.5,177.7 191.8,176.4 196.0,174.0 204.3,169.7 212.7,167.3 221.0,168.2 229.3,166.2 237.7,162.9 246.0,162.6 254.3,161.0 262.7,159.5 271.0,159.4 279.3,158.1 287.7,160.1 296.0,159.9 300.2,158.8 308.5,158.7 316.8,158.6 325.2,159.4 333.5,158.3 341.8,160.0 350.2,159.9 358.5,159.7 366.8,158.8 375.2,157.9 383.5,158.6 391.8,157.7 396.0,156.9 404.3,157.6 412.7,158.3 421.0,157.5 429.3,157.4 437.7,157.4 446.0,158.6"/><polyline class="m2" points="87.7,129.3 96.0,128.3 100.2,135.2 108.5,137.8 116.8,136.0 125.2,131.3 133.5,127.5 141.8,121.6 150.2,129.3 158.5,128.9 166.8,128.5 175.2,130.2 183.5,131.6 191.8,134.8 196.0,135.3 204.3,138.0 212.7,138.8 221.0,138.1 229.3,141.7 237.7,142.3 246.0,141.5 254.3,140.7 262.7,142.5 271.0,144.1 279.3,144.5 287.7,145.9 296.0,147.3 300.2,147.4 308.5,147.6 316.8,147.8 325.2,149.0 333.5,150.1 341.8,149.3 350.2,151.2 358.5,153.0 366.8,153.0 375.2,152.3 383.5,152.3 391.8,151.6 396.0,150.9 404.3,152.5 412.7,153.9 421.0,155.4 429.3,156.7 437.7,157.4 446.0,158.6"/><polyline class="m3" points="87.7,129.3 96.0,117.7 100.2,115.7 108.5,116.7 116.8,124.9 125.2,121.3 133.5,121.5 141.8,116.1 150.2,121.7 158.5,126.5 166.8,128.5 175.2,130.2 183.5,133.6 191.8,131.1 196.0,131.8 204.3,131.3 212.7,130.9 221.0,132.0 229.3,134.5 237.7,134.0 246.0,137.5 254.3,140.7 262.7,142.5 271.0,142.9 279.3,143.4 287.7,143.7 296.0,144.1 300.2,145.3 308.5,145.6 316.8,147.8 325.2,148.0 333.5,149.2 341.8,147.5 350.2,147.7 358.5,147.9 366.8,149.7 375.2,149.9 383.5,150.8 391.8,152.4 396.0,153.2 404.3,153.9 412.7,155.4 421.0,156.1 429.3,157.4 437.7,158.0 446.0,158.6"/><g data-cut="40"><path class="cut" d="M204.33333333333334 28V218"/><circle class="m3" cx="204.33333333333334" cy="131.3334" r="4.5"/><circle class="m2" cx="204.33333333333334" cy="137.99993" r="4.5"/><circle class="m1" cx="204.33333333333334" cy="169.66666" r="4.5"/><circle class="m0" cx="204.33333333333334" cy="158.625" r="4.5"/></g><g data-cut="60"><path class="cut" d="M287.66666666666663 28V218"/><circle class="m3" cx="287.66666666666663" cy="143.74705" r="4.5"/><circle class="m2" cx="287.66666666666663" cy="145.93110000000001" r="4.5"/><circle class="m1" cx="287.66666666666663" cy="160.12637999999998" r="4.5"/><circle class="m0" cx="287.66666666666663" cy="158.625" r="4.5"/></g><g data-cut="80"><path class="cut" d="M366.8333333333333 28V218"/><circle class="m3" cx="366.8333333333333" cy="149.73167" r="4.5"/><circle class="m2" cx="366.8333333333333" cy="153.02170999999998" r="4.5"/><circle class="m1" cx="366.8333333333333" cy="158.77928" r="4.5"/><circle class="m0" cx="366.8333333333333" cy="158.625" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 38 of 96 demos</h4><div><span class="m3">FOCUS-history</span><b>45.6%</b></div><div><span class="m2">FOCUS-extra</span><b>42.1%</b></div><div><span class="m1">DemInf</span><b>25.4%</b></div><div><span class="m0">Random</span><b>31.2%</b></div></div><div data-cut="60"><h4>Top 60% · 58 of 96 demos</h4><div><span class="m3">FOCUS-history</span><b>39.1%</b></div><div><span class="m2">FOCUS-extra</span><b>37.9%</b></div><div><span class="m1">DemInf</span><b>30.5%</b></div><div><span class="m0">Random</span><b>31.2%</b></div></div><div data-cut="80"><h4>Top 80% · 77 of 96 demos</h4><div><span class="m3">FOCUS-history</span><b>35.9%</b></div><div><span class="m2">FOCUS-extra</span><b>34.2%</b></div><div><span class="m1">DemInf</span><b>31.2%</b></div><div><span class="m0">Random</span><b>31.2%</b></div></div></figcaption>
+        </figure><figure class="ranking" data-task="fork" hidden>
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Insert Fork. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="86.0,123.0 94.0,123.0 102.0,123.0 110.0,123.0 118.0,123.0 126.0,123.0 134.0,123.0 142.0,123.0 150.0,123.0 158.0,123.0 166.0,123.0 174.0,123.0 182.0,123.0 190.0,123.0 198.0,123.0 206.0,123.0 214.0,123.0 222.0,123.0 230.0,123.0 238.0,123.0 246.0,123.0 254.0,123.0 262.0,123.0 270.0,123.0 278.0,123.0 286.0,123.0 294.0,123.0 302.0,123.0 310.0,123.0 318.0,123.0 326.0,123.0 334.0,123.0 342.0,123.0 350.0,123.0 358.0,123.0 366.0,123.0 374.0,123.0 382.0,123.0 390.0,123.0 398.0,123.0 406.0,123.0 414.0,123.0 422.0,123.0 430.0,123.0 438.0,123.0 446.0,123.0"/><polyline class="m1" points="86.0,218.0 94.0,218.0 102.0,218.0 110.0,218.0 118.0,218.0 126.0,218.0 134.0,218.0 142.0,218.0 150.0,217.2 158.0,215.7 166.0,215.9 174.0,214.0 182.0,214.3 190.0,213.9 198.0,211.9 206.0,209.6 214.0,209.5 222.0,208.4 230.0,206.5 238.0,203.5 246.0,199.0 254.0,195.3 262.0,192.2 270.0,190.1 278.0,184.9 286.0,181.8 294.0,177.8 302.0,174.1 310.0,170.7 318.0,166.8 326.0,162.8 334.0,159.1 342.0,155.8 350.0,152.7 358.0,149.5 366.0,146.5 374.0,143.6 382.0,141.1 390.0,138.5 398.0,136.0 406.0,133.6 414.0,131.3 422.0,129.1 430.0,127.0 438.0,124.9 446.0,123.0"/><polyline class="m2" points="86.0,28.0 94.0,28.0 102.0,28.0 110.0,28.0 118.0,28.0 126.0,28.0 134.0,29.0 142.0,28.9 150.0,29.6 158.0,29.5 166.0,30.1 174.0,30.0 182.0,31.1 190.0,30.9 198.0,31.3 206.0,32.8 214.0,35.5 222.0,37.1 230.0,39.5 238.0,42.1 246.0,45.3 254.0,48.3 262.0,50.3 270.0,54.4 278.0,59.3 286.0,62.5 294.0,66.8 302.0,70.6 310.0,74.7 318.0,78.9 326.0,82.3 334.0,86.1 342.0,89.6 350.0,93.0 358.0,96.2 366.0,99.2 374.0,102.1 382.0,104.9 390.0,107.5 398.0,110.0 406.0,112.4 414.0,114.7 422.0,116.9 430.0,119.0 438.0,121.1 446.0,123.0"/><polyline class="m3" points="86.0,30.1 94.0,29.8 102.0,31.0 110.0,32.0 118.0,31.5 126.0,32.2 134.0,33.8 142.0,34.2 150.0,33.7 158.0,34.8 166.0,35.7 174.0,35.9 182.0,37.9 190.0,38.6 198.0,39.1 206.0,39.6 214.0,40.1 222.0,41.0 230.0,43.1 238.0,45.2 246.0,47.8 254.0,50.3 262.0,53.8 270.0,59.3 278.0,63.3 286.0,67.8 294.0,71.2 302.0,74.8 310.0,77.3 318.0,80.8 326.0,84.7 334.0,87.8 342.0,91.0 350.0,93.6 358.0,96.5 366.0,99.5 374.0,102.4 382.0,104.9 390.0,107.5 398.0,110.0 406.0,112.4 414.0,114.7 422.0,116.9 430.0,119.0 438.0,121.1 446.0,123.0"/><g data-cut="40"><path class="cut" d="M206.0 28V218"/><circle class="m3" cx="206.0" cy="39.61108999999999" r="4.5"/><circle class="m2" cx="206.0" cy="32.75" r="4.5"/><circle class="m1" cx="206.0" cy="209.55564" r="4.5"/><circle class="m0" cx="206.0" cy="123.0" r="4.5"/></g><g data-cut="60"><path class="cut" d="M286.0 28V218"/><circle class="m3" cx="286.0" cy="67.75921" r="4.5"/><circle class="m2" cx="286.0" cy="62.481390000000005" r="4.5"/><circle class="m1" cx="286.0" cy="181.75921" r="4.5"/><circle class="m0" cx="286.0" cy="123.0" r="4.5"/></g><g data-cut="80"><path class="cut" d="M366.0 28V218"/><circle class="m3" cx="366.0" cy="99.51391000000001" r="4.5"/><circle class="m2" cx="366.0" cy="99.25" r="4.5"/><circle class="m1" cx="366.0" cy="146.48609" r="4.5"/><circle class="m0" cx="366.0" cy="123.0" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 120 of 300 demos</h4><div><span class="m3">FOCUS-history</span><b>93.9%</b></div><div><span class="m2">FOCUS-extra</span><b>97.5%</b></div><div><span class="m1">DemInf</span><b>4.4%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div><div data-cut="60"><h4>Top 60% · 180 of 300 demos</h4><div><span class="m3">FOCUS-history</span><b>79.1%</b></div><div><span class="m2">FOCUS-extra</span><b>81.9%</b></div><div><span class="m1">DemInf</span><b>19.1%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div><div data-cut="80"><h4>Top 80% · 240 of 300 demos</h4><div><span class="m3">FOCUS-history</span><b>62.4%</b></div><div><span class="m2">FOCUS-extra</span><b>62.5%</b></div><div><span class="m1">DemInf</span><b>37.6%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div></figcaption>
+        </figure><figure class="ranking" data-task="needle" hidden>
+          <svg viewBox="-7 -4 484 282" role="img" aria-label="Thread Needle. Fraction of retained demonstrations labeled fully observable as the subset grows from 10% to 100%.">
+            <text x="2" y="15" text-anchor="start">Fully observable</text><path d="M46 218.0h400"/><text x="43" y="223.0" text-anchor="end">0%</text><path d="M46 170.5h400"/><text x="43" y="175.5" text-anchor="end">25%</text><path d="M46 123.0h400"/><text x="43" y="128.0" text-anchor="end">50%</text><path d="M46 75.5h400"/><text x="43" y="80.5" text-anchor="end">75%</text><path d="M46 28.0h400"/><text x="43" y="33.0" text-anchor="end">100%</text><text x="46" y="241">0%</text><text x="126" y="241">20%</text><text x="206" y="241">40%</text><text x="286" y="241">60%</text><text x="366" y="241">80%</text><text x="446" y="241">100%</text>
+            <text x="246" y="268">Demonstrations retained</text>
+            <polyline class="m0" points="86.0,123.0 94.0,123.0 102.0,123.0 110.0,123.0 118.0,123.0 126.0,123.0 134.0,123.0 142.0,123.0 150.0,123.0 158.0,123.0 166.0,123.0 174.0,123.0 182.0,123.0 190.0,123.0 198.0,123.0 206.0,123.0 214.0,123.0 222.0,123.0 230.0,123.0 238.0,123.0 246.0,123.0 254.0,123.0 262.0,123.0 270.0,123.0 278.0,123.0 286.0,123.0 294.0,123.0 302.0,123.0 310.0,123.0 318.0,123.0 326.0,123.0 334.0,123.0 342.0,123.0 350.0,123.0 358.0,123.0 366.0,123.0 374.0,123.0 382.0,123.0 390.0,123.0 398.0,123.0 406.0,123.0 414.0,123.0 422.0,123.0 430.0,123.0 438.0,123.0 446.0,123.0"/><polyline class="m1" points="86.0,94.5 94.0,90.0 102.0,89.1 110.0,89.4 118.0,88.7 126.0,89.8 134.0,89.2 142.0,90.7 150.0,91.9 158.0,94.7 166.0,94.0 174.0,93.3 182.0,92.3 190.0,93.1 198.0,92.6 206.0,94.1 214.0,96.2 222.0,97.5 230.0,99.9 238.0,101.2 246.0,103.1 254.0,104.1 262.0,105.4 270.0,105.8 278.0,107.7 286.0,108.2 294.0,109.0 302.0,109.4 310.0,110.5 318.0,111.1 326.0,111.7 334.0,112.9 342.0,113.8 350.0,114.7 358.0,114.5 366.0,115.3 374.0,115.7 382.0,116.6 390.0,117.3 398.0,118.3 406.0,119.5 414.0,119.7 422.0,120.6 430.0,121.5 438.0,122.0 446.0,123.0"/><polyline class="m2" points="86.0,47.0 94.0,53.1 102.0,58.5 110.0,61.6 118.0,65.8 126.0,66.8 134.0,70.5 142.0,72.2 150.0,71.8 158.0,73.2 166.0,75.5 174.0,78.5 182.0,81.1 190.0,84.7 198.0,85.5 206.0,88.2 214.0,89.1 222.0,90.6 230.0,91.3 238.0,92.7 246.0,94.5 254.0,95.3 262.0,97.2 270.0,99.0 278.0,100.3 286.0,101.6 294.0,102.1 302.0,103.5 310.0,105.0 318.0,105.8 326.0,106.5 334.0,107.8 342.0,108.2 350.0,109.7 358.0,111.0 366.0,111.7 374.0,113.0 382.0,114.3 390.0,114.7 398.0,116.0 406.0,117.4 414.0,118.4 422.0,118.8 430.0,119.7 438.0,121.2 446.0,123.0"/><polyline class="m3" points="86.0,35.9 94.0,34.6 102.0,34.8 110.0,37.9 118.0,39.4 126.0,40.7 134.0,41.7 142.0,42.5 150.0,44.4 158.0,46.7 166.0,49.6 174.0,53.7 182.0,55.9 190.0,60.1 198.0,61.3 206.0,64.4 214.0,67.2 222.0,70.8 230.0,72.7 238.0,76.5 246.0,78.3 254.0,81.0 262.0,83.1 270.0,86.0 278.0,87.5 286.0,90.3 294.0,93.4 302.0,95.0 310.0,97.6 318.0,99.7 326.0,101.7 334.0,103.9 342.0,105.5 350.0,107.2 358.0,109.0 366.0,110.7 374.0,111.8 382.0,113.2 390.0,114.7 398.0,116.2 406.0,118.1 414.0,119.9 422.0,121.5 430.0,122.7 438.0,123.3 446.0,123.0"/><g data-cut="40"><path class="cut" d="M206.0 28V218"/><circle class="m3" cx="206.0" cy="64.41673000000003" r="4.5"/><circle class="m2" cx="206.0" cy="88.16673000000003" r="4.5"/><circle class="m1" cx="206.0" cy="94.10423000000002" r="4.5"/><circle class="m0" cx="206.0" cy="123.0" r="4.5"/></g><g data-cut="60"><path class="cut" d="M286.0 28V218"/><circle class="m3" cx="286.0" cy="90.27782" r="4.5"/><circle class="m2" cx="286.0" cy="101.625" r="4.5"/><circle class="m1" cx="286.0" cy="108.22218000000001" r="4.5"/><circle class="m0" cx="286.0" cy="123.0" r="4.5"/></g><g data-cut="80"><path class="cut" d="M366.0 28V218"/><circle class="m3" cx="366.0" cy="110.72923" r="4.5"/><circle class="m2" cx="366.0" cy="111.71875" r="4.5"/><circle class="m1" cx="366.0" cy="115.28125" r="4.5"/><circle class="m0" cx="366.0" cy="123.0" r="4.5"/></g>
+          </svg>
+          <figcaption><div data-cut="40"><h4>Top 40% · 160 of 400 demos</h4><div><span class="m3">FOCUS-history</span><b>80.8%</b></div><div><span class="m2">FOCUS-extra</span><b>68.3%</b></div><div><span class="m1">DemInf</span><b>65.2%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div><div data-cut="60"><h4>Top 60% · 240 of 400 demos</h4><div><span class="m3">FOCUS-history</span><b>67.2%</b></div><div><span class="m2">FOCUS-extra</span><b>61.2%</b></div><div><span class="m1">DemInf</span><b>57.8%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div><div data-cut="80"><h4>Top 80% · 320 of 400 demos</h4><div><span class="m3">FOCUS-history</span><b>56.5%</b></div><div><span class="m2">FOCUS-extra</span><b>55.9%</b></div><div><span class="m1">DemInf</span><b>54.1%</b></div><div><span class="m0">Random</span><b>50.0%</b></div></div></figcaption>
+        </figure></div>
+      <p class="note">The curves show the share of retained demonstrations labeled fully observable, averaged over three model seeds. The dashed line shows the expected share under random selection. Counts round to whole demonstrations. See <a href="https://arxiv.org/pdf/2612.29411#page=7">Figure 4(a) ↗</a> for standard errors.</p>
+    </section>
+    <section id="experiments">
+      <h2>Demonstration gallery</h2>
+      <p>Each pair shows two successful demonstrations. The counts refer to the offline ranking evaluation.</p>
+      <p>Watch the wrist camera as the robot lines up with the target. The three views within each clip are synchronized. The two demonstrations can run at different speeds. <a href="https://arxiv.org/pdf/2612.29411#page=13">See annotated views ↗</a></p>
+      <div class="gallery"><div class="comparison" id="demo-pen">
+          <div class="pair-heading"><h3>Place Pen in Cup<small>60 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Cup opening visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-pen-full.mp4" aria-label="Place Pen in Cup · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Place Pen in Cup · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Place Pen in Cup · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-pen-full.mp4" aria-label="Enlarge Place Pen in Cup · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Cup opening hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-pen-partial.mp4" aria-label="Place Pen in Cup · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Place Pen in Cup · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Place Pen in Cup · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-pen-partial.mp4" aria-label="Enlarge Place Pen in Cup · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="comparison" id="demo-tool">
+          <div class="pair-heading"><h3>Insert Tool into Holder<small>119 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Holder opening visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-tool-full.mp4" aria-label="Insert Tool into Holder · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Insert Tool into Holder · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Tool into Holder · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-tool-full.mp4" aria-label="Enlarge Insert Tool into Holder · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Holder opening hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-tool-partial.mp4" aria-label="Insert Tool into Holder · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Insert Tool into Holder · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Tool into Holder · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-tool-partial.mp4" aria-label="Enlarge Insert Tool into Holder · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="comparison" id="demo-ethernet">
+          <div class="pair-heading"><h3>Plug in Ethernet Cable<small>85 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Ethernet port visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-ethernet-full.mp4" aria-label="Plug in Ethernet Cable · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Plug in Ethernet Cable · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Plug in Ethernet Cable · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-ethernet-full.mp4" aria-label="Enlarge Plug in Ethernet Cable · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Ethernet port hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-ethernet-partial.mp4" aria-label="Plug in Ethernet Cable · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Plug in Ethernet Cable · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Plug in Ethernet Cable · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-ethernet-partial.mp4" aria-label="Enlarge Plug in Ethernet Cable · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="comparison" id="demo-cup">
+          <div class="pair-heading"><h3>Hang Cup<small>96 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Handle visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-cup-full.mp4" aria-label="Hang Cup · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Hang Cup · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Hang Cup · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-cup-full.mp4" aria-label="Enlarge Hang Cup · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Handle hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-cup-partial.mp4" aria-label="Hang Cup · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Hang Cup · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Hang Cup · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-cup-partial.mp4" aria-label="Enlarge Hang Cup · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="comparison" id="demo-fork">
+          <div class="pair-heading"><h3>Insert Fork<small>300 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Slot visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-fork-full.mp4" aria-label="Insert Fork · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Insert Fork · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Fork · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-fork-full.mp4" aria-label="Enlarge Insert Fork · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Slot hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-fork-partial.mp4" aria-label="Insert Fork · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Insert Fork · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Insert Fork · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-fork-partial.mp4" aria-label="Enlarge Insert Fork · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="comparison" id="demo-needle">
+          <div class="pair-heading"><h3>Thread Needle<small>400 demonstrations</small></h3>
+            <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
+          <div class="example-set full">
+            <h4><strong>Fullly observable</strong><span>Ring visible</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-needle-full.mp4" aria-label="Thread Needle · Full demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Thread Needle · Full"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Thread Needle · Full">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-needle-full.mp4" aria-label="Enlarge Thread Needle · Full" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+          <div class="example-set partial">
+            <h4><strong>Partially observable</strong><span>Ring hidden</span></h4>
+            <video muted playsinline loop preload="metadata" controls src="assets/demo-needle-partial.mp4" aria-label="Thread Needle · Partial demonstration, exterior, wrist and extra cameras"></video>
+            <div class="views"><span>Exterior</span><span>Wrist</span><span>Extra</span></div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play Thread Needle · Partial"></button>
+              <input type="range" min="0" max="1000" value="0" aria-label="Seek Thread Needle · Partial">
+              <time>0:00</time>
+              <a class="enlarge" href="assets/demo-needle-partial.mp4" aria-label="Enlarge Thread Needle · Partial" title="Enlarge video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></a>
+            </div>
+          </div>
+        </div></div>
+      <details><summary>Labels, policy training and evaluation</summary>
+        <p>We label each demonstration by whether the policy views together reveal the information needed at critical moments. We use the labels to evaluate the rankings and select a human-curated reference set. Neither FOCUS variant uses them to score demonstrations or train policies.</p>
+        <p>For each task we fine-tune a separate π<sub>0.5</sub> policy with LoRA for each subset, keeping initialization and the number of updates fixed within the task. The policy uses the exterior and wrist views, robot state and a language instruction to predict 16-step action chunks.</p>
+        <p>We evaluate one policy per condition over 20 rollouts per real-robot task and 100 per simulated task. The reported rates do not measure variation across training runs.</p>
+      </details>
+    </section>
+    <section id="abstract">
+      <div class="copy">
+        <h2>Abstract</h2>
+        <p>Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action.</p>
+        <p>Our key idea is to test whether an auxiliary observation provides information about the demonstration action beyond what is contained in the policy observation. We instantiate this idea using conditional mutual information between the auxiliary observation and actions given policy observations. We use the resulting observability scores to rank demonstrations, filter those with low observability, and train imitation learning policies on the retained data.</p>
+        <p>Empirically, our scores generally rank demonstrations in agreement with human observability judgments across two simulated and four real-robot manipulation tasks. Across six manipulation tasks, FOCUS improves closed-loop policy success by an average of 20.5 percentage points over training on the full dataset while retaining only 60% of the demonstrations.</p>
+      </div>
+    </section>
+    <section id="citation">
+      <h2>Citation</h2><button id="copy-citation">Copy BibTeX</button>
+      <pre>@misc{gao2026focus,
+  title = {What Your Policy Cannot See: Robot Data Curation via Observability Estimation},
+  author = {Tian Gao and Zhengxu Yan and Anubha Mahajan and Rohan Tan Bhowmik and Joey Hejna and Dorsa Sadigh and Chelsea Finn},
+  year = {2026},
+  eprint = {2612.29411},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.29411}
+}</pre>
+    </section>
 
-    <section id="rollouts">
+    <section id="rollouts" hidden>
       <h2>Policy Rollouts</h2>
       <div class="tasks" id="rollout-tasks" role="group" aria-label="Rollout task"></div>
       <div id="clips" class="slots"></div>
@@ -826,6 +994,9 @@ function bindLesson(lesson,index){
   const counter=lesson.querySelector('.counter')
   const total=Number(seek.max), duration=total/steps.length
   const settled=duration*.75
+  const quiz=lesson.querySelector('.guess'), answer=lesson.querySelector('.answer')
+  const explanation='The two views look alike, but the tool must move right in A and left in B.'
+  let choice=''
   let time=0,active=-1,last=0,frame,visible=false,auto=!motion.matches
   function paint(){
     const current=Math.floor(time/duration)
@@ -843,8 +1014,19 @@ function bindLesson(lesson,index){
     const scene=slides[current]
     const reveal=(start,length)=>Math.max(0,Math.min(1,(p-start)/length))
     scene.style.setProperty('--mark',reveal(450,900))
-    scene.style.setProperty('--detail',reveal(2500,1200))
-    scene.style.setProperty('--arrow',reveal(4250,800))
+    const question=quiz && current===0
+    if(question){
+      const asking=p<6000
+      if(quiz.hidden===asking){
+        quiz.hidden=!asking
+        scene.querySelectorAll('.reveal').forEach(detail=>detail.setAttribute('aria-hidden',String(asking)))
+      }
+      if(asking)choice=''
+      const feedback=asking?'':choice+explanation
+      if(answer.textContent!==feedback)answer.textContent=feedback
+    }
+    scene.style.setProperty('--detail',question?reveal(6000,600):reveal(2500,1200))
+    scene.style.setProperty('--arrow',question?reveal(6400,550):reveal(4250,800))
     scene.style.setProperty('--trace',reveal(1200,2100)*100+'%')
     scene.style.setProperty('--extra',reveal(3700,900))
     scene.style.setProperty('--compare',reveal(4400,1900)*100+'%')
@@ -853,7 +1035,9 @@ function bindLesson(lesson,index){
     seek.style.setProperty('--at',time/total*100+'%')
   }
   function tick(now){
-    if(last)time=(time+Math.min(200,now-last))%total
+    // Give keyboard users time to pick an answer without losing focus.
+    const deciding=quiz && !quiz.hidden && quiz.contains(document.activeElement)
+    if(last && !deciding)time=(time+Math.min(200,now-last))%total
     last=now
     paint()
     frame=requestAnimationFrame(tick)
@@ -867,7 +1051,16 @@ function bindLesson(lesson,index){
     paint()
   }
   function still(i){time=i*duration+settled;auto=false;refresh()}
-  steps.forEach((b,i)=>b.onclick=()=>still(i))
+  steps.forEach((b,i)=>b.onclick=()=>{
+    if(i===0 && quiz){time=duration*.15;auto=false;refresh()}
+    else still(i)
+  })
+  if(quiz)quiz.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+    choice={left:'Look closer. ',right:'Correct. ',unsure:'The gap is hidden. '}[button.dataset.guess]
+    time=duration*.6
+    if(button.matches(':focus-visible'))steps[0].focus({preventScroll:true})
+    refresh()
+  })
   play.onclick=()=>{auto=!auto;refresh()}
   seek.oninput=()=>{time=Math.min(total-1,+seek.value);auto=false;refresh()}
   if(!auto)time=settled
@@ -989,15 +1182,27 @@ function media(path,label,hero=false){
   if(path)return '<video aria-label="'+label+'" muted playsinline controls loop preload="metadata" src="'+path+'"></video>'
   return '<div class="placeholder"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg>'+(hero?'<strong>Project video</strong>':'')+'Coming soon</div>'
 }
-$('#project').innerHTML=media(videos.project,'Project video',true)
-taskTabs('#rollout-tasks',0,i=>{
+if(!videos.project)$('#project').hidden=true
+if(tasks.some(([key])=>videos[key].some(Boolean))){
+  $('#rollouts').hidden=false
+  $('a[href="#rollouts"]').hidden=false
+}
+if(videos.project)$('#project').innerHTML=media(videos.project,'Project video',true)
+if(!$('#rollouts').hidden)taskTabs('#rollout-tasks',0,i=>{
   const [key,title]=tasks[i]
   $('#clips').innerHTML=colors.map((c,j)=>'<div><h4 style="--bar:'+c+'">'+methods[j]+'</h4>'+media(videos[key][j],title+' · '+methods[j])+'</div>').join('')
 })
 
 // One selection controls the six-task summary and each task plot.
 const retentionButtons = $$('.rate-switch button')
+const observations={
+  '40':'At 40%, FOCUS-extra has the higher six-task mean of the two variants. On Insert Fork it reaches 98% success, up from 49% with all data. On Hang Cup both variants fall below the 60% baseline.',
+  '60':'At 60%, FOCUS-extra raises Place Pen in Cup success from 35% to 85%, but Thread Needle falls from 50% to 35%. FOCUS-history reaches 54% on Thread Needle and raises Ethernet success from 15% to 55%.',
+  '80':'At 80%, both variants improve on all data for Insert Fork and both fall below it for Thread Needle. On Ethernet, FOCUS-history reaches 40% and FOCUS-extra reaches 10%, compared with 15% for all data.'
+}
 function showRetention(rate){
+  $('#exceptions').textContent=observations[rate]
+  for(const el of $$('[data-cut]'))el.toggleAttribute('hidden',el.dataset.cut!==rate)
   for(const button of retentionButtons) pressed(button, button.dataset.rate===rate)
   const previous = $('.headline:not([hidden])')
   const next = $('#mean-results [data-summary="'+rate+'"]')
@@ -1052,6 +1257,39 @@ function revealCharts(){
   motion.addEventListener('change',configure)
 }
 revealCharts()
+
+const offlineTask=$('#offline-task')
+function updateRanking(){
+  $$('.ranking').forEach(plot=>plot.hidden=plot.dataset.task!==offlineTask.value)
+}
+offlineTask.onchange=updateRanking
+updateRanking()
+
+$$('.comparison').forEach(pair=>{
+  const crop=pair.querySelector('.crop')
+  crop.onclick=()=>pressed(crop,pair.classList.toggle('wrist-only'))
+  pair.querySelector('.restart').onclick=()=>{
+    for(const state of demos.filter(d=>pair.contains(d.video))){
+      state.run=true
+      state.seek(0)
+    }
+  }
+})
+const copyButton=$('#copy-citation')
+copyButton.onclick=async()=>{
+  const citation=$('#citation pre')
+  try{
+    await navigator.clipboard.writeText(citation.innerText)
+    copyButton.textContent='Copied'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(citation)
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    copyButton.textContent='Selected · copy manually'
+  }
+  setTimeout(()=>copyButton.textContent='Copy BibTeX',2500)
+}
   </script>
 </body>
 </html>
