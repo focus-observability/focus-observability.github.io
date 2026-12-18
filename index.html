@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="FOCUS estimates how well a robot’s observations explain demonstrated actions, then selects demonstrations for imitation learning.">
   <title>FOCUS · What Your Policy Cannot See</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cg%20stroke-width%3D%223.8%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M4%2015V9a5%205%200%20015-5h6M33%204h6a5%205%200%20015%205v6%22%20stroke%3D%22%23008f80%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M4%2033v6a5%205%200%20005%205h6M33%2044h6a5%205%200%20005-5v-6%22%20stroke%3D%22%23e49236%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2212.5%22%20fill%3D%22%23008f80%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M11.5%2024a12.5%2012.5%200%200025%200%22%20fill%3D%22%23e49236%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%226.7%22%20fill%3D%22white%22/%3E%0A%20%20%20%20%20%20%20%20%3C/svg%3E">
   <link rel="preload" href="assets/google-sans.ttf" as="font" type="font/ttf" crossorigin>
   <style>
     @font-face { font-family:"Google Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("assets/google-sans.ttf") format("truetype") }
@@ -20,11 +21,11 @@
     *{box-sizing:border-box}
     [hidden]{display:none!important}
     body{margin:0;color:var(--ink);background:white;font:17px/1.53 var(--sans);-webkit-font-smoothing:antialiased}
-    header,main,footer{width:var(--page);margin-inline:auto}
+    main,footer{width:var(--page);margin-inline:auto}
     h1,h2,h3,figure,p{margin:0}
     h1,h2,h3{line-height:1.15;font-weight:560;text-wrap:balance;letter-spacing:-.03em}
-    h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;grid-column:2/-1;margin-bottom:14px}
-    h1 span{display:block;font-size:.62em;font-weight:440;letter-spacing:-.032em;margin-top:8px}
+    h1{letter-spacing:-.04em;margin-bottom:20px}
+    h1 span{display:block;font-size:.83em;letter-spacing:-.036em;margin-top:5px}
     h2{font-size:clamp(28px,3vw,34px);margin-bottom:14px}
     h3{font-size:24px;letter-spacing:-.02em}
     p{ text-wrap:pretty }
@@ -35,7 +36,7 @@
     :focus-visible{outline:3px solid #1684b0;outline-offset:3px}
     img,video{display:block;width:100%;height:auto}
     .masthead,.wordmark,nav{display:flex;align-items:center}
-    .masthead{justify-content:space-between;border-bottom:1px solid var(--line);padding-block:22px}
+    .masthead{justify-content:space-between;border-bottom:1px solid var(--line);padding-block:14px}
     .wordmark{gap:9px;font:680 23px/1 var(--sans);letter-spacing:.025em}
     .wordmark svg{width:28px}
     nav{gap:clamp(14px,2.6vw,40px)}
@@ -43,7 +44,7 @@
     nav a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:6px}
     .placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;aspect-ratio:16/9;color:var(--sub);background:#f4f6f6;gap:6px;font-size:14px}
     .placeholder svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.55;fill:none}
-    #project .placeholder{flex-direction:row;justify-content:start;aspect-ratio:auto;background:none;font-size:15px;line-height:1.25;border-left:1px solid #bfcbca;padding-left:16px;margin-left:0}
+    #project .placeholder{flex-direction:row;justify-content:start;aspect-ratio:auto;background:none;font-size:15px;line-height:1.25;padding:0 5px}
     #project .placeholder svg{width:19px;height:19px;margin-right:3px}
     #project .placeholder strong{font-weight:530}
     #project .placeholder strong:after{content:" ·"}
@@ -94,19 +95,36 @@
     dialog .views{color:white;margin:8px auto 12px}
     dialog div:first-child{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px}
     dialog button,dialog button:hover{font-size:23px;color:white;padding:2px 8px}
-    .intro{margin-top:38px}
-    .authors,.resources,.credits{display:flex;align-items:baseline;flex-wrap:wrap}
-    .authors{gap:2px 18px;font-size:17px;font-weight:520}
-    .authors sup{color:var(--teal);line-height:0}
-    .affiliation{font-size:16px;margin-top:4px}
-    .credits{font-size:14px;color:var(--sub);gap:0 14px}
-    .credits a{color:inherit}
-    .resources{gap:16px;margin-top:14px;align-items:center;font-weight:580;font-size:16px}
-    .resources a{text-decoration:none}
-    .resources a:hover{text-decoration:underline}
-    #project:has(video){flex-basis:100%}
+    header{background:linear-gradient(101deg,#fff1e4 0%,#fffaf5 29%,#fff 50%,#e6f6ee 100%)}
+    .masthead,.intro{width:var(--page);margin:auto}
+    .intro{text-align:center;padding:clamp(30px,3.1vw,52px) 0 34px}
+    .intro h1{font-size:clamp(36px,4.6vw,56px);font-weight:580;line-height:1.13}
+    .authors{color:#1478b0;font-size:clamp(18px,1.65vw,22px);font-weight:450;line-height:1.55;text-wrap:balance}
+    .authors span{display:inline-block}
+    .authors span:not(:last-child):after{content:",";color:#405259}
+    .authors sup{color:#2d4b4f;line-height:0}
+    .affiliation{font-size:clamp(17px,1.55vw,20px);margin:6px 0 1px}
+    .credits{font-size:15px;color:var(--sub)}
+    .resources{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:19px}
+    .resources a{display:inline-flex;align-items:center;gap:7px;background:#292f30;color:white;border-radius:26px;font:500 16px/1.3 var(--sans);text-decoration:none;padding:10px 20px}
+    .resources a:hover{background:#006d62}
+    .resources a svg{width:17px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+    #project:has(video){flex-basis:100%;margin-top:16px}
+    #project:has(.placeholder){flex-basis:100%;display:grid;justify-content:center}
+    #project .placeholder{font-size:13px}
+    #project .placeholder svg{width:16px}
+    @media(max-width:600px){
+      .intro{padding:25px 0 23px}
+      .intro h1{font-size:clamp(29px,7.2vw,36px);margin-bottom:14px}
+      .intro h1 span{font-size:.74em}
+      .authors{font-size:16px}
+      .affiliation{font-size:16px}
+      .credits{font-size:13px}
+      .resources{margin-top:14px}
+      .resources a{padding:9px 17px;font-size:15px}
+    }
     .lesson{display:grid;grid-template-columns:44fr 52fr;gap:4%;align-items:center;margin:26px auto}
-    #walkthrough{border-block:1px solid var(--line);padding:26px 0}
+    #walkthrough{border-bottom:1px solid var(--line);padding:6px 0 26px}
     .lesson figcaption{margin:0;color:var(--ink)}
     .lesson h3{font-size:clamp(21px,2vw,25px);margin-bottom:13px;text-wrap:pretty}
     .steps button{display:flex;align-items:baseline;width:100%;padding:9px 8px 9px 12px;gap:11px;font-size:15.5px;line-height:1.45;font-weight:410;text-align:left;color:var(--sub);border-left:2px solid var(--line);text-wrap:pretty}
@@ -129,7 +147,7 @@
     .inserts .reveal img{margin-top:4px;aspect-ratio:808/472}
     .reveal{opacity:var(--detail);transform:translateY(calc((1 - var(--detail))*8px))}
     .inserts strong{opacity:var(--arrow)}
-    .pair strong,.ranks>strong,.recap>strong{display:block;margin-top:9px;font-weight:620}
+    .pair strong,.ranks>strong, .calculation strong{display:block;margin-top:9px;font-weight:620}
     .art-label{margin-bottom:6px;font-weight:550;color:var(--ink)}
     .wrists .photo,.cams .photo{aspect-ratio:1}
     .wrists img,.cams img{height:100%;object-fit:cover;position:absolute}
@@ -138,22 +156,16 @@
     .rank-row span{color:var(--sub)}
     .rank-row i{display:block;height:3.25cqw;background:currentColor;transform-origin:left;transform:scaleX(var(--mark));border-radius:2px}
     .rank-row b{opacity:var(--detail)}
-    .ranks>strong,.recap>strong{color:var(--teal);margin-top:4cqw}
+    .ranks>strong, .calculation strong{color:var(--teal);margin-top:4cqw}
     .cams{grid-template-columns:repeat(3,1fr);gap:3%}
     .aux,.aux .art-label,.keys span+span{color:#5648c9}
     .aux,.keys span+span{opacity:var(--extra)}
-    .keys{display:flex;justify-content:center;gap:5%;align-items:center;margin:4cqw auto;font-size:.93em}
+    .keys{display:flex;justify-content:center;gap:5%;align-items:center;margin:2cqw auto;font-size:.93em}
     .keys span:before{content:"";display:inline-block;vertical-align:middle;border-top:2.5px solid currentColor;width:7cqw;margin-right:6px}
     .keys span+span:before{border-top-style:dashed}
     .curve{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:2.7}
     .line0{clip-path:inset(0 calc(100% - var(--trace)) 0 0)}
     .line1{stroke:#5648c9;stroke-dasharray:7 5;clip-path:inset(0 calc(100% - var(--compare)) 0 0)}
-    .pred-row{display:grid;grid-template-columns:57% 1fr;align-items:center;gap:3%}
-    .axis{width:57%;color:var(--sub);font-size:.88em}
-    .verdict{opacity:var(--score);text-wrap:balance}
-    .recap .pair{width:100%;margin:6cqw 0}
-    .recap .pair strong{opacity:var(--score)}
-    .recap .reveal{opacity:var(--score)}
     .playline{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--sub)}
     .playline a{text-decoration:none;font-weight:530}
     .playline .play{padding:8px;background:#edf5f3;color:var(--teal);border-radius:50%;display:grid}
@@ -163,6 +175,30 @@
     .counter{font-variant-numeric:tabular-nums}
     .equation{font:21px Georgia,serif;text-align:center;margin:15px auto}
     .lesson+section{margin-top:34px}
+    .rim{display:block;font-size:.9em;opacity:var(--mark);margin-top:4px}
+    .cams .photo i{border-width:2.5px}
+    .curve .axes{stroke:#a2adad;stroke-width:1.5}
+    .pred-row{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:5%;margin-top:2cqw}
+    .plot{font-size:.88em;color:var(--sub)}
+    .ordinate{text-align:left}
+    .axis{display:flex;justify-content:space-between}
+    .verdict{opacity:var(--score);text-wrap:balance;font-size:.96em}
+    .verdict strong{display:block;margin-top:8px}
+    .how-read{margin:8px 0 18px;border-left:3px solid #c2d9d5;padding:3px 0 3px 14px;color:#394a50;font-size:16px}
+    .calculation{width:95%;margin:auto}
+    .calculation .art-label{font-size:1.25em;font-weight:600}
+    .calculation p{font-size:.94em;color:var(--sub);text-wrap:balance}
+    .odds{display:grid;grid-template-columns:2.2fr 1fr 1fr;margin:3cqw 0 4cqw;align-items:stretch;font-variant-numeric:tabular-nums}
+    .odds>*{padding:2cqw 0;border-bottom:1px solid var(--line)}
+    .odds span{text-align:left}
+    .odds .added{opacity:var(--detail);color:#5648c9}
+    .math-step{font-family:Georgia,serif;opacity:var(--extra);line-height:1.6;font-variant-numeric:tabular-nums}
+    .calculation .math-step strong{display:block;margin:1.4cqw 0;font:600 1.08em var(--sans);color:var(--rust)}
+    .calculation .explain{opacity:var(--score)}
+    @media(max-width:600px){.how-read{font-size:14px}.keys{gap:3%}.keys span:before{width:5cqw}}
+
+    #method-animation .scene{min-height:max(75cqw,245px)}
+    @media(max-width:600px){#method-animation .scene{min-height:max(80cqw,245px)}}
     .comparison h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:21px}
     .comparison small{font-size:14px;letter-spacing:0;color:var(--sub);font-weight:420}
     .example-set h4{gap:9px;margin-bottom:6px}
@@ -170,24 +206,6 @@
     .example-set h4 span{font-size:14px}
     .views{margin-top:5px;font-size:13px}
     .transport{margin-top:0}
-    #results figcaption strong{color:var(--ink);margin-right:8px}
-    .chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4%;margin:18px auto}
-    .graph{border-top:1px solid #b9c8c5;padding-top:12px;min-width:0}
-    .graph h4{font-size:18px;letter-spacing:-.02em;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin:0 0 6px;font-weight:600}
-    .graph h4 span{font-size:14px;font-weight:430;color:var(--sub);letter-spacing:0}
-    .graph h4 b{color:var(--ink)}
-    .graph table{table-layout:fixed;font-variant-numeric:tabular-nums;font-size:14px;margin:0}
-    .graph th,.graph td{padding:4px 0;border:none;text-align:left;height:30px}
-    .graph tr>:first-child{width:28%}
-    .graph th{font-weight:500}
-    .graph thead th{font-size:13px;color:var(--sub)}
-    .graph td,.graph thead th:not(:first-child){padding-left:3%;text-align:center}
-    .graph td b{display:inline-block;min-width:2ch;width:26%;text-align:right;font-weight:550}
-    .graph .track{display:inline-block;width:74%;height:10px;background:#eef1f1;position:relative;text-align:left;vertical-align:baseline;border-radius:1px}
-    .track:after{content:"";position:absolute;top:-3px;bottom:-3px;width:1.5px;left:var(--base);background:#273334;box-shadow:0 0 0 .6px #fffd}
-    .track i{display:block;height:100%;background:var(--bar);border-radius:1px}
-    .m2{--bar:#d87b2c}.m3{--bar:#008276}.m1{--bar:#967bb7}.m6{--bar:#577aa8}
-    .graph tbody tr:hover{background:#f6f9f8}
     details p{font-size:16px;margin-top:12px}
     .table-wrap tr:nth-child(3n) td,.table-wrap tr:nth-child(3n) th{border-bottom:1px solid #9bafac}
     .slots h4{font-size:15px;font-weight:540;display:flex;align-items:center;gap:6px}
@@ -196,13 +214,11 @@
       .slots,.tasks{grid-template-columns:repeat(2,1fr)}
       .tasks{grid-template-columns:repeat(3,1fr)}
       .tasks button{font-size:15px}
-      .graph table{font-size:13px}
-      .graph tr>:first-child{width:31%}
       .steps button{font-size:14px;padding:6px 4px 6px 9px}
     }
     @media(max-width:820px){
       :root{--page:min(92%,650px)}
-      .chart,.lesson{grid-template-columns:1fr;gap:16px}
+      .lesson{grid-template-columns:1fr;gap:16px}
       .lesson .visual{grid-row:1;max-width:460px}
       .lesson figcaption{grid-row:2}
       .steps button{font-size:15px;padding-block:8px}
@@ -211,10 +227,7 @@
       .masthead{flex-direction:column;align-items:start;gap:10px;padding-block:15px 8px}
       nav{width:100%;justify-content:space-between;gap:8px}
       nav a{font-size:14px}
-      .intro{margin-top:28px}
       .comparison{grid-template-columns:1fr;gap:9px}
-      .graph tr>:first-child{width:27%}
-      .graph table{font-size:14px}
     }
     @media(max-width:600px){
       :root{--page:calc(100% - 32px)}
@@ -225,11 +238,6 @@
       nav a{padding:5px 0}
       h1{font-size:clamp(31px,8.7vw,46px);margin-bottom:14px}
       h1 span{font-size:.64em;line-height:1.23;margin-top:7px}
-      .authors{font-size:15px;gap:2px 12px}
-      .affiliation{font-size:15px}
-      .credits{font-size:13px;display:block}
-      .resources{gap:6px 12px;font-size:14px}
-      #project .placeholder{font-size:13px;padding-left:10px;gap:4px}
       #project .placeholder svg,.counter{display:none}
       #walkthrough{padding-block:15px}
       h2{font-size:28px}
@@ -239,23 +247,89 @@
       .steps button strong{font-size:15px}
       .steps button{font-size:14px}
       figcaption,.note{font-size:14px;margin-top:12px}
-      .graph table{font-size:12px}
-      .graph tr>:first-child{width:30%}
-      .graph .track{width:67%}
-      .graph td b{width:33%}
-      .graph h4{font-size:16px}
-      .graph h4 span{font-size:13px}
       .tasks button,.slots h4{font-size:14px}
       .slots .placeholder{font-size:13px}
       footer{font-size:12px}
     }
     @media(max-width:365px){
-      .graph tr>:first-child{width:33%}
-      .graph .track{width:60%}
-      .graph td b{width:40%}
       .scene{font-size:12px}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    #results{--history:#008071;--extra:#d47927;--deminf:#8c80ae;--qoq:#53769a}
+    .m0{--bar:#7e8c90}.m1{--bar:var(--deminf)}.m2{--bar:var(--extra)}.m3{--bar:var(--history)}.m6{--bar:var(--qoq)}
+    .headline{display:grid;grid-template-columns:35fr 61fr;gap:4%;align-items:center;border-block:1px solid var(--line);padding:23px 0}
+    .headline figcaption{margin:0;color:var(--ink);font-size:16px}
+    .headline figcaption strong{font-size:clamp(38px,4.4vw,52px);font-weight:630;letter-spacing:-.045em;color:var(--teal);line-height:1.08;display:block}
+    .headline figcaption small{font-size:.36em;letter-spacing:-.02em;font-weight:560;white-space:nowrap}
+    .headline figcaption p{margin-top:10px}
+    .means h3{font-size:18px;margin-bottom:11px}
+    .mean-row{display:grid;grid-template-columns:115px 1fr 56px 77px;gap:9px;align-items:center;min-height:33px;font-size:15px;font-variant-numeric:tabular-nums}
+    .mean-row span{font-weight:520}
+    .mean-track{display:block;position:relative;background:#f0f3f3;border-radius:2px}
+    .mean-track i{height:16px;display:block;border-radius:2px;background:var(--bar)}
+    .mean-track:after{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--all);border-left:1px dashed #1f3434}
+    .mean-row b,.mean-row strong{text-align:right;font-size:15px;font-weight:600}
+    .mean-row strong{color:var(--sub);font-weight:480;font-size:14px}
+    .m3 strong,.m2 strong{color:var(--teal);font-weight:650}
+    .m2 strong{color:#aa5006}
+    .breakdown{margin-top:28px}
+    .breakdown h3{font-size:23px}
+    .breakdown figcaption{margin-top:7px}
+    .gain-grid{--task:21%;--name:130px;--cols:var(--name) repeat(3,minmax(0,1fr));margin-top:16px;font-variant-numeric:tabular-nums}
+    .gain-labels,.gain-row{display:grid;grid-template-columns:var(--cols);align-items:center;font-size:14px}
+    .gain-labels{padding-left:var(--task);color:var(--sub);background:white;position:sticky;top:0;z-index:1;border-bottom:1px solid #c5d2d1}
+    .gain-labels b{text-align:center;padding:8px;color:var(--ink);font-size:16px;font-weight:600}
+    .gain-labels b:nth-child(3),.gain-row .gain:nth-child(3){background:#f0f8f6}
+    .task-gain{display:grid;grid-template-columns:var(--task) minmax(0,1fr);border-bottom:1px solid var(--line)}
+    .task-gain h4{font-size:17px;font-weight:580;margin:0;align-self:center;line-height:1.25;text-wrap:balance;padding-right:14px}
+    .task-gain small{font-size:14px;font-weight:400;color:var(--sub);display:block;margin-top:5px}
+    .gain-row{line-height:1.25}
+    .gain-row>span{display:flex;align-items:center;gap:6px}
+    .gain-row>span:before{content:"";width:8px;height:8px;background:var(--bar);border-radius:2px}
+    .gain-row .gain{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 34px;gap:6px;padding:6px 13px}
+    .gain-row:first-child .gain{padding-top:11px}
+    .gain-row:last-child .gain{padding-bottom:11px}
+    .gain b{font-weight:550;text-align:right}
+    .scale{height:11px;position:relative;background:linear-gradient(to right,#8a9b9b15,#8a9b9b15)}
+    .scale:before{content:"";position:absolute;left:33.33333%;top:-4px;bottom:-4px;width:1px;background:#5d7574}
+    .scale i{position:absolute;top:0;height:100%;background:var(--bar);border-radius:1px}
+    .gain-row:hover{background:#f6f8f7}
+    @media(max-width:960px){
+      .mean-row{grid-template-columns:108px 1fr 50px 72px;gap:6px;font-size:14px}
+      .gain-grid{--name:118px;--task:19%}
+      .gain-row .gain{padding-inline:8px}
+    }
+    @media(max-width:820px){
+      .headline{grid-template-columns:1fr;gap:18px;padding-block:18px}
+      .headline figcaption p{margin-top:5px}
+      .gain-grid{--task:0px}
+      .task-gain{display:block}
+      .task-gain h4{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0 4px}
+      .task-gain small{margin:0;white-space:nowrap}
+      .gain-labels b:nth-child(3),.gain-row .gain:nth-child(3){background:transparent}
+      .gain-labels b:nth-child(3){color:var(--teal)}
+    }
+    @media(max-width:540px){
+      .headline figcaption{font-size:15px}
+      .headline figcaption strong{font-size:39px}
+      .mean-row{grid-template-columns:98px 1fr 43px 62px;font-size:13px;gap:4px}
+      .mean-row b,.mean-row strong{font-size:12px}
+      .mean-track i{height:13px}
+      .gain-grid{--name:98px}
+      .gain-row,.gain-labels{font-size:12px}
+      .gain-labels b{font-size:14px}
+      .gain-row .gain{grid-template-columns:1fr 24px;gap:2px;padding-inline:4px}
+      .gain-row>span{gap:4px}
+      .gain-row>span:before{width:6px;height:6px}
+      .task-gain h4{font-size:15px}
+      .task-gain small{font-size:12px}
+    }
+    @media(max-width:365px){
+      .gain-grid{--name:83px}
+      .gain-row>span:before{display:none}
+      .gain-row .gain{padding-inline:2px}
+      .mean-row{grid-template-columns:86px 1fr 40px 58px;font-size:12px;gap:3px}
+    }
   </style>
 </head>
 <body id="top">
@@ -280,14 +354,14 @@
     <div class="intro">
       <h1>What Your Policy Cannot See:<span> Robot Data Curation via Observability Estimation</span></h1>
       <div class="authors">
-        <span>Tian Gao<sup>∗</sup></span><span>Zhengxu Yan<sup>∗</sup></span><span>Anubha Mahajan</span><span>Rohan Tan Bhowmik</span>
-        <span>Joey Hejna</span><span>Dorsa Sadigh</span><span>Chelsea Finn</span>
+        <span>Tian Gao<sup>∗</sup></span> <span>Zhengxu Yan<sup>∗</sup></span> <span>Anubha Mahajan</span> <span>Rohan Tan Bhowmik</span>
+        <span>Joey Hejna</span> <span>Dorsa Sadigh</span> <span>Chelsea Finn</span>
       </div>
       <div class="affiliation">Stanford University</div>
-      <div class="credits"><span>∗Equal contribution.</span> <span>Correspondence to: Tian Gao &lt;<a href="mailto:tiangao@stanford.edu">tiangao@stanford.edu</a>&gt;.</span></div>
+      <div class="credits">∗ Equal contribution</div>
       <div class="resources">
-        <a href="https://arxiv.org/abs/2612.29411">arXiv ↗</a>
-        <a href="https://arxiv.org/pdf/2612.29411">Paper PDF ↗</a>
+        <a href="https://arxiv.org/abs/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 18M18 4 6 20M7 3l13 15"/></svg>arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper PDF</a>
         <div id="project"></div>
       </div>
     </div>
@@ -343,34 +417,49 @@
     </section>
     <section id="method">
       <h2>Approach</h2>
-      <p>We train two models to predict the demonstrator’s next action. Both see the exterior and wrist images and the robot’s state. We give one model an additional image and check whether it changes the prediction.</p>
+      <p>The robot is holding a pen above a cup. Can it tell which way to move? We train two models on the same demonstrations to predict the next action. Both see the exterior and wrist images and the robot’s state. Only the second model sees the extra camera.</p>
       <figure id="method-animation" class="lesson" aria-label="Figure 2">
       <figcaption>
-        <h3>What does an extra camera tell us?</h3>
+        <h3>What changes when we add a camera?</h3>
         <div class="steps"><button data-step="0" aria-pressed="true" aria-controls="pane-2-0">
-          <b>1</b><span><strong>The wrist camera sees the cup.</strong>The robot has to lower a pen into the cup. A peak marks a likely move. The solid curve uses the policy views. Adding the extra view (dashed) barely changes the prediction.</span></button><button data-step="1" aria-pressed="false" aria-controls="pane-2-1">
-          <b>2</b><span><strong>The opening disappears from view.</strong>Two moves now look plausible from the policy views. The extra camera shows where the cup is. The dashed curve favors one move, revealing what the policy missed.</span></button><button data-step="2" aria-pressed="false" aria-controls="pane-2-2">
-          <b>3</b><span><strong>Measure the change.</strong>KL divergence measures how much the predictions differ. A bigger change means a lower score for that step. FOCUS averages these scores over the demonstration.</span></button></div>
+          <b>1</b><span><strong>The wrist camera sees the rim.</strong>The black line shows likely moves given the exterior and wrist views. The dashed line adds the extra camera. Both predict a move to the right, so the extra view adds little.</span></button><button data-step="1" aria-pressed="false" aria-controls="pane-2-1">
+          <b>2</b><span><strong>The exterior camera still sees the cup.</strong>The wrist camera now sees the end of the pen but misses the rim. Two peaks mean either a left or a right correction looks plausible. The extra camera resolves the ambiguity.</span></button><button data-step="2" aria-pressed="false" aria-controls="pane-2-2">
+          <b>3</b><span><strong>Turn the difference into a score.</strong>Suppose the extra view shifts the odds of moving right from 50% to 90%. KL divergence measures this change across both moves. We use its negative as the step score, then average the scores over the demonstration.</span></button></div>
       </figcaption>
       <div class="visual">
-        <div class="stage"><div class="scene" id="pane-2-0" ><div class="predict"><div class="cams"><div class="full"><div class="art-label">Exterior</div>
-              <div class="photo"><img src="assets/paper-pen-front.webp" alt="Exterior view during pen placement">
-      <i style="left:62%;top:56%;width:17%"></i></div></div><div class="full"><div class="art-label">Wrist</div>
-              <div class="photo"><img src="assets/paper-pen-hand.webp" alt="Wrist view during pen placement">
-      <i style="left:41%;top:15%;width:29%"></i></div></div><div class="aux"><div class="art-label">Extra</div>
-              <div class="photo"><img src="assets/paper-pen-side.webp" alt="Extra view during pen placement">
-      <i style="left:42%;top:51%;width:23%"></i></div></div></div><div class="keys"><span>Policy views</span><span>With extra camera</span></div>
-          <div class="pred-row"><svg viewBox="0 0 300 96" class="curve" role="img" aria-label="The two predictions nearly overlap"><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,86.99 65,86.99 66,86.99 67,86.99 68,86.99 69,86.99 70,86.99 71,86.99 72,86.98 73,86.98 74,86.98 75,86.98 76,86.97 77,86.97 78,86.96 79,86.96 80,86.95 81,86.95 82,86.94 83,86.93 84,86.92 85,86.91 86,86.90 87,86.88 88,86.87 89,86.85 90,86.83 91,86.81 92,86.79 93,86.76 94,86.74 95,86.70 96,86.67 97,86.63 98,86.59 99,86.54 100,86.49 101,86.43 102,86.37 103,86.30 104,86.23 105,86.15 106,86.06 107,85.96 108,85.85 109,85.74 110,85.61 111,85.48 112,85.33 113,85.18 114,85.00 115,84.82 116,84.62 117,84.41 118,84.18 119,83.94 120,83.68 121,83.40 122,83.10 123,82.78 124,82.45 125,82.09 126,81.71 127,81.31 128,80.88 129,80.43 130,79.96 131,79.46 132,78.94 133,78.39 134,77.82 135,77.22 136,76.59 137,75.93 138,75.25 139,74.54 140,73.81 141,73.05 142,72.27 143,71.45 144,70.62 145,69.76 146,68.88 147,67.98 148,67.05 149,66.11 150,65.15 151,64.17 152,63.18 153,62.18 154,61.17 155,60.15 156,59.12 157,58.09 158,57.06 159,56.02 160,55.00 161,53.98 162,52.97 163,51.97 164,50.98 165,50.02 166,49.07 167,48.15 168,47.25 169,46.39 170,45.55 171,44.76 172,44.00 173,43.27 174,42.60 175,41.96 176,41.38 177,40.84 178,40.36 179,39.92 180,39.54 181,39.22 182,38.96 183,38.75 184,38.60 185,38.51 186,38.48 187,38.51 188,38.60 189,38.75 190,38.96 191,39.22 192,39.54 193,39.92 194,40.36 195,40.84 196,41.38 197,41.96 198,42.60 199,43.27 200,44.00 201,44.76 202,45.55 203,46.39 204,47.25 205,48.15 206,49.07 207,50.02 208,50.98 209,51.97 210,52.97 211,53.98 212,55.00 213,56.02 214,57.06 215,58.09 216,59.12 217,60.15 218,61.17 219,62.18 220,63.18 221,64.17 222,65.15 223,66.11 224,67.05 225,67.98 226,68.88 227,69.76 228,70.62 229,71.45 230,72.27 231,73.05 232,73.81 233,74.54 234,75.25 235,75.93 236,76.59 237,77.22 238,77.82 239,78.39 240,78.94 241,79.46 242,79.96 243,80.43 244,80.88 245,81.31 246,81.71 247,82.09 248,82.45 249,82.78 250,83.10 251,83.40 252,83.68 253,83.94 254,84.18 255,84.41 256,84.62 257,84.82 258,85.00 259,85.18 260,85.33 261,85.48 262,85.61 263,85.74 264,85.85 265,85.96 266,86.06 267,86.15 268,86.23 269,86.30 270,86.37 271,86.43 272,86.49 273,86.54 274,86.59 275,86.63 276,86.67 277,86.70 278,86.74 279,86.76 280,86.79 281,86.81 282,86.83 283,86.85 284,86.87 285,86.88 286,86.90 287,86.91 288,86.92 289,86.93 290,86.94 291,86.95 292,86.95 293,86.96 294,86.96 295,86.97 296,86.97 297,86.98 298,86.98 299,86.98 300,86.98" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,86.99 90,86.99 91,86.99 92,86.99 93,86.99 94,86.99 95,86.98 96,86.98 97,86.98 98,86.97 99,86.97 100,86.96 101,86.95 102,86.95 103,86.94 104,86.92 105,86.91 106,86.90 107,86.88 108,86.86 109,86.83 110,86.81 111,86.78 112,86.74 113,86.70 114,86.65 115,86.60 116,86.54 117,86.48 118,86.40 119,86.31 120,86.22 121,86.11 122,85.99 123,85.85 124,85.70 125,85.53 126,85.35 127,85.14 128,84.91 129,84.66 130,84.39 131,84.08 132,83.75 133,83.39 134,83.00 135,82.57 136,82.10 137,81.60 138,81.06 139,80.47 140,79.85 141,79.17 142,78.45 143,77.69 144,76.87 145,76.01 146,75.09 147,74.12 148,73.11 149,72.04 150,70.92 151,69.75 152,68.54 153,67.27 154,65.96 155,64.61 156,63.22 157,61.80 158,60.34 159,58.85 160,57.34 161,55.80 162,54.26 163,52.70 164,51.14 165,49.59 166,48.04 167,46.51 168,45.00 169,43.53 170,42.09 171,40.69 172,39.34 173,38.06 174,36.83 175,35.68 176,34.60 177,33.61 178,32.71 179,31.90 180,31.19 181,30.58 182,30.07 183,29.68 184,29.39 185,29.22 186,29.17 187,29.22 188,29.39 189,29.68 190,30.07 191,30.58 192,31.19 193,31.90 194,32.71 195,33.61 196,34.60 197,35.68 198,36.83 199,38.06 200,39.34 201,40.69 202,42.09 203,43.53 204,45.00 205,46.51 206,48.04 207,49.59 208,51.14 209,52.70 210,54.26 211,55.80 212,57.34 213,58.85 214,60.34 215,61.80 216,63.22 217,64.61 218,65.96 219,67.27 220,68.54 221,69.75 222,70.92 223,72.04 224,73.11 225,74.12 226,75.09 227,76.01 228,76.87 229,77.69 230,78.45 231,79.17 232,79.85 233,80.47 234,81.06 235,81.60 236,82.10 237,82.57 238,83.00 239,83.39 240,83.75 241,84.08 242,84.39 243,84.66 244,84.91 245,85.14 246,85.35 247,85.53 248,85.70 249,85.85 250,85.99 251,86.11 252,86.22 253,86.31 254,86.40 255,86.48 256,86.54 257,86.60 258,86.65 259,86.70 260,86.74 261,86.78 262,86.81 263,86.83 264,86.86 265,86.88 266,86.90 267,86.91 268,86.92 269,86.94 270,86.95 271,86.95 272,86.96 273,86.97 274,86.97 275,86.98 276,86.98 277,86.98 278,86.99 279,86.99 280,86.99 281,86.99 282,86.99 283,86.99 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg><strong class="full verdict">Small KL · Higher score</strong></div>
-          <div class="axis">Possible actions →</div></div></div><div class="scene" id="pane-2-1" hidden><div class="predict"><div class="cams"><div class="partial"><div class="art-label">Exterior</div>
-              <div class="photo"><img src="assets/paper-blocked-front.webp" alt="Exterior view during pen placement">
-      <i style="left:62%;top:56%;width:17%"></i></div></div><div class="partial"><div class="art-label">Wrist</div>
-              <div class="photo"><img src="assets/paper-blocked-hand.webp" alt="Wrist view during pen placement">
-      <i style="left:37%;top:52%;width:24%"></i></div></div><div class="aux"><div class="art-label">Extra</div>
-              <div class="photo"><img src="assets/paper-blocked-side.webp" alt="Extra view during pen placement">
-      <i style="left:42%;top:51%;width:23%"></i></div></div></div><div class="keys"><span>Policy views</span><span>With extra camera</span></div>
-          <div class="pred-row"><svg viewBox="0 0 300 96" class="curve" role="img" aria-label="Two peaks narrow to one"><polyline points="0,86.90 1,86.89 2,86.87 3,86.85 4,86.83 5,86.81 6,86.78 7,86.75 8,86.72 9,86.68 10,86.64 11,86.59 12,86.54 13,86.48 14,86.41 15,86.34 16,86.26 17,86.17 18,86.08 19,85.97 20,85.86 21,85.73 22,85.59 23,85.44 24,85.28 25,85.10 26,84.91 27,84.70 28,84.48 29,84.23 30,83.98 31,83.70 32,83.40 33,83.09 34,82.75 35,82.39 36,82.01 37,81.61 38,81.19 39,80.75 40,80.28 41,79.79 42,79.28 43,78.74 44,78.19 45,77.61 46,77.02 47,76.40 48,75.76 49,75.11 50,74.44 51,73.76 52,73.07 53,72.36 54,71.64 55,70.92 56,70.19 57,69.46 58,68.73 59,68.00 60,67.28 61,66.57 62,65.86 63,65.17 64,64.50 65,63.84 66,63.21 67,62.61 68,62.03 69,61.48 70,60.97 71,60.49 72,60.05 73,59.65 74,59.29 75,58.97 76,58.70 77,58.48 78,58.31 79,58.18 80,58.11 81,58.08 82,58.11 83,58.18 84,58.30 85,58.48 86,58.70 87,58.97 88,59.28 89,59.64 90,60.04 91,60.48 92,60.95 93,61.46 94,62.01 95,62.59 96,63.19 97,63.82 98,64.46 99,65.13 100,65.82 101,66.51 102,67.22 103,67.93 104,68.65 105,69.36 106,70.08 107,70.79 108,71.50 109,72.19 110,72.87 111,73.54 112,74.19 113,74.83 114,75.44 115,76.04 116,76.60 117,77.15 118,77.67 119,78.16 120,78.62 121,79.05 122,79.45 123,79.82 124,80.16 125,80.47 126,80.74 127,80.98 128,81.19 129,81.36 130,81.50 131,81.61 132,81.68 133,81.71 134,81.71 135,81.68 136,81.61 137,81.50 138,81.36 139,81.19 140,80.98 141,80.74 142,80.47 143,80.16 144,79.82 145,79.45 146,79.05 147,78.62 148,78.16 149,77.67 150,77.15 151,76.60 152,76.04 153,75.44 154,74.83 155,74.19 156,73.54 157,72.87 158,72.19 159,71.50 160,70.79 161,70.08 162,69.36 163,68.65 164,67.93 165,67.22 166,66.51 167,65.82 168,65.13 169,64.46 170,63.82 171,63.19 172,62.59 173,62.01 174,61.46 175,60.95 176,60.48 177,60.04 178,59.64 179,59.28 180,58.97 181,58.70 182,58.48 183,58.30 184,58.18 185,58.11 186,58.08 187,58.11 188,58.18 189,58.31 190,58.48 191,58.70 192,58.97 193,59.29 194,59.65 195,60.05 196,60.49 197,60.97 198,61.48 199,62.03 200,62.61 201,63.21 202,63.84 203,64.50 204,65.17 205,65.86 206,66.57 207,67.28 208,68.00 209,68.73 210,69.46 211,70.19 212,70.92 213,71.64 214,72.36 215,73.07 216,73.76 217,74.44 218,75.11 219,75.76 220,76.40 221,77.02 222,77.61 223,78.19 224,78.74 225,79.28 226,79.79 227,80.28 228,80.75 229,81.19 230,81.61 231,82.01 232,82.39 233,82.75 234,83.09 235,83.40 236,83.70 237,83.98 238,84.23 239,84.48 240,84.70 241,84.91 242,85.10 243,85.28 244,85.44 245,85.59 246,85.73 247,85.86 248,85.97 249,86.08 250,86.17 251,86.26 252,86.34 253,86.41 254,86.48 255,86.54 256,86.59 257,86.64 258,86.68 259,86.72 260,86.75 261,86.78 262,86.81 263,86.83 264,86.85 265,86.87 266,86.89 267,86.90 268,86.92 269,86.93 270,86.94 271,86.95 272,86.95 273,86.96 274,86.97 275,86.97 276,86.97 277,86.98 278,86.98 279,86.98 280,86.99 281,86.99 282,86.99 283,86.99 284,86.99 285,86.99 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,87.00 90,87.00 91,87.00 92,87.00 93,87.00 94,87.00 95,87.00 96,87.00 97,87.00 98,87.00 99,87.00 100,87.00 101,87.00 102,87.00 103,87.00 104,87.00 105,87.00 106,87.00 107,87.00 108,87.00 109,87.00 110,87.00 111,87.00 112,87.00 113,87.00 114,87.00 115,87.00 116,87.00 117,87.00 118,87.00 119,87.00 120,87.00 121,87.00 122,87.00 123,86.99 124,86.99 125,86.99 126,86.99 127,86.98 128,86.98 129,86.97 130,86.96 131,86.94 132,86.93 133,86.91 134,86.88 135,86.85 136,86.80 137,86.75 138,86.69 139,86.61 140,86.51 141,86.39 142,86.24 143,86.06 144,85.85 145,85.59 146,85.29 147,84.93 148,84.51 149,84.02 150,83.44 151,82.78 152,82.01 153,81.14 154,80.14 155,79.02 156,77.75 157,76.34 158,74.77 159,73.03 160,71.13 161,69.05 162,66.80 163,64.38 164,61.79 165,59.03 166,56.13 167,53.08 168,49.92 169,46.65 170,43.31 171,39.92 172,36.51 173,33.11 174,29.76 175,26.50 176,23.35 177,20.37 178,17.58 179,15.03 180,12.73 181,10.74 182,9.07 183,7.74 184,6.78 185,6.20 186,6.00 187,6.20 188,6.78 189,7.74 190,9.07 191,10.74 192,12.73 193,15.03 194,17.58 195,20.37 196,23.35 197,26.50 198,29.76 199,33.11 200,36.51 201,39.92 202,43.31 203,46.65 204,49.92 205,53.08 206,56.13 207,59.03 208,61.79 209,64.38 210,66.80 211,69.05 212,71.13 213,73.03 214,74.77 215,76.34 216,77.75 217,79.02 218,80.14 219,81.14 220,82.01 221,82.78 222,83.44 223,84.02 224,84.51 225,84.93 226,85.29 227,85.59 228,85.85 229,86.06 230,86.24 231,86.39 232,86.51 233,86.61 234,86.69 235,86.75 236,86.80 237,86.85 238,86.88 239,86.91 240,86.93 241,86.94 242,86.96 243,86.97 244,86.98 245,86.98 246,86.99 247,86.99 248,86.99 249,86.99 250,87.00 251,87.00 252,87.00 253,87.00 254,87.00 255,87.00 256,87.00 257,87.00 258,87.00 259,87.00 260,87.00 261,87.00 262,87.00 263,87.00 264,87.00 265,87.00 266,87.00 267,87.00 268,87.00 269,87.00 270,87.00 271,87.00 272,87.00 273,87.00 274,87.00 275,87.00 276,87.00 277,87.00 278,87.00 279,87.00 280,87.00 281,87.00 282,87.00 283,87.00 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg><strong class="partial verdict">Large KL · Lower score</strong></div>
-          <div class="axis">Possible actions →</div></div></div><div class="scene" id="pane-2-2" hidden><div class="recap"><div class="keys"><span>Policy views</span><span>With extra camera</span></div><div class="pair"><div class="full"><div class="art-label">Opening visible</div><svg viewBox="0 0 300 96" class="curve" role="img" aria-label="The two predictions nearly overlap"><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,86.99 65,86.99 66,86.99 67,86.99 68,86.99 69,86.99 70,86.99 71,86.99 72,86.98 73,86.98 74,86.98 75,86.98 76,86.97 77,86.97 78,86.96 79,86.96 80,86.95 81,86.95 82,86.94 83,86.93 84,86.92 85,86.91 86,86.90 87,86.88 88,86.87 89,86.85 90,86.83 91,86.81 92,86.79 93,86.76 94,86.74 95,86.70 96,86.67 97,86.63 98,86.59 99,86.54 100,86.49 101,86.43 102,86.37 103,86.30 104,86.23 105,86.15 106,86.06 107,85.96 108,85.85 109,85.74 110,85.61 111,85.48 112,85.33 113,85.18 114,85.00 115,84.82 116,84.62 117,84.41 118,84.18 119,83.94 120,83.68 121,83.40 122,83.10 123,82.78 124,82.45 125,82.09 126,81.71 127,81.31 128,80.88 129,80.43 130,79.96 131,79.46 132,78.94 133,78.39 134,77.82 135,77.22 136,76.59 137,75.93 138,75.25 139,74.54 140,73.81 141,73.05 142,72.27 143,71.45 144,70.62 145,69.76 146,68.88 147,67.98 148,67.05 149,66.11 150,65.15 151,64.17 152,63.18 153,62.18 154,61.17 155,60.15 156,59.12 157,58.09 158,57.06 159,56.02 160,55.00 161,53.98 162,52.97 163,51.97 164,50.98 165,50.02 166,49.07 167,48.15 168,47.25 169,46.39 170,45.55 171,44.76 172,44.00 173,43.27 174,42.60 175,41.96 176,41.38 177,40.84 178,40.36 179,39.92 180,39.54 181,39.22 182,38.96 183,38.75 184,38.60 185,38.51 186,38.48 187,38.51 188,38.60 189,38.75 190,38.96 191,39.22 192,39.54 193,39.92 194,40.36 195,40.84 196,41.38 197,41.96 198,42.60 199,43.27 200,44.00 201,44.76 202,45.55 203,46.39 204,47.25 205,48.15 206,49.07 207,50.02 208,50.98 209,51.97 210,52.97 211,53.98 212,55.00 213,56.02 214,57.06 215,58.09 216,59.12 217,60.15 218,61.17 219,62.18 220,63.18 221,64.17 222,65.15 223,66.11 224,67.05 225,67.98 226,68.88 227,69.76 228,70.62 229,71.45 230,72.27 231,73.05 232,73.81 233,74.54 234,75.25 235,75.93 236,76.59 237,77.22 238,77.82 239,78.39 240,78.94 241,79.46 242,79.96 243,80.43 244,80.88 245,81.31 246,81.71 247,82.09 248,82.45 249,82.78 250,83.10 251,83.40 252,83.68 253,83.94 254,84.18 255,84.41 256,84.62 257,84.82 258,85.00 259,85.18 260,85.33 261,85.48 262,85.61 263,85.74 264,85.85 265,85.96 266,86.06 267,86.15 268,86.23 269,86.30 270,86.37 271,86.43 272,86.49 273,86.54 274,86.59 275,86.63 276,86.67 277,86.70 278,86.74 279,86.76 280,86.79 281,86.81 282,86.83 283,86.85 284,86.87 285,86.88 286,86.90 287,86.91 288,86.92 289,86.93 290,86.94 291,86.95 292,86.95 293,86.96 294,86.96 295,86.97 296,86.97 297,86.98 298,86.98 299,86.98 300,86.98" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,86.99 90,86.99 91,86.99 92,86.99 93,86.99 94,86.99 95,86.98 96,86.98 97,86.98 98,86.97 99,86.97 100,86.96 101,86.95 102,86.95 103,86.94 104,86.92 105,86.91 106,86.90 107,86.88 108,86.86 109,86.83 110,86.81 111,86.78 112,86.74 113,86.70 114,86.65 115,86.60 116,86.54 117,86.48 118,86.40 119,86.31 120,86.22 121,86.11 122,85.99 123,85.85 124,85.70 125,85.53 126,85.35 127,85.14 128,84.91 129,84.66 130,84.39 131,84.08 132,83.75 133,83.39 134,83.00 135,82.57 136,82.10 137,81.60 138,81.06 139,80.47 140,79.85 141,79.17 142,78.45 143,77.69 144,76.87 145,76.01 146,75.09 147,74.12 148,73.11 149,72.04 150,70.92 151,69.75 152,68.54 153,67.27 154,65.96 155,64.61 156,63.22 157,61.80 158,60.34 159,58.85 160,57.34 161,55.80 162,54.26 163,52.70 164,51.14 165,49.59 166,48.04 167,46.51 168,45.00 169,43.53 170,42.09 171,40.69 172,39.34 173,38.06 174,36.83 175,35.68 176,34.60 177,33.61 178,32.71 179,31.90 180,31.19 181,30.58 182,30.07 183,29.68 184,29.39 185,29.22 186,29.17 187,29.22 188,29.39 189,29.68 190,30.07 191,30.58 192,31.19 193,31.90 194,32.71 195,33.61 196,34.60 197,35.68 198,36.83 199,38.06 200,39.34 201,40.69 202,42.09 203,43.53 204,45.00 205,46.51 206,48.04 207,49.59 208,51.14 209,52.70 210,54.26 211,55.80 212,57.34 213,58.85 214,60.34 215,61.80 216,63.22 217,64.61 218,65.96 219,67.27 220,68.54 221,69.75 222,70.92 223,72.04 224,73.11 225,74.12 226,75.09 227,76.01 228,76.87 229,77.69 230,78.45 231,79.17 232,79.85 233,80.47 234,81.06 235,81.60 236,82.10 237,82.57 238,83.00 239,83.39 240,83.75 241,84.08 242,84.39 243,84.66 244,84.91 245,85.14 246,85.35 247,85.53 248,85.70 249,85.85 250,85.99 251,86.11 252,86.22 253,86.31 254,86.40 255,86.48 256,86.54 257,86.60 258,86.65 259,86.70 260,86.74 261,86.78 262,86.81 263,86.83 264,86.86 265,86.88 266,86.90 267,86.91 268,86.92 269,86.94 270,86.95 271,86.95 272,86.96 273,86.97 274,86.97 275,86.98 276,86.98 277,86.98 278,86.99 279,86.99 280,86.99 281,86.99 282,86.99 283,86.99 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg><strong>Small KL · Higher score</strong></div><div class="partial"><div class="art-label">Opening hidden</div><svg viewBox="0 0 300 96" class="curve" role="img" aria-label="Two peaks narrow to one"><polyline points="0,86.90 1,86.89 2,86.87 3,86.85 4,86.83 5,86.81 6,86.78 7,86.75 8,86.72 9,86.68 10,86.64 11,86.59 12,86.54 13,86.48 14,86.41 15,86.34 16,86.26 17,86.17 18,86.08 19,85.97 20,85.86 21,85.73 22,85.59 23,85.44 24,85.28 25,85.10 26,84.91 27,84.70 28,84.48 29,84.23 30,83.98 31,83.70 32,83.40 33,83.09 34,82.75 35,82.39 36,82.01 37,81.61 38,81.19 39,80.75 40,80.28 41,79.79 42,79.28 43,78.74 44,78.19 45,77.61 46,77.02 47,76.40 48,75.76 49,75.11 50,74.44 51,73.76 52,73.07 53,72.36 54,71.64 55,70.92 56,70.19 57,69.46 58,68.73 59,68.00 60,67.28 61,66.57 62,65.86 63,65.17 64,64.50 65,63.84 66,63.21 67,62.61 68,62.03 69,61.48 70,60.97 71,60.49 72,60.05 73,59.65 74,59.29 75,58.97 76,58.70 77,58.48 78,58.31 79,58.18 80,58.11 81,58.08 82,58.11 83,58.18 84,58.30 85,58.48 86,58.70 87,58.97 88,59.28 89,59.64 90,60.04 91,60.48 92,60.95 93,61.46 94,62.01 95,62.59 96,63.19 97,63.82 98,64.46 99,65.13 100,65.82 101,66.51 102,67.22 103,67.93 104,68.65 105,69.36 106,70.08 107,70.79 108,71.50 109,72.19 110,72.87 111,73.54 112,74.19 113,74.83 114,75.44 115,76.04 116,76.60 117,77.15 118,77.67 119,78.16 120,78.62 121,79.05 122,79.45 123,79.82 124,80.16 125,80.47 126,80.74 127,80.98 128,81.19 129,81.36 130,81.50 131,81.61 132,81.68 133,81.71 134,81.71 135,81.68 136,81.61 137,81.50 138,81.36 139,81.19 140,80.98 141,80.74 142,80.47 143,80.16 144,79.82 145,79.45 146,79.05 147,78.62 148,78.16 149,77.67 150,77.15 151,76.60 152,76.04 153,75.44 154,74.83 155,74.19 156,73.54 157,72.87 158,72.19 159,71.50 160,70.79 161,70.08 162,69.36 163,68.65 164,67.93 165,67.22 166,66.51 167,65.82 168,65.13 169,64.46 170,63.82 171,63.19 172,62.59 173,62.01 174,61.46 175,60.95 176,60.48 177,60.04 178,59.64 179,59.28 180,58.97 181,58.70 182,58.48 183,58.30 184,58.18 185,58.11 186,58.08 187,58.11 188,58.18 189,58.31 190,58.48 191,58.70 192,58.97 193,59.29 194,59.65 195,60.05 196,60.49 197,60.97 198,61.48 199,62.03 200,62.61 201,63.21 202,63.84 203,64.50 204,65.17 205,65.86 206,66.57 207,67.28 208,68.00 209,68.73 210,69.46 211,70.19 212,70.92 213,71.64 214,72.36 215,73.07 216,73.76 217,74.44 218,75.11 219,75.76 220,76.40 221,77.02 222,77.61 223,78.19 224,78.74 225,79.28 226,79.79 227,80.28 228,80.75 229,81.19 230,81.61 231,82.01 232,82.39 233,82.75 234,83.09 235,83.40 236,83.70 237,83.98 238,84.23 239,84.48 240,84.70 241,84.91 242,85.10 243,85.28 244,85.44 245,85.59 246,85.73 247,85.86 248,85.97 249,86.08 250,86.17 251,86.26 252,86.34 253,86.41 254,86.48 255,86.54 256,86.59 257,86.64 258,86.68 259,86.72 260,86.75 261,86.78 262,86.81 263,86.83 264,86.85 265,86.87 266,86.89 267,86.90 268,86.92 269,86.93 270,86.94 271,86.95 272,86.95 273,86.96 274,86.97 275,86.97 276,86.97 277,86.98 278,86.98 279,86.98 280,86.99 281,86.99 282,86.99 283,86.99 284,86.99 285,86.99 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,87.00 90,87.00 91,87.00 92,87.00 93,87.00 94,87.00 95,87.00 96,87.00 97,87.00 98,87.00 99,87.00 100,87.00 101,87.00 102,87.00 103,87.00 104,87.00 105,87.00 106,87.00 107,87.00 108,87.00 109,87.00 110,87.00 111,87.00 112,87.00 113,87.00 114,87.00 115,87.00 116,87.00 117,87.00 118,87.00 119,87.00 120,87.00 121,87.00 122,87.00 123,86.99 124,86.99 125,86.99 126,86.99 127,86.98 128,86.98 129,86.97 130,86.96 131,86.94 132,86.93 133,86.91 134,86.88 135,86.85 136,86.80 137,86.75 138,86.69 139,86.61 140,86.51 141,86.39 142,86.24 143,86.06 144,85.85 145,85.59 146,85.29 147,84.93 148,84.51 149,84.02 150,83.44 151,82.78 152,82.01 153,81.14 154,80.14 155,79.02 156,77.75 157,76.34 158,74.77 159,73.03 160,71.13 161,69.05 162,66.80 163,64.38 164,61.79 165,59.03 166,56.13 167,53.08 168,49.92 169,46.65 170,43.31 171,39.92 172,36.51 173,33.11 174,29.76 175,26.50 176,23.35 177,20.37 178,17.58 179,15.03 180,12.73 181,10.74 182,9.07 183,7.74 184,6.78 185,6.20 186,6.00 187,6.20 188,6.78 189,7.74 190,9.07 191,10.74 192,12.73 193,15.03 194,17.58 195,20.37 196,23.35 197,26.50 198,29.76 199,33.11 200,36.51 201,39.92 202,43.31 203,46.65 204,49.92 205,53.08 206,56.13 207,59.03 208,61.79 209,64.38 210,66.80 211,69.05 212,71.13 213,73.03 214,74.77 215,76.34 216,77.75 217,79.02 218,80.14 219,81.14 220,82.01 221,82.78 222,83.44 223,84.02 224,84.51 225,84.93 226,85.29 227,85.59 228,85.85 229,86.06 230,86.24 231,86.39 232,86.51 233,86.61 234,86.69 235,86.75 236,86.80 237,86.85 238,86.88 239,86.91 240,86.93 241,86.94 242,86.96 243,86.97 244,86.98 245,86.98 246,86.99 247,86.99 248,86.99 249,86.99 250,87.00 251,87.00 252,87.00 253,87.00 254,87.00 255,87.00 256,87.00 257,87.00 258,87.00 259,87.00 260,87.00 261,87.00 262,87.00 263,87.00 264,87.00 265,87.00 266,87.00 267,87.00 268,87.00 269,87.00 270,87.00 271,87.00 272,87.00 273,87.00 274,87.00 275,87.00 276,87.00 277,87.00 278,87.00 279,87.00 280,87.00 281,87.00 282,87.00 283,87.00 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg><strong>Large KL · Lower score</strong></div></div>
-        <strong class="reveal">Average the step scores, then rank demonstrations.</strong></div></div></div>
+        <div class="stage"><div class="scene" id="pane-2-0" ><div class="predict"><div class="cams">
+          <div><div class="art-label">Exterior</div><div class="photo"><img src="assets/paper-pen-front.webp" alt="The exterior camera sees the cup."></div></div>
+          <div class="full"><div class="art-label">Wrist</div><div class="photo"><img src="assets/paper-pen-hand.webp" alt="Wrist view. Rim visible">
+      <i style="left:41%;top:16%;width:29%"></i></div><b class="rim">Rim visible</b></div>
+          <div class="aux"><div class="art-label">Extra</div><div class="photo"><img src="assets/paper-pen-side.webp" alt="A side view of the pen relative to the cup."></div></div>
+        </div><div class="keys"><span>Exterior + wrist</span><span>With extra camera</span></div>
+          <div class="pred-row">
+            <div class="plot"><div class="ordinate">More likely ↑</div><svg viewBox="-3 -5 306 101" class="curve" role="img" aria-label="The two predictions nearly overlap"><path class="axes" d="M0 0V87H300"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,86.99 65,86.99 66,86.99 67,86.99 68,86.99 69,86.99 70,86.99 71,86.99 72,86.98 73,86.98 74,86.98 75,86.98 76,86.97 77,86.97 78,86.96 79,86.96 80,86.95 81,86.95 82,86.94 83,86.93 84,86.92 85,86.91 86,86.90 87,86.88 88,86.87 89,86.85 90,86.83 91,86.81 92,86.79 93,86.76 94,86.74 95,86.70 96,86.67 97,86.63 98,86.59 99,86.54 100,86.49 101,86.43 102,86.37 103,86.30 104,86.23 105,86.15 106,86.06 107,85.96 108,85.85 109,85.74 110,85.61 111,85.48 112,85.33 113,85.18 114,85.00 115,84.82 116,84.62 117,84.41 118,84.18 119,83.94 120,83.68 121,83.40 122,83.10 123,82.78 124,82.45 125,82.09 126,81.71 127,81.31 128,80.88 129,80.43 130,79.96 131,79.46 132,78.94 133,78.39 134,77.82 135,77.22 136,76.59 137,75.93 138,75.25 139,74.54 140,73.81 141,73.05 142,72.27 143,71.45 144,70.62 145,69.76 146,68.88 147,67.98 148,67.05 149,66.11 150,65.15 151,64.17 152,63.18 153,62.18 154,61.17 155,60.15 156,59.12 157,58.09 158,57.06 159,56.02 160,55.00 161,53.98 162,52.97 163,51.97 164,50.98 165,50.02 166,49.07 167,48.15 168,47.25 169,46.39 170,45.55 171,44.76 172,44.00 173,43.27 174,42.60 175,41.96 176,41.38 177,40.84 178,40.36 179,39.92 180,39.54 181,39.22 182,38.96 183,38.75 184,38.60 185,38.51 186,38.48 187,38.51 188,38.60 189,38.75 190,38.96 191,39.22 192,39.54 193,39.92 194,40.36 195,40.84 196,41.38 197,41.96 198,42.60 199,43.27 200,44.00 201,44.76 202,45.55 203,46.39 204,47.25 205,48.15 206,49.07 207,50.02 208,50.98 209,51.97 210,52.97 211,53.98 212,55.00 213,56.02 214,57.06 215,58.09 216,59.12 217,60.15 218,61.17 219,62.18 220,63.18 221,64.17 222,65.15 223,66.11 224,67.05 225,67.98 226,68.88 227,69.76 228,70.62 229,71.45 230,72.27 231,73.05 232,73.81 233,74.54 234,75.25 235,75.93 236,76.59 237,77.22 238,77.82 239,78.39 240,78.94 241,79.46 242,79.96 243,80.43 244,80.88 245,81.31 246,81.71 247,82.09 248,82.45 249,82.78 250,83.10 251,83.40 252,83.68 253,83.94 254,84.18 255,84.41 256,84.62 257,84.82 258,85.00 259,85.18 260,85.33 261,85.48 262,85.61 263,85.74 264,85.85 265,85.96 266,86.06 267,86.15 268,86.23 269,86.30 270,86.37 271,86.43 272,86.49 273,86.54 274,86.59 275,86.63 276,86.67 277,86.70 278,86.74 279,86.76 280,86.79 281,86.81 282,86.83 283,86.85 284,86.87 285,86.88 286,86.90 287,86.91 288,86.92 289,86.93 290,86.94 291,86.95 292,86.95 293,86.96 294,86.96 295,86.97 296,86.97 297,86.98 298,86.98 299,86.98 300,86.98" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,86.99 90,86.99 91,86.99 92,86.99 93,86.99 94,86.99 95,86.98 96,86.98 97,86.98 98,86.97 99,86.97 100,86.96 101,86.95 102,86.95 103,86.94 104,86.92 105,86.91 106,86.90 107,86.88 108,86.86 109,86.83 110,86.81 111,86.78 112,86.74 113,86.70 114,86.65 115,86.60 116,86.54 117,86.48 118,86.40 119,86.31 120,86.22 121,86.11 122,85.99 123,85.85 124,85.70 125,85.53 126,85.35 127,85.14 128,84.91 129,84.66 130,84.39 131,84.08 132,83.75 133,83.39 134,83.00 135,82.57 136,82.10 137,81.60 138,81.06 139,80.47 140,79.85 141,79.17 142,78.45 143,77.69 144,76.87 145,76.01 146,75.09 147,74.12 148,73.11 149,72.04 150,70.92 151,69.75 152,68.54 153,67.27 154,65.96 155,64.61 156,63.22 157,61.80 158,60.34 159,58.85 160,57.34 161,55.80 162,54.26 163,52.70 164,51.14 165,49.59 166,48.04 167,46.51 168,45.00 169,43.53 170,42.09 171,40.69 172,39.34 173,38.06 174,36.83 175,35.68 176,34.60 177,33.61 178,32.71 179,31.90 180,31.19 181,30.58 182,30.07 183,29.68 184,29.39 185,29.22 186,29.17 187,29.22 188,29.39 189,29.68 190,30.07 191,30.58 192,31.19 193,31.90 194,32.71 195,33.61 196,34.60 197,35.68 198,36.83 199,38.06 200,39.34 201,40.69 202,42.09 203,43.53 204,45.00 205,46.51 206,48.04 207,49.59 208,51.14 209,52.70 210,54.26 211,55.80 212,57.34 213,58.85 214,60.34 215,61.80 216,63.22 217,64.61 218,65.96 219,67.27 220,68.54 221,69.75 222,70.92 223,72.04 224,73.11 225,74.12 226,75.09 227,76.01 228,76.87 229,77.69 230,78.45 231,79.17 232,79.85 233,80.47 234,81.06 235,81.60 236,82.10 237,82.57 238,83.00 239,83.39 240,83.75 241,84.08 242,84.39 243,84.66 244,84.91 245,85.14 246,85.35 247,85.53 248,85.70 249,85.85 250,85.99 251,86.11 252,86.22 253,86.31 254,86.40 255,86.48 256,86.54 257,86.60 258,86.65 259,86.70 260,86.74 261,86.78 262,86.81 263,86.83 264,86.86 265,86.88 266,86.90 267,86.91 268,86.92 269,86.94 270,86.95 271,86.95 272,86.96 273,86.97 274,86.97 275,86.98 276,86.98 277,86.98 278,86.99 279,86.99 280,86.99 281,86.99 282,86.99 283,86.99 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg>
+              <div class="axis"><span>Move left</span><span>Move right</span></div>
+            </div>
+            <div class="verdict">Both models favor the same move<strong class="full">Small change → higher score</strong></div>
+          </div></div></div><div class="scene" id="pane-2-1" hidden><div class="predict"><div class="cams">
+          <div><div class="art-label">Exterior</div><div class="photo"><img src="assets/paper-blocked-front.webp" alt="The exterior camera sees the cup."></div></div>
+          <div class="partial"><div class="art-label">Wrist</div><div class="photo"><img src="assets/paper-blocked-hand.webp" alt="Wrist view. Rim hidden">
+      <i style="left:37%;top:52%;width:25%"></i></div><b class="rim">Rim hidden</b></div>
+          <div class="aux"><div class="art-label">Extra</div><div class="photo"><img src="assets/paper-blocked-side.webp" alt="A side view of the pen relative to the cup."></div></div>
+        </div><div class="keys"><span>Exterior + wrist</span><span>With extra camera</span></div>
+          <div class="pred-row">
+            <div class="plot"><div class="ordinate">More likely ↑</div><svg viewBox="-3 -5 306 101" class="curve" role="img" aria-label="Two peaks narrow to one"><path class="axes" d="M0 0V87H300"/><polyline points="0,86.90 1,86.89 2,86.87 3,86.85 4,86.83 5,86.81 6,86.78 7,86.75 8,86.72 9,86.68 10,86.64 11,86.59 12,86.54 13,86.48 14,86.41 15,86.34 16,86.26 17,86.17 18,86.08 19,85.97 20,85.86 21,85.73 22,85.59 23,85.44 24,85.28 25,85.10 26,84.91 27,84.70 28,84.48 29,84.23 30,83.98 31,83.70 32,83.40 33,83.09 34,82.75 35,82.39 36,82.01 37,81.61 38,81.19 39,80.75 40,80.28 41,79.79 42,79.28 43,78.74 44,78.19 45,77.61 46,77.02 47,76.40 48,75.76 49,75.11 50,74.44 51,73.76 52,73.07 53,72.36 54,71.64 55,70.92 56,70.19 57,69.46 58,68.73 59,68.00 60,67.28 61,66.57 62,65.86 63,65.17 64,64.50 65,63.84 66,63.21 67,62.61 68,62.03 69,61.48 70,60.97 71,60.49 72,60.05 73,59.65 74,59.29 75,58.97 76,58.70 77,58.48 78,58.31 79,58.18 80,58.11 81,58.08 82,58.11 83,58.18 84,58.30 85,58.48 86,58.70 87,58.97 88,59.28 89,59.64 90,60.04 91,60.48 92,60.95 93,61.46 94,62.01 95,62.59 96,63.19 97,63.82 98,64.46 99,65.13 100,65.82 101,66.51 102,67.22 103,67.93 104,68.65 105,69.36 106,70.08 107,70.79 108,71.50 109,72.19 110,72.87 111,73.54 112,74.19 113,74.83 114,75.44 115,76.04 116,76.60 117,77.15 118,77.67 119,78.16 120,78.62 121,79.05 122,79.45 123,79.82 124,80.16 125,80.47 126,80.74 127,80.98 128,81.19 129,81.36 130,81.50 131,81.61 132,81.68 133,81.71 134,81.71 135,81.68 136,81.61 137,81.50 138,81.36 139,81.19 140,80.98 141,80.74 142,80.47 143,80.16 144,79.82 145,79.45 146,79.05 147,78.62 148,78.16 149,77.67 150,77.15 151,76.60 152,76.04 153,75.44 154,74.83 155,74.19 156,73.54 157,72.87 158,72.19 159,71.50 160,70.79 161,70.08 162,69.36 163,68.65 164,67.93 165,67.22 166,66.51 167,65.82 168,65.13 169,64.46 170,63.82 171,63.19 172,62.59 173,62.01 174,61.46 175,60.95 176,60.48 177,60.04 178,59.64 179,59.28 180,58.97 181,58.70 182,58.48 183,58.30 184,58.18 185,58.11 186,58.08 187,58.11 188,58.18 189,58.31 190,58.48 191,58.70 192,58.97 193,59.29 194,59.65 195,60.05 196,60.49 197,60.97 198,61.48 199,62.03 200,62.61 201,63.21 202,63.84 203,64.50 204,65.17 205,65.86 206,66.57 207,67.28 208,68.00 209,68.73 210,69.46 211,70.19 212,70.92 213,71.64 214,72.36 215,73.07 216,73.76 217,74.44 218,75.11 219,75.76 220,76.40 221,77.02 222,77.61 223,78.19 224,78.74 225,79.28 226,79.79 227,80.28 228,80.75 229,81.19 230,81.61 231,82.01 232,82.39 233,82.75 234,83.09 235,83.40 236,83.70 237,83.98 238,84.23 239,84.48 240,84.70 241,84.91 242,85.10 243,85.28 244,85.44 245,85.59 246,85.73 247,85.86 248,85.97 249,86.08 250,86.17 251,86.26 252,86.34 253,86.41 254,86.48 255,86.54 256,86.59 257,86.64 258,86.68 259,86.72 260,86.75 261,86.78 262,86.81 263,86.83 264,86.85 265,86.87 266,86.89 267,86.90 268,86.92 269,86.93 270,86.94 271,86.95 272,86.95 273,86.96 274,86.97 275,86.97 276,86.97 277,86.98 278,86.98 279,86.98 280,86.99 281,86.99 282,86.99 283,86.99 284,86.99 285,86.99 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line0"/><polyline points="0,87.00 1,87.00 2,87.00 3,87.00 4,87.00 5,87.00 6,87.00 7,87.00 8,87.00 9,87.00 10,87.00 11,87.00 12,87.00 13,87.00 14,87.00 15,87.00 16,87.00 17,87.00 18,87.00 19,87.00 20,87.00 21,87.00 22,87.00 23,87.00 24,87.00 25,87.00 26,87.00 27,87.00 28,87.00 29,87.00 30,87.00 31,87.00 32,87.00 33,87.00 34,87.00 35,87.00 36,87.00 37,87.00 38,87.00 39,87.00 40,87.00 41,87.00 42,87.00 43,87.00 44,87.00 45,87.00 46,87.00 47,87.00 48,87.00 49,87.00 50,87.00 51,87.00 52,87.00 53,87.00 54,87.00 55,87.00 56,87.00 57,87.00 58,87.00 59,87.00 60,87.00 61,87.00 62,87.00 63,87.00 64,87.00 65,87.00 66,87.00 67,87.00 68,87.00 69,87.00 70,87.00 71,87.00 72,87.00 73,87.00 74,87.00 75,87.00 76,87.00 77,87.00 78,87.00 79,87.00 80,87.00 81,87.00 82,87.00 83,87.00 84,87.00 85,87.00 86,87.00 87,87.00 88,87.00 89,87.00 90,87.00 91,87.00 92,87.00 93,87.00 94,87.00 95,87.00 96,87.00 97,87.00 98,87.00 99,87.00 100,87.00 101,87.00 102,87.00 103,87.00 104,87.00 105,87.00 106,87.00 107,87.00 108,87.00 109,87.00 110,87.00 111,87.00 112,87.00 113,87.00 114,87.00 115,87.00 116,87.00 117,87.00 118,87.00 119,87.00 120,87.00 121,87.00 122,87.00 123,86.99 124,86.99 125,86.99 126,86.99 127,86.98 128,86.98 129,86.97 130,86.96 131,86.94 132,86.93 133,86.91 134,86.88 135,86.85 136,86.80 137,86.75 138,86.69 139,86.61 140,86.51 141,86.39 142,86.24 143,86.06 144,85.85 145,85.59 146,85.29 147,84.93 148,84.51 149,84.02 150,83.44 151,82.78 152,82.01 153,81.14 154,80.14 155,79.02 156,77.75 157,76.34 158,74.77 159,73.03 160,71.13 161,69.05 162,66.80 163,64.38 164,61.79 165,59.03 166,56.13 167,53.08 168,49.92 169,46.65 170,43.31 171,39.92 172,36.51 173,33.11 174,29.76 175,26.50 176,23.35 177,20.37 178,17.58 179,15.03 180,12.73 181,10.74 182,9.07 183,7.74 184,6.78 185,6.20 186,6.00 187,6.20 188,6.78 189,7.74 190,9.07 191,10.74 192,12.73 193,15.03 194,17.58 195,20.37 196,23.35 197,26.50 198,29.76 199,33.11 200,36.51 201,39.92 202,43.31 203,46.65 204,49.92 205,53.08 206,56.13 207,59.03 208,61.79 209,64.38 210,66.80 211,69.05 212,71.13 213,73.03 214,74.77 215,76.34 216,77.75 217,79.02 218,80.14 219,81.14 220,82.01 221,82.78 222,83.44 223,84.02 224,84.51 225,84.93 226,85.29 227,85.59 228,85.85 229,86.06 230,86.24 231,86.39 232,86.51 233,86.61 234,86.69 235,86.75 236,86.80 237,86.85 238,86.88 239,86.91 240,86.93 241,86.94 242,86.96 243,86.97 244,86.98 245,86.98 246,86.99 247,86.99 248,86.99 249,86.99 250,87.00 251,87.00 252,87.00 253,87.00 254,87.00 255,87.00 256,87.00 257,87.00 258,87.00 259,87.00 260,87.00 261,87.00 262,87.00 263,87.00 264,87.00 265,87.00 266,87.00 267,87.00 268,87.00 269,87.00 270,87.00 271,87.00 272,87.00 273,87.00 274,87.00 275,87.00 276,87.00 277,87.00 278,87.00 279,87.00 280,87.00 281,87.00 282,87.00 283,87.00 284,87.00 285,87.00 286,87.00 287,87.00 288,87.00 289,87.00 290,87.00 291,87.00 292,87.00 293,87.00 294,87.00 295,87.00 296,87.00 297,87.00 298,87.00 299,87.00 300,87.00" class="line1"/></svg>
+              <div class="axis"><span>Move left</span><span>Move right</span></div>
+            </div>
+            <div class="verdict">Two likely moves narrow to one<strong class="partial">Large change → lower score</strong></div>
+          </div></div></div><div class="scene" id="pane-2-2" hidden><div class="calculation">
+      <div class="art-label">A two-move example</div>
+      <p>Illustrative probabilities for one step</p>
+      <div class="odds"><span>Possible move</span><b>Left</b><b>Right</b>
+        <span>Exterior + wrist</span><b>50%</b><b>50%</b>
+        <span class="added">With extra camera</span><b class="added">10%</b><b class="added">90%</b>
+      </div>
+      <div class="math-step">KL = 0.1 ln(0.1 / 0.5) + 0.9 ln(0.9 / 0.5)<br>
+      <strong>Step score = −KL ≈ −0.37</strong></div>
+      <p class="explain">Identical predictions would score 0, the highest possible score.</p>
+    </div></div></div>
         <div class="playline"><button class="play" aria-label="Play Figure 2"></button>
           <input type="range" min="0" max="36000" value="0" aria-label="Seek Figure 2">
           <span class="counter">1 / 3</span>
@@ -378,9 +467,10 @@
         </div>
       </div>
     </figure>
+      <div class="how-read"><strong>How to read the curves.</strong> Each position along the horizontal axis represents a possible move. A higher curve means the model considers that move more likely. The curves illustrate one dimension of the action. We compute the score using the full action distribution. A larger change means the policy views left out more information and the step scores lower.</div>
       <p><strong>FOCUS-extra</strong> uses a third camera at the same instant. <strong>FOCUS-history</strong> uses a frame from one of the policy cameras 40 steps earlier. If both the policy and auxiliary views miss the same cue, FOCUS cannot detect that gap.</p>
       <details><summary>How we compute the observability score</summary>
-        <p>For each valid step, we estimate the negative KL divergence from the model with the auxiliary image to the model without it. We draw 1,024 samples from the augmented model. For FOCUS-history, scoring starts after the first 40 steps.</p>
+        <p>For each valid step, we draw 1,024 actions from the model with the extra information. For each action, we take the log of its density under the base model divided by its density under the augmented model. Averaging these log ratios estimates the negative KL divergence. For FOCUS-history, scoring starts after the first 40 steps.</p>
         <div class="equation"><i>s</i><sub>t</sub> = −D<sub>KL</sub>(<i>q</i><sub>aug</sub> ∥ <i>q</i><sub>base</sub>)</div>
         <p>For the true action distributions, the expected step score equals the negative conditional mutual information between the action and the auxiliary observation given the policy observation.</p>
         <div class="equation">𝔼[<i>s</i><sub>t</sub>] = −<i>I</i>(<i>A</i>; <i>O</i><sub>aux</sub> | <i>O</i>)</div>
@@ -548,92 +638,168 @@
     </section>
     <section id="results">
       <h2>Main Results</h2>
-      <p>Keeping <strong>60% of demonstrations</strong> improves average success by <strong>20.5 percentage points</strong> over training on all data. Across the six tasks, FOCUS-extra gains 17.2 points and FOCUS-history gains 23.8. The best retention rate varies by task.</p>
-      <figure>
-        <figcaption><strong>Policy success (%)</strong> Columns show the fraction of data kept. The vertical mark shows success with all data. QoQ was evaluated only in simulation.</figcaption>
-        <div class="chart"><div class="graph">
-        <h4>Place Pen in Cup<span>All data <b>35%</b></span></h4>
-        <table style="--base:35%" aria-label="Place Pen in Cup success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 90% success (+55 pp vs. all data)">
-                <span class="track"><i style="width:90%"></i></span><b>90</b></td><td title="FOCUS-extra at 60% retained, 85% success (+50 pp vs. all data)">
-                <span class="track"><i style="width:85%"></i></span><b>85</b></td><td title="FOCUS-extra at 80% retained, 40% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:40%"></i></span><b>40</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 75% success (+40 pp vs. all data)">
-                <span class="track"><i style="width:75%"></i></span><b>75</b></td><td title="FOCUS-history at 60% retained, 80% success (+45 pp vs. all data)">
-                <span class="track"><i style="width:80%"></i></span><b>80</b></td><td title="FOCUS-history at 80% retained, 45% success (+10 pp vs. all data)">
-                <span class="track"><i style="width:45%"></i></span><b>45</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 30% success (-5 pp vs. all data)">
-                <span class="track"><i style="width:30%"></i></span><b>30</b></td><td title="DemInf at 60% retained, 35% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:35%"></i></span><b>35</b></td><td title="DemInf at 80% retained, 65% success (+30 pp vs. all data)">
-                <span class="track"><i style="width:65%"></i></span><b>65</b></td></tr></tbody></table></div><div class="graph">
-        <h4>Insert Tool into Holder<span>All data <b>60%</b></span></h4>
-        <table style="--base:60%" aria-label="Insert Tool into Holder success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 75% success (+15 pp vs. all data)">
-                <span class="track"><i style="width:75%"></i></span><b>75</b></td><td title="FOCUS-extra at 60% retained, 90% success (+30 pp vs. all data)">
-                <span class="track"><i style="width:90%"></i></span><b>90</b></td><td title="FOCUS-extra at 80% retained, 80% success (+20 pp vs. all data)">
-                <span class="track"><i style="width:80%"></i></span><b>80</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 65% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:65%"></i></span><b>65</b></td><td title="FOCUS-history at 60% retained, 80% success (+20 pp vs. all data)">
-                <span class="track"><i style="width:80%"></i></span><b>80</b></td><td title="FOCUS-history at 80% retained, 75% success (+15 pp vs. all data)">
-                <span class="track"><i style="width:75%"></i></span><b>75</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 80% success (+20 pp vs. all data)">
-                <span class="track"><i style="width:80%"></i></span><b>80</b></td><td title="DemInf at 60% retained, 65% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:65%"></i></span><b>65</b></td><td title="DemInf at 80% retained, 70% success (+10 pp vs. all data)">
-                <span class="track"><i style="width:70%"></i></span><b>70</b></td></tr></tbody></table></div><div class="graph">
-        <h4>Plug in Ethernet Cable<span>All data <b>15%</b></span></h4>
-        <table style="--base:15%" aria-label="Plug in Ethernet Cable success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 15% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:15%"></i></span><b>15</b></td><td title="FOCUS-extra at 60% retained, 15% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:15%"></i></span><b>15</b></td><td title="FOCUS-extra at 80% retained, 10% success (-5 pp vs. all data)">
-                <span class="track"><i style="width:10%"></i></span><b>10</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 20% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:20%"></i></span><b>20</b></td><td title="FOCUS-history at 60% retained, 55% success (+40 pp vs. all data)">
-                <span class="track"><i style="width:55%"></i></span><b>55</b></td><td title="FOCUS-history at 80% retained, 40% success (+25 pp vs. all data)">
-                <span class="track"><i style="width:40%"></i></span><b>40</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 20% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:20%"></i></span><b>20</b></td><td title="DemInf at 60% retained, 10% success (-5 pp vs. all data)">
-                <span class="track"><i style="width:10%"></i></span><b>10</b></td><td title="DemInf at 80% retained, 5% success (-10 pp vs. all data)">
-                <span class="track"><i style="width:5%"></i></span><b>5</b></td></tr></tbody></table></div><div class="graph">
-        <h4>Hang Cup<span>All data <b>60%</b></span></h4>
-        <table style="--base:60%" aria-label="Hang Cup success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 50% success (-10 pp vs. all data)">
-                <span class="track"><i style="width:50%"></i></span><b>50</b></td><td title="FOCUS-extra at 60% retained, 65% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:65%"></i></span><b>65</b></td><td title="FOCUS-extra at 80% retained, 55% success (-5 pp vs. all data)">
-                <span class="track"><i style="width:55%"></i></span><b>55</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 55% success (-5 pp vs. all data)">
-                <span class="track"><i style="width:55%"></i></span><b>55</b></td><td title="FOCUS-history at 60% retained, 65% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:65%"></i></span><b>65</b></td><td title="FOCUS-history at 80% retained, 60% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:60%"></i></span><b>60</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 70% success (+10 pp vs. all data)">
-                <span class="track"><i style="width:70%"></i></span><b>70</b></td><td title="DemInf at 60% retained, 60% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:60%"></i></span><b>60</b></td><td title="DemInf at 80% retained, 60% success (+0 pp vs. all data)">
-                <span class="track"><i style="width:60%"></i></span><b>60</b></td></tr></tbody></table></div><div class="graph">
-        <h4>Insert Fork<span>All data <b>49%</b></span></h4>
-        <table style="--base:49%" aria-label="Insert Fork success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 98% success (+49 pp vs. all data)">
-                <span class="track"><i style="width:98%"></i></span><b>98</b></td><td title="FOCUS-extra at 60% retained, 82% success (+33 pp vs. all data)">
-                <span class="track"><i style="width:82%"></i></span><b>82</b></td><td title="FOCUS-extra at 80% retained, 72% success (+23 pp vs. all data)">
-                <span class="track"><i style="width:72%"></i></span><b>72</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 81% success (+32 pp vs. all data)">
-                <span class="track"><i style="width:81%"></i></span><b>81</b></td><td title="FOCUS-history at 60% retained, 78% success (+29 pp vs. all data)">
-                <span class="track"><i style="width:78%"></i></span><b>78</b></td><td title="FOCUS-history at 80% retained, 70% success (+21 pp vs. all data)">
-                <span class="track"><i style="width:70%"></i></span><b>70</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 69% success (+20 pp vs. all data)">
-                <span class="track"><i style="width:69%"></i></span><b>69</b></td><td title="DemInf at 60% retained, 60% success (+11 pp vs. all data)">
-                <span class="track"><i style="width:60%"></i></span><b>60</b></td><td title="DemInf at 80% retained, 48% success (-1 pp vs. all data)">
-                <span class="track"><i style="width:48%"></i></span><b>48</b></td></tr><tr class="m6"><th scope="row">QoQ</th><td title="QoQ at 40% retained, 54% success (+5 pp vs. all data)">
-                <span class="track"><i style="width:54%"></i></span><b>54</b></td><td title="QoQ at 60% retained, 40% success (-9 pp vs. all data)">
-                <span class="track"><i style="width:40%"></i></span><b>40</b></td><td title="QoQ at 80% retained, 48% success (-1 pp vs. all data)">
-                <span class="track"><i style="width:48%"></i></span><b>48</b></td></tr></tbody></table></div><div class="graph">
-        <h4>Thread Needle<span>All data <b>50%</b></span></h4>
-        <table style="--base:50%" aria-label="Thread Needle success percent by fraction retained">
-        <thead><tr><th scope="col">Retained</th><th scope="col">40%</th><th scope="col">60%</th><th scope="col">80%</th></tr></thead><tbody><tr class="m2"><th scope="row">FOCUS-extra</th><td title="FOCUS-extra at 40% retained, 56% success (+6 pp vs. all data)">
-                <span class="track"><i style="width:56%"></i></span><b>56</b></td><td title="FOCUS-extra at 60% retained, 35% success (-15 pp vs. all data)">
-                <span class="track"><i style="width:35%"></i></span><b>35</b></td><td title="FOCUS-extra at 80% retained, 33% success (-17 pp vs. all data)">
-                <span class="track"><i style="width:33%"></i></span><b>33</b></td></tr><tr class="m3"><th scope="row">FOCUS-history</th><td title="FOCUS-history at 40% retained, 36% success (-14 pp vs. all data)">
-                <span class="track"><i style="width:36%"></i></span><b>36</b></td><td title="FOCUS-history at 60% retained, 54% success (+4 pp vs. all data)">
-                <span class="track"><i style="width:54%"></i></span><b>54</b></td><td title="FOCUS-history at 80% retained, 46% success (-4 pp vs. all data)">
-                <span class="track"><i style="width:46%"></i></span><b>46</b></td></tr><tr class="m1"><th scope="row">DemInf</th><td title="DemInf at 40% retained, 23% success (-27 pp vs. all data)">
-                <span class="track"><i style="width:23%"></i></span><b>23</b></td><td title="DemInf at 60% retained, 30% success (-20 pp vs. all data)">
-                <span class="track"><i style="width:30%"></i></span><b>30</b></td><td title="DemInf at 80% retained, 49% success (-1 pp vs. all data)">
-                <span class="track"><i style="width:49%"></i></span><b>49</b></td></tr><tr class="m6"><th scope="row">QoQ</th><td title="QoQ at 40% retained, 27% success (-23 pp vs. all data)">
-                <span class="track"><i style="width:27%"></i></span><b>27</b></td><td title="QoQ at 60% retained, 34% success (-16 pp vs. all data)">
-                <span class="track"><i style="width:34%"></i></span><b>34</b></td><td title="QoQ at 80% retained, 35% success (-15 pp vs. all data)">
-                <span class="track"><i style="width:35%"></i></span><b>35</b></td></tr></tbody></table></div></div>
+      <figure class="headline">
+        <figcaption><strong>+20.5 <small>percentage points</small></strong>
+        <p>Keeping the top <b>60%</b> of demonstrations raises average policy success from <b>44.8%</b> to <b>65.3%</b> across six tasks and both FOCUS variants.</p></figcaption>
+        <div class="means" style="--all:44.83333%">
+          <h3>Mean success across six tasks</h3><div class="mean-row m3">
+          <span>FOCUS-history</span><div class="mean-track"><i style="width:68.66667%"></i></div>
+          <b>68.7%</b><strong>+23.8 pp</strong>
+        </div><div class="mean-row m2">
+          <span>FOCUS-extra</span><div class="mean-track"><i style="width:62.00000%"></i></div>
+          <b>62.0%</b><strong>+17.2 pp</strong>
+        </div><div class="mean-row m0">
+          <span>All data</span><div class="mean-track"><i style="width:44.83333%"></i></div>
+          <b>44.8%</b><strong>Baseline</strong>
+        </div><div class="mean-row m1">
+          <span>DemInf</span><div class="mean-track"><i style="width:43.33333%"></i></div>
+          <b>43.3%</b><strong>−1.5 pp</strong>
+        </div>
+        </div>
       </figure>
-      <p class="note">Within real and simulated tasks, we order the videos and charts by the average gain of the two FOCUS variants at 60% retention.</p>
+      <figure class="breakdown">
+        <h3>Change in success by task</h3>
+        <figcaption>Zero marks the success rate with all data. Bars extend right for gains and left for drops, in percentage points (pp). QoQ was evaluated only in simulation.</figcaption>
+        <div class="gain-grid">
+          <div class="gain-labels"><span>Data retained</span><b>40%</b><b>60%</b><b>80%</b></div>
+          <div class="task-gain">
+          <h4>Place Pen in Cup<small>All data 35%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Place Pen in Cup, FOCUS-history, 40% retained, 75% success, +40 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-history, 40% retained, 75% success, +40 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:44.44444%"></i></span>
+                    <b>+40</b></div><div class="gain" title="Place Pen in Cup, FOCUS-history, 60% retained, 80% success, +45 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-history, 60% retained, 80% success, +45 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:50.00000%"></i></span>
+                    <b>+45</b></div><div class="gain" title="Place Pen in Cup, FOCUS-history, 80% retained, 45% success, +10 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-history, 80% retained, 45% success, +10 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:11.11111%"></i></span>
+                    <b>+10</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Place Pen in Cup, FOCUS-extra, 40% retained, 90% success, +55 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-extra, 40% retained, 90% success, +55 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:61.11111%"></i></span>
+                    <b>+55</b></div><div class="gain" title="Place Pen in Cup, FOCUS-extra, 60% retained, 85% success, +50 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-extra, 60% retained, 85% success, +50 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:55.55556%"></i></span>
+                    <b>+50</b></div><div class="gain" title="Place Pen in Cup, FOCUS-extra, 80% retained, 40% success, +5 pp vs. all data" role="img" aria-label="Place Pen in Cup, FOCUS-extra, 80% retained, 40% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Place Pen in Cup, DemInf, 40% retained, 30% success, −5 pp vs. all data" role="img" aria-label="Place Pen in Cup, DemInf, 40% retained, 30% success, −5 pp vs. all data">
+                    <span class="scale"><i style="left:27.77778%;width:5.55556%"></i></span>
+                    <b>−5</b></div><div class="gain" title="Place Pen in Cup, DemInf, 60% retained, 35% success, 0 pp vs. all data" role="img" aria-label="Place Pen in Cup, DemInf, 60% retained, 35% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div><div class="gain" title="Place Pen in Cup, DemInf, 80% retained, 65% success, +30 pp vs. all data" role="img" aria-label="Place Pen in Cup, DemInf, 80% retained, 65% success, +30 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:33.33333%"></i></span>
+                    <b>+30</b></div></div></div></div><div class="task-gain">
+          <h4>Insert Tool into Holder<small>All data 60%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Insert Tool into Holder, FOCUS-history, 40% retained, 65% success, +5 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-history, 40% retained, 65% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Insert Tool into Holder, FOCUS-history, 60% retained, 80% success, +20 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-history, 60% retained, 80% success, +20 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:22.22222%"></i></span>
+                    <b>+20</b></div><div class="gain" title="Insert Tool into Holder, FOCUS-history, 80% retained, 75% success, +15 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-history, 80% retained, 75% success, +15 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:16.66667%"></i></span>
+                    <b>+15</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Insert Tool into Holder, FOCUS-extra, 40% retained, 75% success, +15 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-extra, 40% retained, 75% success, +15 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:16.66667%"></i></span>
+                    <b>+15</b></div><div class="gain" title="Insert Tool into Holder, FOCUS-extra, 60% retained, 90% success, +30 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-extra, 60% retained, 90% success, +30 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:33.33333%"></i></span>
+                    <b>+30</b></div><div class="gain" title="Insert Tool into Holder, FOCUS-extra, 80% retained, 80% success, +20 pp vs. all data" role="img" aria-label="Insert Tool into Holder, FOCUS-extra, 80% retained, 80% success, +20 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:22.22222%"></i></span>
+                    <b>+20</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Insert Tool into Holder, DemInf, 40% retained, 80% success, +20 pp vs. all data" role="img" aria-label="Insert Tool into Holder, DemInf, 40% retained, 80% success, +20 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:22.22222%"></i></span>
+                    <b>+20</b></div><div class="gain" title="Insert Tool into Holder, DemInf, 60% retained, 65% success, +5 pp vs. all data" role="img" aria-label="Insert Tool into Holder, DemInf, 60% retained, 65% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Insert Tool into Holder, DemInf, 80% retained, 70% success, +10 pp vs. all data" role="img" aria-label="Insert Tool into Holder, DemInf, 80% retained, 70% success, +10 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:11.11111%"></i></span>
+                    <b>+10</b></div></div></div></div><div class="task-gain">
+          <h4>Plug in Ethernet Cable<small>All data 15%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Plug in Ethernet Cable, FOCUS-history, 40% retained, 20% success, +5 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-history, 40% retained, 20% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Plug in Ethernet Cable, FOCUS-history, 60% retained, 55% success, +40 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-history, 60% retained, 55% success, +40 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:44.44444%"></i></span>
+                    <b>+40</b></div><div class="gain" title="Plug in Ethernet Cable, FOCUS-history, 80% retained, 40% success, +25 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-history, 80% retained, 40% success, +25 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:27.77778%"></i></span>
+                    <b>+25</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Plug in Ethernet Cable, FOCUS-extra, 40% retained, 15% success, 0 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-extra, 40% retained, 15% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div><div class="gain" title="Plug in Ethernet Cable, FOCUS-extra, 60% retained, 15% success, 0 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-extra, 60% retained, 15% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div><div class="gain" title="Plug in Ethernet Cable, FOCUS-extra, 80% retained, 10% success, −5 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, FOCUS-extra, 80% retained, 10% success, −5 pp vs. all data">
+                    <span class="scale"><i style="left:27.77778%;width:5.55556%"></i></span>
+                    <b>−5</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Plug in Ethernet Cable, DemInf, 40% retained, 20% success, +5 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, DemInf, 40% retained, 20% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Plug in Ethernet Cable, DemInf, 60% retained, 10% success, −5 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, DemInf, 60% retained, 10% success, −5 pp vs. all data">
+                    <span class="scale"><i style="left:27.77778%;width:5.55556%"></i></span>
+                    <b>−5</b></div><div class="gain" title="Plug in Ethernet Cable, DemInf, 80% retained, 5% success, −10 pp vs. all data" role="img" aria-label="Plug in Ethernet Cable, DemInf, 80% retained, 5% success, −10 pp vs. all data">
+                    <span class="scale"><i style="left:22.22222%;width:11.11111%"></i></span>
+                    <b>−10</b></div></div></div></div><div class="task-gain">
+          <h4>Hang Cup<small>All data 60%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Hang Cup, FOCUS-history, 40% retained, 55% success, −5 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-history, 40% retained, 55% success, −5 pp vs. all data">
+                    <span class="scale"><i style="left:27.77778%;width:5.55556%"></i></span>
+                    <b>−5</b></div><div class="gain" title="Hang Cup, FOCUS-history, 60% retained, 65% success, +5 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-history, 60% retained, 65% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Hang Cup, FOCUS-history, 80% retained, 60% success, 0 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-history, 80% retained, 60% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Hang Cup, FOCUS-extra, 40% retained, 50% success, −10 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-extra, 40% retained, 50% success, −10 pp vs. all data">
+                    <span class="scale"><i style="left:22.22222%;width:11.11111%"></i></span>
+                    <b>−10</b></div><div class="gain" title="Hang Cup, FOCUS-extra, 60% retained, 65% success, +5 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-extra, 60% retained, 65% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Hang Cup, FOCUS-extra, 80% retained, 55% success, −5 pp vs. all data" role="img" aria-label="Hang Cup, FOCUS-extra, 80% retained, 55% success, −5 pp vs. all data">
+                    <span class="scale"><i style="left:27.77778%;width:5.55556%"></i></span>
+                    <b>−5</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Hang Cup, DemInf, 40% retained, 70% success, +10 pp vs. all data" role="img" aria-label="Hang Cup, DemInf, 40% retained, 70% success, +10 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:11.11111%"></i></span>
+                    <b>+10</b></div><div class="gain" title="Hang Cup, DemInf, 60% retained, 60% success, 0 pp vs. all data" role="img" aria-label="Hang Cup, DemInf, 60% retained, 60% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div><div class="gain" title="Hang Cup, DemInf, 80% retained, 60% success, 0 pp vs. all data" role="img" aria-label="Hang Cup, DemInf, 80% retained, 60% success, 0 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:0.00000%"></i></span>
+                    <b>0</b></div></div></div></div><div class="task-gain">
+          <h4>Insert Fork<small>All data 49%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Insert Fork, FOCUS-history, 40% retained, 81% success, +32 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-history, 40% retained, 81% success, +32 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:35.55556%"></i></span>
+                    <b>+32</b></div><div class="gain" title="Insert Fork, FOCUS-history, 60% retained, 78% success, +29 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-history, 60% retained, 78% success, +29 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:32.22222%"></i></span>
+                    <b>+29</b></div><div class="gain" title="Insert Fork, FOCUS-history, 80% retained, 70% success, +21 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-history, 80% retained, 70% success, +21 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:23.33333%"></i></span>
+                    <b>+21</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Insert Fork, FOCUS-extra, 40% retained, 98% success, +49 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-extra, 40% retained, 98% success, +49 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:54.44444%"></i></span>
+                    <b>+49</b></div><div class="gain" title="Insert Fork, FOCUS-extra, 60% retained, 82% success, +33 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-extra, 60% retained, 82% success, +33 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:36.66667%"></i></span>
+                    <b>+33</b></div><div class="gain" title="Insert Fork, FOCUS-extra, 80% retained, 72% success, +23 pp vs. all data" role="img" aria-label="Insert Fork, FOCUS-extra, 80% retained, 72% success, +23 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:25.55556%"></i></span>
+                    <b>+23</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Insert Fork, DemInf, 40% retained, 69% success, +20 pp vs. all data" role="img" aria-label="Insert Fork, DemInf, 40% retained, 69% success, +20 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:22.22222%"></i></span>
+                    <b>+20</b></div><div class="gain" title="Insert Fork, DemInf, 60% retained, 60% success, +11 pp vs. all data" role="img" aria-label="Insert Fork, DemInf, 60% retained, 60% success, +11 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:12.22222%"></i></span>
+                    <b>+11</b></div><div class="gain" title="Insert Fork, DemInf, 80% retained, 48% success, −1 pp vs. all data" role="img" aria-label="Insert Fork, DemInf, 80% retained, 48% success, −1 pp vs. all data">
+                    <span class="scale"><i style="left:32.22222%;width:1.11111%"></i></span>
+                    <b>−1</b></div></div><div class="gain-row m6"><span>QoQ</span><div class="gain" title="Insert Fork, QoQ, 40% retained, 54% success, +5 pp vs. all data" role="img" aria-label="Insert Fork, QoQ, 40% retained, 54% success, +5 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:5.55556%"></i></span>
+                    <b>+5</b></div><div class="gain" title="Insert Fork, QoQ, 60% retained, 40% success, −9 pp vs. all data" role="img" aria-label="Insert Fork, QoQ, 60% retained, 40% success, −9 pp vs. all data">
+                    <span class="scale"><i style="left:23.33333%;width:10.00000%"></i></span>
+                    <b>−9</b></div><div class="gain" title="Insert Fork, QoQ, 80% retained, 48% success, −1 pp vs. all data" role="img" aria-label="Insert Fork, QoQ, 80% retained, 48% success, −1 pp vs. all data">
+                    <span class="scale"><i style="left:32.22222%;width:1.11111%"></i></span>
+                    <b>−1</b></div></div></div></div><div class="task-gain">
+          <h4>Thread Needle<small>All data 50%</small></h4>
+          <div class="series"><div class="gain-row m3"><span>FOCUS-history</span><div class="gain" title="Thread Needle, FOCUS-history, 40% retained, 36% success, −14 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-history, 40% retained, 36% success, −14 pp vs. all data">
+                    <span class="scale"><i style="left:17.77778%;width:15.55556%"></i></span>
+                    <b>−14</b></div><div class="gain" title="Thread Needle, FOCUS-history, 60% retained, 54% success, +4 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-history, 60% retained, 54% success, +4 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:4.44444%"></i></span>
+                    <b>+4</b></div><div class="gain" title="Thread Needle, FOCUS-history, 80% retained, 46% success, −4 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-history, 80% retained, 46% success, −4 pp vs. all data">
+                    <span class="scale"><i style="left:28.88889%;width:4.44444%"></i></span>
+                    <b>−4</b></div></div><div class="gain-row m2"><span>FOCUS-extra</span><div class="gain" title="Thread Needle, FOCUS-extra, 40% retained, 56% success, +6 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-extra, 40% retained, 56% success, +6 pp vs. all data">
+                    <span class="scale"><i style="left:33.33333%;width:6.66667%"></i></span>
+                    <b>+6</b></div><div class="gain" title="Thread Needle, FOCUS-extra, 60% retained, 35% success, −15 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-extra, 60% retained, 35% success, −15 pp vs. all data">
+                    <span class="scale"><i style="left:16.66667%;width:16.66667%"></i></span>
+                    <b>−15</b></div><div class="gain" title="Thread Needle, FOCUS-extra, 80% retained, 33% success, −17 pp vs. all data" role="img" aria-label="Thread Needle, FOCUS-extra, 80% retained, 33% success, −17 pp vs. all data">
+                    <span class="scale"><i style="left:14.44444%;width:18.88889%"></i></span>
+                    <b>−17</b></div></div><div class="gain-row m1"><span>DemInf</span><div class="gain" title="Thread Needle, DemInf, 40% retained, 23% success, −27 pp vs. all data" role="img" aria-label="Thread Needle, DemInf, 40% retained, 23% success, −27 pp vs. all data">
+                    <span class="scale"><i style="left:3.33333%;width:30.00000%"></i></span>
+                    <b>−27</b></div><div class="gain" title="Thread Needle, DemInf, 60% retained, 30% success, −20 pp vs. all data" role="img" aria-label="Thread Needle, DemInf, 60% retained, 30% success, −20 pp vs. all data">
+                    <span class="scale"><i style="left:11.11111%;width:22.22222%"></i></span>
+                    <b>−20</b></div><div class="gain" title="Thread Needle, DemInf, 80% retained, 49% success, −1 pp vs. all data" role="img" aria-label="Thread Needle, DemInf, 80% retained, 49% success, −1 pp vs. all data">
+                    <span class="scale"><i style="left:32.22222%;width:1.11111%"></i></span>
+                    <b>−1</b></div></div><div class="gain-row m6"><span>QoQ</span><div class="gain" title="Thread Needle, QoQ, 40% retained, 27% success, −23 pp vs. all data" role="img" aria-label="Thread Needle, QoQ, 40% retained, 27% success, −23 pp vs. all data">
+                    <span class="scale"><i style="left:7.77778%;width:25.55556%"></i></span>
+                    <b>−23</b></div><div class="gain" title="Thread Needle, QoQ, 60% retained, 34% success, −16 pp vs. all data" role="img" aria-label="Thread Needle, QoQ, 60% retained, 34% success, −16 pp vs. all data">
+                    <span class="scale"><i style="left:15.55556%;width:17.77778%"></i></span>
+                    <b>−16</b></div><div class="gain" title="Thread Needle, QoQ, 80% retained, 35% success, −15 pp vs. all data" role="img" aria-label="Thread Needle, QoQ, 80% retained, 35% success, −15 pp vs. all data">
+                    <span class="scale"><i style="left:16.66667%;width:16.66667%"></i></span>
+                    <b>−15</b></div></div></div></div>
+        </div>
+        <p class="note">All bars use the same scale, from −30 to +60 points. Tasks are ordered within each setting by the average FOCUS gain at 60% retention.</p>
+      </figure>
       <details>
-        <summary>All baselines and offline ranking</summary>
+        <summary>All success rates, baselines and offline ranking</summary>
         <div class="table-wrap"><table><caption>Policy success (%)</caption><thead><tr><th>Task</th><th>Retained</th><th>All data</th><th>DemInf</th><th>FOCUS-extra</th><th>FOCUS-history</th><th>Random</th><th>Human</th><th>QoQ</th></tr></thead><tbody><tr><th scope="row">Place Pen in Cup</th><td>40%</td><td>35</td><td>30</td><td>90</td><td>75</td><td>15</td><td>100</td><td>–</td></tr><tr><th scope="row">Place Pen in Cup</th><td>60%</td><td>35</td><td>35</td><td>85</td><td>80</td><td>20</td><td>70</td><td>–</td></tr><tr><th scope="row">Place Pen in Cup</th><td>80%</td><td>35</td><td>65</td><td>40</td><td>45</td><td>30</td><td>35</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>40%</td><td>60</td><td>80</td><td>75</td><td>65</td><td>65</td><td>90</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>60%</td><td>60</td><td>65</td><td>90</td><td>80</td><td>50</td><td>85</td><td>–</td></tr><tr><th scope="row">Insert Tool into Holder</th><td>80%</td><td>60</td><td>70</td><td>80</td><td>75</td><td>55</td><td>80</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>40%</td><td>15</td><td>20</td><td>15</td><td>20</td><td>0</td><td>25</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>60%</td><td>15</td><td>10</td><td>15</td><td>55</td><td>5</td><td>40</td><td>–</td></tr><tr><th scope="row">Plug in Ethernet Cable</th><td>80%</td><td>15</td><td>5</td><td>10</td><td>40</td><td>0</td><td>50</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>40%</td><td>60</td><td>70</td><td>50</td><td>55</td><td>55</td><td>85</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>60%</td><td>60</td><td>60</td><td>65</td><td>65</td><td>55</td><td>75</td><td>–</td></tr><tr><th scope="row">Hang Cup</th><td>80%</td><td>60</td><td>60</td><td>55</td><td>60</td><td>55</td><td>75</td><td>–</td></tr><tr><th scope="row">Insert Fork</th><td>40%</td><td>49</td><td>69</td><td>98</td><td>81</td><td>51</td><td>84</td><td>54</td></tr><tr><th scope="row">Insert Fork</th><td>60%</td><td>49</td><td>60</td><td>82</td><td>78</td><td>62</td><td>75</td><td>40</td></tr><tr><th scope="row">Insert Fork</th><td>80%</td><td>49</td><td>48</td><td>72</td><td>70</td><td>35</td><td>74</td><td>48</td></tr><tr><th scope="row">Thread Needle</th><td>40%</td><td>50</td><td>23</td><td>56</td><td>36</td><td>27</td><td>62</td><td>27</td></tr><tr><th scope="row">Thread Needle</th><td>60%</td><td>50</td><td>30</td><td>35</td><td>54</td><td>26</td><td>53</td><td>34</td></tr><tr><th scope="row">Thread Needle</th><td>80%</td><td>50</td><td>49</td><td>33</td><td>46</td><td>40</td><td>57</td><td>35</td></tr></tbody></table></div>
         <p class="note">Random samples the same number of demonstrations. Human prioritizes fully observable demonstrations. A dash means the method was not evaluated.</p>
         <h3>Agreement with human judgments</h3>
