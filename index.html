@@ -169,6 +169,7 @@
     .wrists .reveal{margin-top:9px}
     .wrists .reveal small{display:block;color:var(--sub);font-weight:450;font-size:13px;margin-top:3px}
     #method{margin-top:30px}
+    .method-intro{margin-bottom:22px}
     main :is(h2,h3,h4){text-align:left}
     #abstract h2{text-align:center}
     #method-animation{grid-template-columns:1fr 1fr;margin:auto}
@@ -862,6 +863,7 @@
 
     <section id="method">
       <h2>Approach</h2>
+      <p class="method-intro"><strong>FOCUS-extra</strong> uses a synchronized view from an additional exterior camera. <strong>FOCUS-history</strong> uses a frame recorded earlier in the same trajectory by one of the policy’s cameras. Both use the auxiliary image <i>O</i><sub>aux</sub> only to score demonstrations.</p>
       <figure id="method-animation" class="diagram" aria-label="Figure 2. How FOCUS scores a transition">
       <div class="build-panel predict">
           <h3 class="full">(a) Target clearly visible</h3><div class="cams">
@@ -896,7 +898,7 @@
           </div>
           <div class="keys"><span><i>q</i>(<i>A</i> | <i>O</i>)</span><span><i>q</i>(<i>A</i> | <i>O</i>, <i>O</i><sub>aux</sub>)</span></div>
         </div>
-      <figcaption>The auxiliary observation <i>O</i><sub>aux</sub> can be an extra camera view (shown) or an earlier observation from the same trajectory. FOCUS scores each transition by the negative KL divergence from <span class="formula"><i>q</i>(<i>A</i> | <i>O</i>, <i>O</i><sub>aux</sub>)</span> to <span class="formula"><i>q</i>(<i>A</i> | <i>O</i>)</span>. (a) In this example, the cup opening is visible, so the extra view barely changes the action distribution, yielding a high score. (b) The extra view reveals the obscured opening and substantially changes the distribution, yielding a low score. We average scores over each trajectory and filter out the lowest-scoring trajectories.</figcaption>
+      <figcaption>FOCUS scores each transition by the negative KL divergence from <span class="formula"><i>q</i>(<i>A</i> | <i>O</i>, <i>O</i><sub>aux</sub>)</span> to <span class="formula"><i>q</i>(<i>A</i> | <i>O</i>)</span>. (a) In this example, the cup opening is visible, so the extra view barely changes the action distribution, yielding a high score. (b) The extra view reveals the obscured opening and substantially changes the distribution, yielding a low score. We average scores over each trajectory and filter out the lowest-scoring trajectories.</figcaption>
     </figure>
     </section>
     <section id="experiments">
