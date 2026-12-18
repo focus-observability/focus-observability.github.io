@@ -271,18 +271,25 @@
     @media screen and (prefers-reduced-motion:no-preference){
       #walkthrough.animating{--loop:36s ease-in-out infinite}
       #method-animation.animating{--loop:26s ease-in-out infinite}
-      .animating .photo i{animation:spot var(--loop)}
+      .animating .inserts .photo i{animation:spot var(--loop)}
       .animating .guides path{animation:zoomLine var(--loop)}
       .animating .inserts .reveal img{animation:closeup var(--loop)}
       .animating .inserts strong{animation:correct var(--loop)}
       .animating .inserts .full{--slide:-10px}
       .animating .inserts .partial{--slide:10px}
       .animating .wrists{animation:wristPair var(--loop)}
+      .animating .wrists .partial,.animating .cams .aux{--camera-x:100%}
+      .animating .cams :is(.full,.partial){--camera-x:50%}
       .animating .approach-frames{
-        position:absolute;inset:0;border-radius:4px;background-size:100% 3000%;background-repeat:no-repeat;
+        position:absolute;inset:0;border-radius:4px;background-size:200% 2000%;background-repeat:no-repeat;
         animation:approachFrames var(--loop)
       }
-      .animating .wrists .photo i{animation-name:target}
+      .animating .cams .approach-frames{
+        background-size:300% 3000%;animation:penFrames var(--loop);
+        animation-fill-mode:both
+      }
+      .animating .predict+.predict .approach-frames{animation-name:secondPenFrames}
+      .animating .wrists .photo i{animation:target var(--loop)}
       .animating .wrists .reveal{animation:explain var(--loop)}
       .animating .curation{animation:scores var(--loop)}
       .animating .trajectory rect{animation:measure var(--loop)}
@@ -294,13 +301,13 @@
          result until then, while leaving the camera preview in place. */
       .animating .predict+.predict{--plot-delay:10.4s}
       .animating .predict+.predict .cams{animation:preview var(--loop)}
-      .animating .predict+.predict .keys,.animating .predict+.predict .prediction,
-      .animating .predict+.predict .photo i{animation:secondPlot var(--loop)}
-      .animating .predict+.predict .aux{animation:secondView var(--loop)}
+      .animating .predict+.predict .keys,.animating .predict+.predict .prediction{animation:secondPlot var(--loop)}
+      .animating .predict .photo i{animation:cupTarget var(--loop)}
+      .animating .predict+.predict .photo i{animation-name:secondCupTarget}
       .animating .line0{animation:predict var(--loop)}
       .animating .peaks circle{animation:markPeaks var(--loop)}
       .animating .distribution{animation:outcome var(--loop)}
-      .animating .keys span+span,.animating .aux{animation:extraView var(--loop)}
+      .animating .keys span+span{animation:extraView var(--loop)}
       .animating .line1{animation:compare var(--loop)}
       .animating .choice{animation:markChoice var(--loop)}
       .animating .verdict{animation:outcome var(--loop)}
@@ -324,11 +331,26 @@
         20%,96%{transform:none;opacity:1}
       }
       @keyframes wristPair{0%,23%,100%{opacity:.24}27%,96%{opacity:1}}
-      /* 30 consecutive frames at 10 fps, then expose the original still underneath. */
+      /* The two wrist crops share 20 paired frames at 10 fps. */
       @keyframes approachFrames{
-        0%,26%{background-position:0 0;opacity:1;animation-timing-function:steps(29,end)}
-        34.05556%,34.34%{background-position:0 100%;opacity:1}
-        35.5%,100%{background-position:0 100%;opacity:0}
+        0%,27%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(19,end)}
+        32.27778%,32.56%{background-position:var(--camera-x,0%) 100%;opacity:1}
+        33.6%,100%{background-position:var(--camera-x,0%) 100%;opacity:0}
+      }
+      /* Each row contains all three cameras at the same instant. */
+      @keyframes penFrames{
+        0%,3%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(29,end)}
+        14.15385%,14.54%{background-position:var(--camera-x,0%) 100%;opacity:1}
+        15%,99.98%{background-position:var(--camera-x,0%) 100%;opacity:0}
+        99.99%{background-position:var(--camera-x,0%) 0%;opacity:0}
+        100%{background-position:var(--camera-x,0%) 0%;opacity:1}
+      }
+      @keyframes secondPenFrames{
+        0%,43%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(29,end)}
+        54.15385%,54.54%{background-position:var(--camera-x,0%) 100%;opacity:1}
+        55%,99.98%{background-position:var(--camera-x,0%) 100%;opacity:0}
+        99.99%{background-position:var(--camera-x,0%) 0%;opacity:0}
+        100%{background-position:var(--camera-x,0%) 0%;opacity:1}
       }
       @keyframes target{
         0%,35%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
@@ -348,21 +370,22 @@
       /* Figure 2. Each comparison takes 8.6 s, followed by a reading pause. */
       @keyframes preview{0%,40%,100%{opacity:.32}43%,97%{opacity:1}}
       @keyframes secondPlot{0%,40%,100%{opacity:0}44%,97%{opacity:1}}
-      @keyframes secondView{0%,55%,100%{opacity:.18}58%,97%{opacity:1}}
-      @keyframes predict{0%,4%,100%{clip-path:inset(0 100% 0 0)}10%,97%{clip-path:inset(0)}}
+      @keyframes cupTarget{0%,14%,100%{opacity:0}17%,96%{opacity:1}}
+      @keyframes secondCupTarget{0%,54%,100%{opacity:0}57%,96%{opacity:1}}
+      @keyframes predict{0%,15%,100%{clip-path:inset(0 100% 0 0)}19%,97%{clip-path:inset(0)}}
       @keyframes markPeaks{
-        0%,9%,100%{opacity:0;transform:scale(0)}
-        11%{opacity:1;transform:scale(1.3)}
-        13%,97%{opacity:1;transform:scale(1)}
+        0%,18%,100%{opacity:0;transform:scale(0)}
+        20%{opacity:1;transform:scale(1.3)}
+        21%,97%{opacity:1;transform:scale(1)}
       }
-      @keyframes extraView{0%,15%,100%{opacity:.18}18%,97%{opacity:1}}
-      @keyframes compare{0%,18%,100%{clip-path:inset(0 100% 0 0)}25%,97%{clip-path:inset(0)}}
+      @keyframes extraView{0%,20%,100%{opacity:.18}22%,97%{opacity:1}}
+      @keyframes compare{0%,22%,100%{clip-path:inset(0 100% 0 0)}27%,97%{clip-path:inset(0)}}
       @keyframes markChoice{
-        0%,24%,100%{opacity:0;transform:scale(0)}
-        26%{opacity:1;transform:scale(1.3)}
-        28%,97%{opacity:1;transform:scale(1)}
+        0%,26%,100%{opacity:0;transform:scale(0)}
+        28%{opacity:1;transform:scale(1.3)}
+        29%,97%{opacity:1;transform:scale(1)}
       }
-      @keyframes outcome{0%,24%,100%{opacity:0}27%,97%{opacity:1}}
+      @keyframes outcome{0%,27%,100%{opacity:0}30%,97%{opacity:1}}
       @keyframes decision{0%,30%,100%{opacity:0}33%,97%{opacity:1}}
     }
     .comparison h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:21px}
@@ -624,16 +647,14 @@
         <h3>(a) Similar views, opposite actions</h3>
         <div class="insertion-body"><div class="demo-strip"><span>Human demos</span><i>τ<sub>1</sub></i><i>τ<sub>2</sub></i>…<i class="full">τ<sub>i</sub></i>…<i class="partial">τ<sub>j</sub></i>…<i>τ<sub>N</sub></i></div>
         <div class="pair inserts"><div class="full">
-          <div class="photo"><img src="assets/adjust-right.webp" alt="The gripper hides the holder opening from the exterior camera.">
-      <i style="left:52%;top:43%;width:25%"></i></div>
+          <div class="photo"><img src="assets/adjust-right.webp" alt="The gripper hides the holder opening from the exterior camera."><i style="left:52%;top:43%;width:25%"></i></div>
           <div class="reveal">
             <svg class="guides" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
               <path pathLength="1" d="M40 7L1 43 M64 7L99 43"/>
             </svg>
             <img src="assets/adjust-right-detail.webp" alt="Close-up showing why the tool must move right">
           <strong><small>Human action</small>Adjust right</strong></div></div><div class="partial">
-          <div class="photo"><img src="assets/adjust-left.webp" alt="The gripper hides the holder opening from the exterior camera.">
-      <i style="left:52%;top:43%;width:25%"></i></div>
+          <div class="photo"><img src="assets/adjust-left.webp" alt="The gripper hides the holder opening from the exterior camera."><i style="left:52%;top:43%;width:25%"></i></div>
           <div class="reveal">
             <svg class="guides" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
               <path pathLength="1" d="M40 7L1 43 M64 7L99 43"/>
@@ -646,12 +667,10 @@
         <h3>(b) Does the view explain the action?</h3>
         <div class="pair wrists"><div class="full">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>m</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" style="background-image:url(assets/fig1b-visible-strip.webp)"></span>
-      <i style="left:66%;top:11%;width:20%"></i></div>
+          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-paired.webp"></span><i style="left:66%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target visible<small>Action explained ✓</small></strong></div><div class="partial">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>n</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" style="background-image:url(assets/fig1b-hidden-strip.webp)"></span>
-      <i style="left:77%;top:11%;width:20%"></i></div>
+          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-paired.webp"></span><i style="left:77%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target hidden<small>Action ambiguous ✗</small></strong></div></div>
         <p class="panel-caption">In a different pair of demonstrations, seeing the target helps explain the correction, while occlusion leaves it ambiguous.</p>
       </div>
@@ -708,10 +727,9 @@
           <h3 class="full">(a) Target clearly visible</h3><div class="cams">
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
-          <div class="photo"><img src="assets/fig2-full-front.webp" alt="Exterior camera view of the pen and cup"></div>
-          <div class="full"><div class="photo"><img src="assets/fig2-full-hand.webp" alt="Wrist camera with the cup opening visible">
-      <i style="left:68%;top:22%;width:26%"></i></div></div>
-          <div class="aux"><div class="photo"><img src="assets/fig2-full-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
+          <div class="photo"><img src="assets/fig2-full-front.webp" alt="Exterior camera view of the pen and cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span></div>
+          <div class="full"><div class="photo"><img src="assets/fig2-full-hand.webp" alt="Wrist camera with the cup opening visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span><i style="left:68%;top:22%;width:26%"></i></div></div>
+          <div class="aux"><div class="photo"><img src="assets/fig2-full-side.webp" alt="Extra camera view of the pen relative to the cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> barely changes the action distribution</div>
           <div class="prediction">
@@ -723,10 +741,9 @@
           <h3 class="partial">(b) Target occluded or indistinct</h3><div class="cams">
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
-          <div class="photo"><img src="assets/fig2-partial-front.webp" alt="Exterior camera view of the pen and cup"></div>
-          <div class="partial"><div class="photo"><img src="assets/fig2-partial-hand.webp" alt="Wrist camera with the cup opening obscured">
-      <i style="left:52%;top:49%;width:21%"></i></div></div>
-          <div class="aux"><div class="photo"><img src="assets/fig2-partial-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
+          <div class="photo"><img src="assets/fig2-partial-front.webp" alt="Exterior camera view of the pen and cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span></div>
+          <div class="partial"><div class="photo"><img src="assets/fig2-partial-hand.webp" alt="Wrist camera with the cup opening obscured"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span><i style="left:52%;top:49%;width:21%"></i></div></div>
+          <div class="aux"><div class="photo"><img src="assets/fig2-partial-side.webp" alt="Extra camera view of the pen relative to the cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> substantially changes the action distribution</div>
           <div class="prediction">
@@ -1057,6 +1074,24 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)')
 // Run one shared timeline per figure, including on stacked phone layouts.
 if ('IntersectionObserver' in window) {
   const diagrams=$$('.diagram')
+  // Decode each combined sheet before starting its figure. The stills are
+  // always present, including when a sheet fails or reduced motion is on.
+  const sheets=new Map()
+  async function prepare(figure){
+    const cells=[...figure.querySelectorAll('[data-sheet]')]
+    await Promise.all(cells.map(cell=>{
+      const url=cell.dataset.sheet
+      if(!sheets.has(url)){
+        const img=new Image()
+        img.src=url
+        sheets.set(url,img.decode().then(()=>img).catch(()=>null))
+      }
+      return sheets.get(url).then(img=>{
+        if(img)cell.style.backgroundImage='url("'+url+'")'
+      })
+    }))
+    if(!motion.matches && !document.hidden)observer.observe(figure)
+  }
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       const figure=entry.target
@@ -1071,7 +1106,7 @@ if ('IntersectionObserver' in window) {
     observer.disconnect()
     for(const figure of diagrams){
       figure.classList.remove('running','animating')
-      if(!motion.matches && !document.hidden) observer.observe(figure)
+      if(!motion.matches && !document.hidden) prepare(figure)
     }
   }
   motion.addEventListener('change',watch)
@@ -1301,6 +1336,24 @@ showRetention('60')
 function revealCharts(){
   if(!('IntersectionObserver' in window))return
   const plots=$$('#mean-results, .bar-area, .ranking')
+  // Decode each combined sheet before starting its figure. The stills are
+  // always present, including when a sheet fails or reduced motion is on.
+  const sheets=new Map()
+  async function prepare(figure){
+    const cells=[...figure.querySelectorAll('[data-sheet]')]
+    await Promise.all(cells.map(cell=>{
+      const url=cell.dataset.sheet
+      if(!sheets.has(url)){
+        const img=new Image()
+        img.src=url
+        sheets.set(url,img.decode().then(()=>img).catch(()=>null))
+      }
+      return sheets.get(url).then(img=>{
+        if(img)cell.style.backgroundImage='url("'+url+'")'
+      })
+    }))
+    if(!motion.matches && !document.hidden)observer.observe(figure)
+  }
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       const plot=entry.target
