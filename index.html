@@ -236,7 +236,7 @@
     .route [pathLength],.guides path{stroke-dasharray:1}
     .curve circle{fill:var(--ink);stroke:white;stroke-width:2;transform-box:fill-box;transform-origin:center}
     .curve .choice{fill:#5648c9}
-    .predict .photo i{z-index:1}
+    .photo .rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:currentColor;stroke-width:10;filter:drop-shadow(0 0 4px white)}
     @media(max-width:660px){
       .curation svg{max-width:280px}
       .diagram figcaption{font-size:14px}
@@ -302,8 +302,8 @@
       .animating .predict+.predict{--plot-delay:10.4s}
       .animating .predict+.predict .cams{animation:preview var(--loop)}
       .animating .predict+.predict .keys,.animating .predict+.predict .prediction{animation:secondPlot var(--loop)}
-      .animating .predict .photo i{animation:cupTarget var(--loop)}
-      .animating .predict+.predict .photo i{animation-name:secondCupTarget}
+      .animating .predict .rim{animation:cupTarget var(--loop)}
+      .animating .predict+.predict .rim{animation-name:secondCupTarget}
       .animating .line0{animation:predict var(--loop)}
       .animating .peaks circle{animation:markPeaks var(--loop)}
       .animating .distribution{animation:outcome var(--loop)}
@@ -370,8 +370,8 @@
       /* Figure 2. Each comparison takes 8.6 s, followed by a reading pause. */
       @keyframes preview{0%,40%,100%{opacity:.32}43%,97%{opacity:1}}
       @keyframes secondPlot{0%,40%,100%{opacity:0}44%,97%{opacity:1}}
-      @keyframes cupTarget{0%,14%,100%{opacity:0}17%,96%{opacity:1}}
-      @keyframes secondCupTarget{0%,54%,100%{opacity:0}57%,96%{opacity:1}}
+      @keyframes cupTarget{0%,15%,100%{opacity:0}17%,96%{opacity:1}}
+      @keyframes secondCupTarget{0%,55%,100%{opacity:0}57%,96%{opacity:1}}
       @keyframes predict{0%,15%,100%{clip-path:inset(0 100% 0 0)}19%,97%{clip-path:inset(0)}}
       @keyframes markPeaks{
         0%,18%,100%{opacity:0;transform:scale(0)}
@@ -728,7 +728,9 @@
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
           <div class="photo"><img src="assets/fig2-full-front.webp" alt="Exterior camera view of the pen and cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span></div>
-          <div class="full"><div class="photo"><img src="assets/fig2-full-hand.webp" alt="Wrist camera with the cup opening visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span><i style="left:68%;top:22%;width:26%"></i></div></div>
+          <div class="full"><div class="photo"><img src="assets/fig2-full-hand.webp" alt="Wrist camera with the cup opening visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span><svg class="rim" aria-hidden="true" viewBox="0 0 720 720">
+          <ellipse cx="486" cy="162" rx="101" ry="92" transform="rotate(-8 486 162)"/>
+        </svg></div></div>
           <div class="aux"><div class="photo"><img src="assets/fig2-full-side.webp" alt="Extra camera view of the pen relative to the cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-full-triplet.webp"></span></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> barely changes the action distribution</div>
@@ -742,8 +744,10 @@
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
           <div class="photo"><img src="assets/fig2-partial-front.webp" alt="Exterior camera view of the pen and cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span></div>
-          <div class="partial"><div class="photo"><img src="assets/fig2-partial-hand.webp" alt="Wrist camera with the cup opening obscured"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span><i style="left:52%;top:49%;width:21%"></i></div></div>
-          <div class="aux"><div class="photo"><img src="assets/fig2-partial-side.webp" alt="Extra camera view of the pen relative to the cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span></div></div>
+          <div class="partial"><div class="photo"><img src="assets/fig2-partial-hand.webp" alt="Wrist camera with the cup opening obscured"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span></div></div>
+          <div class="aux"><div class="photo"><img src="assets/fig2-partial-side.webp" alt="Extra camera view of the pen relative to the cup"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig2-partial-triplet.webp"></span><svg class="rim" aria-hidden="true" viewBox="0 0 720 720">
+          <ellipse cx="461" cy="576" rx="84" ry="47" transform="rotate(26 461 576)"/>
+        </svg></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> substantially changes the action distribution</div>
           <div class="prediction">
