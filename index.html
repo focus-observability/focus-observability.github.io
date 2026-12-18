@@ -52,9 +52,6 @@
     section,figure,.comparison{scroll-margin-top:24px}
     section>h2,figcaption,.note{width:var(--text);margin-inline:auto}
     figcaption,.note{font-size:16px;line-height:1.55;color:var(--sub);margin-top:12px;text-wrap:pretty}
-    .tasks{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;margin:15px auto 18px}
-    .tasks button{border-bottom:2px solid var(--line);padding:12px 5px;line-height:1.25;text-wrap:balance}
-    .tasks [aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:620}
     .full{color:var(--teal)}
     .partial{color:var(--rust)}
     .gallery-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
@@ -80,9 +77,6 @@
     .transport input{width:0;min-width:0;flex:1;cursor:pointer;accent-color:var(--teal);margin:0;height:18px}
     .transport input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#e2e7e7}
     .transport input::-webkit-slider-thumb{margin-top:-6px;transform:scale(.8)}
-    .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .slots h4{margin:4px 0 10px;justify-content:center}
-    .slots video{aspect-ratio:16/9;background:#111;object-fit:contain}
     footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--sub);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
     dialog{padding:20px;border:0;border-radius:9px;width:min(96vw,1440px);max-width:96vw;max-height:96dvh;background:white;color:var(--ink)}
     dialog::backdrop{background:#071015bd}
@@ -429,13 +423,6 @@
     }
     .comparison h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:21px}
     .comparison small{font-size:14px;letter-spacing:0;color:var(--sub);font-weight:420}
-    .slots h4{font-size:15px;font-weight:540;display:flex;align-items:center;gap:6px}
-    .slots h4:before{content:"";display:inline-block;width:12px;height:12px;background:var(--bar);border-radius:3px}
-    @media(max-width:960px){
-      .slots,.tasks{grid-template-columns:repeat(2,1fr)}
-      .tasks{grid-template-columns:repeat(3,1fr)}
-      .tasks button{font-size:15px}
-    }
     @media(max-width:820px){
       :root{--page:min(92%,650px)}
       .masthead{flex-direction:column;align-items:start;gap:10px;padding-block:15px 8px}
@@ -456,12 +443,10 @@
       h2{font-size:28px}
       h3{font-size:20px}
       figcaption,.note{font-size:14px;margin-top:12px}
-      .tasks button,.slots h4{font-size:14px}
-      .slots .placeholder{font-size:13px}
       footer{font-size:12px}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-    #results{--history:#008071;--extra:#d47927;--deminf:#8c80ae;--qoq:#b55d7c}
+    #results,#rollouts{--history:#008071;--extra:#d47927;--deminf:#8c80ae;--qoq:#b55d7c}
     #results .m4{--bar:#c6ac5b}
     #results .m5{--bar:#4276a8}
     .m0{--bar:#7e8c90}.m1{--bar:var(--deminf)}.m2{--bar:var(--extra)}.m3{--bar:var(--history)}.m6{--bar:var(--qoq)}
@@ -651,6 +636,31 @@
     .ranking .traces polygon{fill:var(--bar);opacity:.26;stroke:none}
     .rank-legend small{color:var(--sub);font-size:14px;font-weight:450}
     @media(min-width:950px){.rank-legend{gap:6px 14px;font-size:14px}.rank-legend small{font-size:13px}}
+
+    .rollout-tools,.rollout-tools>div,.policy-name{display:flex;align-items:center;gap:8px}
+    .rollout-tools{justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
+    .rollout-tools h3{font-size:21px}
+    .rollout-tools button{background:#edf5f3;color:var(--teal);font-size:14px;border-radius:6px;padding:7px 12px}
+    .rollout-tools button:hover{background:#dcece8}
+    .rollout-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .rollout-row+.rollout-row{margin-top:12px}
+    .policy-name{justify-content:center;font-size:16px;font-weight:560;margin-bottom:7px}
+    .policy-name:before{content:"";width:11px;height:11px;background:var(--bar);border-radius:3px}
+    .rollout-row+.rollout-row .policy-name{display:none}
+    .rollout-clip{display:block;width:100%;position:relative;aspect-ratio:16/9;background:#eef2f2;overflow:hidden;padding:0;border-radius:5px}
+    .rollout-clip video{height:100%;object-fit:contain}
+    .outcome,.clip-action{position:absolute;display:grid;place-items:center;color:white;font-size:13px;font-weight:600;border-radius:4px}
+    .outcome{top:6px;right:6px;padding:3px 8px;background:#ae3b29;box-shadow:0 1px 3px #0002}
+    .outcome.success{background:#006a59}
+    .clip-action{bottom:6px;left:6px;width:27px;height:27px;background:#000a}
+    .rollout-clip:not(:hover,:focus-visible) .clip-action:not(.paused){opacity:0}
+    @media(max-width:820px){
+      .rollout-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .rollout-row+.rollout-row{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+      .rollout-row+.rollout-row .policy-name{display:flex}
+      .policy-name{font-size:14px;margin-bottom:4px;gap:5px}
+      .outcome{font-size:12px;padding:2px 6px}
+    }
   </style>
 </head>
 <body id="top">
@@ -669,7 +679,7 @@
       </div>
 
     <nav aria-label="Paper sections">
-      <a href="#abstract">Abstract</a><a href="#overview">Overview</a><a href="#method">Approach</a><a href="#experiments">Experiments</a><a href="#demonstration">Demonstration</a><a href="#rollouts" hidden>Rollouts</a>
+      <a href="#abstract">Abstract</a><a href="#overview">Overview</a><a href="#method">Approach</a><a href="#experiments">Experiments</a><a href="#demonstration">Demonstration</a><a href="#rollouts">Rollouts</a>
     </nav>
     </div>
     <div class="intro">
@@ -684,7 +694,7 @@
         <a href="https://arxiv.org/abs/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 18M18 4 6 20M7 3l13 15"/></svg>arXiv</a>
         <a href="https://arxiv.org/pdf/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper PDF</a>
         <button type="button" class="code-soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code <small>Coming soon</small></button>
-        <div id="project"></div>
+        <div id="project" hidden></div>
       </div>
     </div>
   </header>
@@ -1183,6 +1193,98 @@
           </div>
         </div></div>
     </section>
+    <section id="rollouts">
+      <h2>Policy Rollouts</h2>
+      <div class="rollout-tools">
+        <h3>Plug in Ethernet Cable</h3>
+        <div><button id="toggle-rollouts">Play all</button><button id="replay-rollouts">Replay all</button></div>
+      </div>
+      <div class="rollout-grid"><div class="rollout-row" role="group" aria-label="Example 1"><div class="rollout-cell m0">
+              <div class="policy-name">All data</div>
+              <button type="button" class="rollout-clip" data-label="All data, example 1" aria-label="Play All data, example 1">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-1.mp4?v=c70ea733ba"></video>
+                <span class="outcome success" hidden>Success</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m1">
+              <div class="policy-name">DemInf</div>
+              <button type="button" class="rollout-clip" data-label="DemInf, example 1" aria-label="Play DemInf, example 1">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-deminf-1.mp4?v=f2677cc75c"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m2">
+              <div class="policy-name">FOCUS-extra</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 1" aria-label="Play FOCUS-extra, example 1">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-1.mp4?v=e9652ab0ca"></video>
+                <span class="outcome success" hidden>Success</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m3">
+              <div class="policy-name">FOCUS-history</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-history, example 1" aria-label="Play FOCUS-history, example 1">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-1.mp4?v=3b2d1cc785"></video>
+                <span class="outcome success" hidden>Success</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div></div><div class="rollout-row" role="group" aria-label="Example 2"><div class="rollout-cell m0">
+              <div class="policy-name">All data</div>
+              <button type="button" class="rollout-clip" data-label="All data, example 2" aria-label="Play All data, example 2">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-2.mp4?v=c7276f88bb"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m1">
+              <div class="policy-name">DemInf</div>
+              <button type="button" class="rollout-clip" data-label="DemInf, example 2" aria-label="Play DemInf, example 2">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-deminf-2.mp4?v=4cccdd9cca"></video>
+                <span class="outcome success" hidden>Success</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m2">
+              <div class="policy-name">FOCUS-extra</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 2" aria-label="Play FOCUS-extra, example 2">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-2.mp4?v=8e50bf4819"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m3">
+              <div class="policy-name">FOCUS-history</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-history, example 2" aria-label="Play FOCUS-history, example 2">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-2.mp4?v=1746bbb0c7"></video>
+                <span class="outcome success" hidden>Success</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div></div><div class="rollout-row" role="group" aria-label="Example 3"><div class="rollout-cell m0">
+              <div class="policy-name">All data</div>
+              <button type="button" class="rollout-clip" data-label="All data, example 3" aria-label="Play All data, example 3">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-3.mp4?v=c4d4df305d"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m1">
+              <div class="policy-name">DemInf</div>
+              <button type="button" class="rollout-clip" data-label="DemInf, example 3" aria-label="Play DemInf, example 3">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-deminf-3.mp4?v=e98be8c770"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m2">
+              <div class="policy-name">FOCUS-extra</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 3" aria-label="Play FOCUS-extra, example 3">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-3.mp4?v=2888e9ff45"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div><div class="rollout-cell m3">
+              <div class="policy-name">FOCUS-history</div>
+              <button type="button" class="rollout-clip" data-label="FOCUS-history, example 3" aria-label="Play FOCUS-history, example 3">
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-3.mp4?v=8b145188ed"></video>
+                <span class="outcome failure" hidden>Failure</span>
+                <span class="clip-action" aria-hidden="true">▶</span>
+              </button>
+            </div></div></div>
+    </section>
     <section id="citation">
       <h2>Citation</h2><button id="copy-citation">Copy BibTeX</button>
       <pre>@misc{gao2026focus,
@@ -1195,11 +1297,6 @@
 }</pre>
     </section>
 
-    <section id="rollouts" hidden>
-      <h2>Policy Rollouts</h2>
-      <div class="tasks" id="rollout-tasks" role="group" aria-label="Rollout task"></div>
-      <div id="clips" class="slots"></div>
-    </section>
   </main>
   <dialog id="zoom" aria-label="Demonstration comparison">
     <button class="close" aria-label="Close comparison">×</button>
@@ -1211,10 +1308,6 @@
   <script>
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
-const tasks = [["pen", "Place Pen in Cup"], ["tool", "Insert Tool into Holder"], ["ethernet", "Plug in Ethernet Cable"], ["cup", "Hang Cup"], ["fork", "Insert Fork"], ["needle", "Thread Needle"]]
-const methods = ['All Data','DemInf','FOCUS-extra','FOCUS-history','Random','Human','QoQ']
-const colors = ['#96a4ae','#967bb7','#e89843','#148879']
-
 const pressed = (el,on) => el.setAttribute('aria-pressed',String(on))
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 // Run one shared timeline per figure, including on stacked phone layouts.
@@ -1263,21 +1356,6 @@ if ('IntersectionObserver' in window) {
   watch()
 }
 
-function taskTabs(id,initial,change){
-  const container = $(id)
-  tasks.forEach((task,j)=>{
-    const button=document.createElement('button')
-    button.textContent=task[1]
-    button.onclick=()=>{
-      container.querySelectorAll('button').forEach(el=>pressed(el,el===button))
-      change(j)
-    }
-    pressed(button,initial===j)
-    container.append(button)
-  })
-  change(initial)
-}
-
 const zoom=$('#zoom')
 let enlarged=null
 const demos=$$('.comparison').map(pair=>{
@@ -1307,7 +1385,23 @@ const demos=$$('.comparison').map(pair=>{
     cancelAnimationFrame(frame)
     clips.forEach(v=>v.pause())
   }
+  let replayTimer=0
+  function cancelReplay(){
+    clearTimeout(replayTimer)
+    replayTimer=0
+  }
+  function holdEnd(){
+    if(replayTimer || dragging)return
+    stop()
+    paint(1)
+    for(const v of clips)if(v.currentTime<v.duration)v.currentTime=v.duration
+    if(active())replayTimer=setTimeout(()=>{
+      replayTimer=0
+      if(active() && !dragging)seek(0)
+    },1000)
+  }
   function seek(p){
+    cancelReplay()
     stop()
     paint(p)
     if(!ready)return
@@ -1316,7 +1410,7 @@ const demos=$$('.comparison').map(pair=>{
   }
   function tick(){
     if(!playing)return
-    if(clips.some(v=>v.ended))return seek(0)
+    if(clips.some(v=>v.ended))return holdEnd()
     if(clips.some(v=>v.paused))return refresh()
     const p=leader.currentTime/leader.duration
     paint(p)
@@ -1326,13 +1420,18 @@ const demos=$$('.comparison').map(pair=>{
     frame=requestAnimationFrame(tick)
   }
   function refresh(){
-    if(!ready || dragging || !active() || clips.some(v=>v.seeking || v.readyState<3)){
+    if(!ready || dragging || !active()){
+      cancelReplay()
+      stop()
+      return
+    }
+    if(position===1 || clips.some(v=>v.ended))return holdEnd()
+    if(clips.some(v=>v.seeking || v.readyState<3)){
       stop()
       return
     }
     if(playing && clips.every(v=>!v.paused))return
     if(playing)stop()
-    if(position===1 || clips.some(v=>v.ended))return seek(0)
     playing=true
     Promise.all(clips.map(v=>v.play())).catch(err=>{
       if(err.name==='AbortError')return
@@ -1375,6 +1474,7 @@ const demos=$$('.comparison').map(pair=>{
     stop()
     zoom.append(pair)
     zoom.showModal()
+    refreshRollouts()
     zoom.onclose=()=>{
       stop()
       marker.replaceWith(pair)
@@ -1388,7 +1488,7 @@ const demos=$$('.comparison').map(pair=>{
     v.onclick=enlarge
     v.addEventListener('loadedmetadata',setup)
     for(const event of ['canplay','seeked','waiting'])v.addEventListener(event,refresh)
-    v.addEventListener('ended',()=>{if(active() && v.ended)seek(0)})
+    v.addEventListener('ended',()=>{if(v.ended)holdEnd()})
     v.addEventListener('error',()=>{
       stop()
       ready=false
@@ -1405,6 +1505,7 @@ const demos=$$('.comparison').map(pair=>{
   range.onpointerdown=e=>{
     range.setPointerCapture(e.pointerId)
     dragging=true
+    cancelReplay()
     stop()
   }
   range.oninput=()=>seek(range.valueAsNumber/1000)
@@ -1431,22 +1532,59 @@ $('#zoom .close').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 document.addEventListener('visibilitychange',()=>demos.forEach(d=>d.refresh()))
 motion.addEventListener('change',()=>demos.forEach(d=>{d.run=!motion.matches;d.button();d.refresh()}))
-// Set project to a local MP4 path. Each task accepts four paths in the order in methods.
-const videos={project:null,needle:[],fork:[],pen:[],cup:[],tool:[],ethernet:[]}
-function media(path,label,hero=false){
-  if(path)return '<video aria-label="'+label+'" muted playsinline controls loop preload="metadata" src="'+path+'"></video>'
-  return '<div class="placeholder"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg>'+(hero?'<strong>Project video</strong>':'')+'Coming soon</div>'
-}
-if(!videos.project)$('#project').hidden=true
-if(tasks.some(([key])=>videos[key].some(Boolean))){
-  $('#rollouts').hidden=false
-  $('a[href="#rollouts"]').hidden=false
-}
-if(videos.project)$('#project').innerHTML=media(videos.project,'Project video',true)
-if(!$('#rollouts').hidden)taskTabs('#rollout-tasks',0,i=>{
-  const [key,title]=tasks[i]
-  $('#clips').innerHTML=colors.map((c,j)=>'<div><h4 style="--bar:'+c+'">'+methods[j]+'</h4>'+media(videos[key][j],title+' · '+methods[j])+'</div>').join('')
+// Preserve each rollout's duration and keep the outcome visible until replay.
+const rolloutToggle=$('#toggle-rollouts')
+const rolloutClips=$$('.rollout-clip').map(el=>{
+  const video=el.querySelector('video'), badge=el.querySelector('.outcome')
+  const icon=el.querySelector('.clip-action')
+  const clip={video,run:!motion.matches,visible:false,update}
+  function update(){
+    const ended=video.ended
+    badge.hidden=!ended
+    const action=ended?'Replay':clip.run?'Pause':'Play'
+    el.setAttribute('aria-label',action+' '+el.dataset.label+(ended?', '+badge.textContent:''))
+    icon.textContent=ended?'↻':clip.run?'Ⅱ':'▶'
+    icon.classList.toggle('paused',!ended && !clip.run)
+    if(!clip.visible || !clip.run || document.hidden || zoom.open)video.pause()
+    else if(!ended && video.paused)video.play().catch(err=>{
+      if(err.name==='AbortError')return
+      clip.run=false
+      update()
+    })
+    rolloutToggle.hidden=rolloutClips.every(c=>c.video.ended)
+    rolloutToggle.textContent=rolloutClips.some(c=>c.run && !c.video.ended)?'Pause all':'Play all'
+  }
+  video.addEventListener('ended',update)
+  el.onclick=()=>{
+    clip.run=video.ended || !clip.run
+    if(video.ended)video.currentTime=0
+    update()
+  }
+  return clip
 })
+function refreshRollouts(){rolloutClips.forEach(c=>c.update())}
+function setRollouts(run,replay=false){
+  for(const c of rolloutClips){
+    if(replay)c.video.currentTime=0
+    c.run=run
+  }
+  refreshRollouts()
+}
+rolloutToggle.onclick=()=>setRollouts(!rolloutClips.some(c=>c.run && !c.video.ended))
+$('#replay-rollouts').onclick=()=>setRollouts(true,true)
+for(const row of $$('.rollout-row')){
+  const group=rolloutClips.filter(c=>row.contains(c.video))
+  new IntersectionObserver(([entry])=>{
+    for(const clip of group){
+      clip.visible=entry.isIntersecting
+      if(clip.visible && clip.video.preload==='none')clip.video.preload='metadata'
+      clip.update()
+    }
+  }).observe(row)
+}
+document.addEventListener('visibilitychange',refreshRollouts)
+motion.addEventListener('change',()=>setRollouts(!motion.matches))
+zoom.addEventListener('close',refreshRollouts)
 
 // One selection controls the six-task summary and each task plot.
 const retentionButtons = $$('.rate-switch button')
