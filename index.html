@@ -475,12 +475,9 @@
       .rank-values small:before{width:5px;height:5px;margin-right:2px}
       .rank-values>span{font-size:13px}
     }
-    .gallery-tools{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:14px;font-size:15px}
-    .gallery-tools label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:500}
-    .gallery-tools input{accent-color:var(--teal);width:16px;height:16px;margin:0}
     .video-filters{position:absolute;width:0;height:0;pointer-events:none}
-    .enhanced video[data-tone="soft"]{filter:url(#lift)}
-    .enhanced video[data-tone="dark"]{filter:url(#lift-more)}
+    video[data-tone="soft"]{filter:url(#lift)}
+    video[data-tone="dark"]{filter:url(#lift-more)}
     .pair-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
     .pair-actions{display:flex;gap:8px}
     .pair-actions button{font-size:13px;padding:5px 12px}
@@ -960,9 +957,8 @@
     </section>
     <section id="experiments">
       <h2>Demonstration gallery</h2>
-      <p>1,060 successful demonstrations · 360 on a Franka Panda (DROID) · 700 in robosuite</p>
+      <p>1,060 successful demonstrations · 360 on a Franka Panda (DROID) · 700 in robosuite · <a href="https://arxiv.org/pdf/2612.29411#page=13">Annotated views ↗</a></p>
       <svg class="video-filters" aria-hidden="true"><defs><filter id="lift" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.82" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.82" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.82" offset="0"/></feComponentTransfer><feConvolveMatrix order="3" kernelMatrix="0 -.09 0 -.09 1.36 -.09 0 -.09 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter><filter id="lift-more" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.74" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.74" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.74" offset="0"/></feComponentTransfer><feConvolveMatrix order="3" kernelMatrix="0 -.09 0 -.09 1.36 -.09 0 -.09 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
-      <div class="gallery-tools"><label><input type="checkbox" id="enhance" checked> Enhance real-robot videos</label><a href="https://arxiv.org/pdf/2612.29411#page=13">Annotated views ↗</a></div>
       <div class="gallery"><div class="comparison" id="demo-pen">
           <div class="pair-heading"><h3>Place Pen in Cup<small>60 demonstrations</small></h3>
             <div class="pair-actions"><button class="crop" aria-pressed="false">Wrist only</button><button class="restart">Replay both</button></div></div>
@@ -1281,10 +1277,6 @@ function taskTabs(id,initial,change){
 
 const zoom=$('#zoom')
 const large=$('#zoom video')
-const enhance=$('#enhance')
-function setEnhancement(){document.body.classList.toggle('enhanced',enhance.checked)}
-enhance.onchange=setEnhancement
-setEnhancement()
 let selected=null
 const demos=$$('.example-set').map(box=>{
   const video=box.querySelector('video')
