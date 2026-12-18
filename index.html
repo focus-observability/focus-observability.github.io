@@ -60,16 +60,17 @@
     .gallery-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
     .gallery-heading h2{margin:0}
     .gallery-heading a{font-size:15px}
-    .gallery{margin-top:18px}
+    .gallery-intro{margin-top:12px}
+    .gallery{margin-top:22px}
     .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
     .comparison+.comparison,.comparison-space+.comparison{margin-top:13px;border-top:1px solid var(--line);padding-top:17px}
     .comparison h3{grid-column:1/-1}
-    .example-set{min-width:0}
-    .example-set h4{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;line-height:1.25}
-    .example-set strong{font-size:19px;font-weight:650}
-    .example-set h4 span{color:var(--sub);font-size:16px;font-weight:430}
-    .example-set video{aspect-ratio:3;background:#edf1f1;cursor:zoom-in;border-radius:3px}
-    .views{display:grid;grid-template-columns:repeat(3,1fr);font:500 15px/1.4 var(--sans);color:var(--sub);margin-top:9px;text-align:center}
+    .example-set{min-width:0;display:flex;flex-direction:column}
+    .example-set h4{margin:0;font-size:16px;font-weight:650;line-height:1.25}
+    .cue{font-size:15px;line-height:1.4;color:var(--sub);margin:3px 0 8px}
+    /* Each source packs three equal square views. Keep only the first two. */
+    .example-set video{aspect-ratio:2/1;object-fit:cover;object-position:left center;margin-top:auto;flex:none;background:#edf1f1;cursor:zoom-in;border-radius:3px}
+    .views{display:grid;grid-template-columns:repeat(2,1fr);font:500 13px/1.4 var(--sans);color:var(--sub);margin-top:5px;text-align:center}
     .transport{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--sub);margin-top:-5px}
     .transport button{color:inherit;display:grid;place-items:center;padding:0;width:32px;height:34px;border-radius:6px}
     .transport button:hover{background:#f0f4f4}
@@ -89,9 +90,10 @@
     dialog .comparison h3{padding-right:34px}
     dialog .enlarge{display:none}
     dialog video{cursor:zoom-out}
-    @media(min-height:560px){
-      dialog{width:min(96vw,calc((96dvh - 252px) * 1.5 + 40px))}
-      dialog .comparison{grid-template-columns:1fr}
+    @media(min-width:821px) and (max-height:620px){
+      dialog{width:min(96vw,calc(4 * (96dvh - 200px) + 64px))}
+    }
+    @media(max-width:820px){
       dialog .comparison h3{font-size:18px}
     }
     @media(max-width:600px){dialog{padding:12px;width:100vw;max-width:100vw}}
@@ -427,10 +429,6 @@
     }
     .comparison h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:21px}
     .comparison small{font-size:14px;letter-spacing:0;color:var(--sub);font-weight:420}
-    .example-set h4{gap:9px;margin-bottom:6px}
-    .example-set strong{font-size:16px}
-    .example-set h4 span{font-size:14px}
-    .views{margin-top:5px;font-size:13px}
     .slots h4{font-size:15px;font-weight:540;display:flex;align-items:center;gap:6px}
     .slots h4:before{content:"";display:inline-block;width:12px;height:12px;background:var(--bar);border-radius:3px}
     @media(max-width:960px){
@@ -642,10 +640,7 @@
     .video-filters{position:absolute;width:0;height:0;pointer-events:none}
     video[data-tone="soft"]{filter:url(#lift)}
     video[data-tone="dark"]{filter:url(#lift-more)}
-    .example-set h4{flex-wrap:wrap;row-gap:0}
-    @media(min-width:821px) and (max-width:955px){
-      .example-set h4 span{flex-basis:100%}
-    }
+    @media(max-width:955px){.cue{font-size:14px}}
     @media(max-width:355px){.views{font-size:12px}}
     #citation{position:relative}
     #copy-citation{position:absolute;top:0;right:0}
@@ -1058,19 +1053,22 @@
       </section>
     </section>
     <section id="demonstration">
-      <div class="gallery-heading"><h2>Demonstration</h2><a href="https://arxiv.org/pdf/2612.29411#page=13">Annotated views ↗</a></div>
+      <div class="gallery-heading"><h2>Demonstration</h2><a href="https://arxiv.org/pdf/2612.29411#page=6">Annotated views ↗</a></div>
+      <p class="gallery-intro">For each task, we sampled two successful demonstrations, one <strong class="full">fully observable</strong> and one <strong class="partial">partially observable</strong>.</p>
       <svg class="video-filters" aria-hidden="true"><defs><filter id="lift" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.82" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.82" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.82" offset="0"/></feComponentTransfer><feConvolveMatrix order="3" kernelMatrix="0 -.09 0 -.09 1.36 -.09 0 -.09 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter><filter id="lift-more" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.74" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.74" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.74" offset="0"/></feComponentTransfer><feConvolveMatrix order="3" kernelMatrix="0 -.09 0 -.09 1.36 -.09 0 -.09 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
       <div class="gallery"><div class="comparison" id="demo-pen">
           <h3>Place Pen in Cup<small>60 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Cup opening visible</span></h4>
-            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-pen-full.mp4?v=1de9f78dc9" aria-label="Place Pen in Cup · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-pen-full">The wrist camera shows the pen tip over the cup opening.</p>
+            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-pen-full.mp4?v=1de9f78dc9" aria-label="Place Pen in Cup · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-pen-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Cup opening hidden</span></h4>
-            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-pen-partial.mp4?v=e3bac464ec" aria-label="Place Pen in Cup · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-pen-partial">The cup is visible only from the exterior camera at release.</p>
+            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-pen-partial.mp4?v=e3bac464ec" aria-label="Place Pen in Cup · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-pen-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Place Pen in Cup"></button>
@@ -1082,14 +1080,16 @@
         <div class="comparison" id="demo-tool">
           <h3>Insert Tool into Holder<small>119 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Holder opening visible</span></h4>
-            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-tool-full.mp4?v=4a451acb52" aria-label="Insert Tool into Holder · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-tool-full">The wrist camera shows the hole just ahead of the tool tip.</p>
+            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-tool-full.mp4?v=4a451acb52" aria-label="Insert Tool into Holder · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-tool-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Holder opening hidden</span></h4>
-            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-tool-partial.mp4?v=887d573318" aria-label="Insert Tool into Holder · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-tool-partial">The tool blocks the wrist camera’s view of the hole.</p>
+            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-tool-partial.mp4?v=887d573318" aria-label="Insert Tool into Holder · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-tool-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Insert Tool into Holder"></button>
@@ -1101,14 +1101,16 @@
         <div class="comparison" id="demo-ethernet">
           <h3>Plug in Ethernet Cable<small>85 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Ethernet port visible</span></h4>
-            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-ethernet-full.mp4?v=e25639deb3" aria-label="Plug in Ethernet Cable · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-ethernet-full">The wrist camera shows the blue plug lining up with the port.</p>
+            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-ethernet-full.mp4?v=e25639deb3" aria-label="Plug in Ethernet Cable · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-ethernet-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Ethernet port hidden</span></h4>
-            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-ethernet-partial.mp4?v=10f86c86fd" aria-label="Plug in Ethernet Cable · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-ethernet-partial">The wrist camera misses the port as the plug approaches.</p>
+            <video data-tone="soft" muted playsinline preload="metadata" src="assets/demo-ethernet-partial.mp4?v=10f86c86fd" aria-label="Plug in Ethernet Cable · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-ethernet-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Plug in Ethernet Cable"></button>
@@ -1120,14 +1122,16 @@
         <div class="comparison" id="demo-cup">
           <h3>Hang Cup<small>96 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Handle visible</span></h4>
-            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-cup-full.mp4?v=bce482cdf5" aria-label="Hang Cup · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-cup-full">The wrist camera shows the peg entering the handle.</p>
+            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-cup-full.mp4?v=bce482cdf5" aria-label="Hang Cup · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-cup-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Handle hidden</span></h4>
-            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-cup-partial.mp4?v=e79649a6e5" aria-label="Hang Cup · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-cup-partial">The wrist camera misses the handle as the cup nears the peg.</p>
+            <video data-tone="dark" muted playsinline preload="metadata" src="assets/demo-cup-partial.mp4?v=e79649a6e5" aria-label="Hang Cup · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-cup-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Hang Cup"></button>
@@ -1139,14 +1143,16 @@
         <div class="comparison" id="demo-fork">
           <h3>Insert Fork<small>300 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Slot visible</span></h4>
-            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-fork-full.mp4" aria-label="Insert Fork · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-fork-full">The wrist camera shows the slot above the red handle.</p>
+            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-fork-full.mp4" aria-label="Insert Fork · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-fork-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Slot hidden</span></h4>
-            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-fork-partial.mp4" aria-label="Insert Fork · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-fork-partial">The side of the block fills the wrist view, hiding the slot.</p>
+            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-fork-partial.mp4" aria-label="Insert Fork · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-fork-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Insert Fork"></button>
@@ -1158,14 +1164,16 @@
         <div class="comparison" id="demo-needle">
           <h3>Thread Needle<small>400 demonstrations</small></h3>
           <div class="example-set full">
-            <h4><strong>Fullly observable</strong><span>Wrist camera · Ring visible</span></h4>
-            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-needle-full.mp4" aria-label="Thread Needle · Fullly observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Fullly observable</h4>
+            <p class="cue" id="cue-needle-full">The ring lines up with the needle tip in the wrist view.</p>
+            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-needle-full.mp4" aria-label="Thread Needle · Fullly observable demonstration with exterior and wrist camera views" aria-describedby="cue-needle-full"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="example-set partial">
-            <h4><strong>Partially observable</strong><span>Wrist camera · Ring hidden</span></h4>
-            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-needle-partial.mp4" aria-label="Thread Needle · Partially observable demonstration with exterior, wrist and extra camera views"></video>
-            <div class="views"><span>Exterior camera</span><span>Wrist camera</span><span>Extra camera</span></div>
+            <h4>Partially observable</h4>
+            <p class="cue" id="cue-needle-partial">The ring stays outside the wrist camera’s field of view.</p>
+            <video data-tone="" muted playsinline preload="metadata" src="assets/demo-needle-partial.mp4" aria-label="Thread Needle · Partially observable demonstration with exterior and wrist camera views" aria-describedby="cue-needle-partial"></video>
+            <div class="views"><span>Exterior camera</span><span>Wrist camera</span></div>
           </div>
           <div class="transport" hidden>
             <button type="button" class="toggle" aria-label="Play both demonstrations for Thread Needle"></button>
