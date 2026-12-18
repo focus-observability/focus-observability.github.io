@@ -658,13 +658,14 @@
     .rollout-tools{justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:15px;color:var(--sub)}
     .rollout-speed{font-size:14px}
     .rollout-training{font-size:15px}
-    #rollouts [role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
-    #rollouts [role=tab]{font-size:19px;font-weight:600;letter-spacing:-.015em;min-height:50px;padding:10px 8px;line-height:1.2;text-wrap:balance;border-radius:7px;border:1px solid #b7cdca;background:#f4f8f7;color:#285958;transition:background .15s,border-color .15s}
-    #rollouts [role=tab]:hover{border-color:var(--teal);background:#e2f2ef}
+    #rollouts [role=tablist]{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}
+    #rollouts [role=tab]{font-size:19px;font-weight:600;letter-spacing:-.015em;min-height:50px;padding:10px 8px;line-height:1.2;text-wrap:balance;border-radius:7px;border:1px solid #b7cdca;background:#f4f8f7;color:#285958}
+    #rollouts [role=tab]:disabled{cursor:default;background:#f7f8f9;color:#68747c;border:1px dashed #c6cfd3;font-weight:500}
+    #rollouts [role=tab]:enabled[aria-selected=false]:hover{border-color:var(--teal);background:#e2f2ef}
     #rollouts [role=tab][aria-selected=true]{background:var(--teal);border-color:var(--teal);color:white}
     @media(max-width:600px){
       #rollouts [role=tablist]{gap:6px;margin-bottom:12px}
-      #rollouts [role=tab]{font-size:16px;padding:8px 6px}
+      #rollouts [role=tab]{font-size:clamp(13px,3.8vw,16px);padding:8px 3px}
       .rollout-tools .rollout-speed{font-size:13px}
     }
     .rollout-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;cursor:pointer}
@@ -1229,66 +1230,8 @@
         <p class="rollout-training">We trained the DemInf and FOCUS policies on the <strong>top 60%</strong> of demonstrations.</p>
         <span class="rollout-speed">Speeds adjusted for comparison</span>
       </div>
-      <div role="tablist" aria-label="Rollout task"><button role="tab" id="tab-pen" aria-controls="rollouts-pen" aria-selected="true" tabindex="0">Place Pen in Cup</button><button role="tab" id="tab-ethernet" aria-controls="rollouts-ethernet" aria-selected="false" tabindex="-1">Plug in Ethernet Cable</button></div>
-      <div role="tabpanel" id="rollouts-pen" aria-labelledby="tab-pen">
-        <div class="rollout-grid">
-          <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-pen-grid.mp4?v=8fa58c855f"></video>
-          <div class="policy-column m0" role="group" aria-labelledby="policy-pen-0">
-          <h4 id="policy-pen-0" class="policy-name">All data</h4>
-          <div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="All data, example 1"></canvas>
-              <span class="outcome failure">Failure</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="All data, example 2"></canvas>
-              <span class="outcome failure">Failure</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="All data, example 3"></canvas>
-              <span class="outcome success">Success</span>
-            </div>
-        </div><div class="policy-column m1" role="group" aria-labelledby="policy-pen-1">
-          <h4 id="policy-pen-1" class="policy-name">DemInf</h4>
-          <div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="DemInf, example 1"></canvas>
-              <span class="outcome failure">Failure</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="DemInf, example 2"></canvas>
-              <span class="outcome failure">Failure</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="DemInf, example 3"></canvas>
-              <span class="outcome success">Success</span>
-            </div>
-        </div><div class="policy-column m2" role="group" aria-labelledby="policy-pen-2">
-          <h4 id="policy-pen-2" class="policy-name">FOCUS-extra</h4>
-          <div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 1"></canvas>
-              <span class="outcome success">Success</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 2"></canvas>
-              <span class="outcome success">Success</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 3"></canvas>
-              <span class="outcome success">Success</span>
-            </div>
-        </div><div class="policy-column m3" role="group" aria-labelledby="policy-pen-3">
-          <h4 id="policy-pen-3" class="policy-name">FOCUS-history</h4>
-          <div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 1"></canvas>
-              <span class="outcome success">Success</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 2"></canvas>
-              <span class="outcome success">Success</span>
-            </div><div class="rollout-clip">
-              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 3"></canvas>
-              <span class="outcome success">Success</span>
-            </div>
-        </div>
-        </div>
-        <div class="rollout-controls">
-          <button class="toggle-rollouts">Play all</button>
-          <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts for Place Pen in Cup" disabled>
-          <button class="replay-rollouts">Replay all</button>
-        </div>
-      </div><div role="tabpanel" id="rollouts-ethernet" aria-labelledby="tab-ethernet" hidden>
+      <div role="tablist" aria-label="Rollout task"><button role="tab" id="tab-ethernet" aria-controls="rollouts-ethernet" aria-selected="true" tabindex="0">Plug in Ethernet Cable</button><button role="tab" id="tab-pen" aria-controls="rollouts-pen" aria-selected="false" tabindex="-1">Place Pen in Cup</button><button role="tab" aria-selected="false" disabled>Coming soon</button></div>
+      <div role="tabpanel" id="rollouts-ethernet" aria-labelledby="tab-ethernet">
         <div class="rollout-grid">
           <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-ethernet-grid.mp4?v=7f700d1ef7"></video>
           <div class="policy-column m0" role="group" aria-labelledby="policy-ethernet-0">
@@ -1344,6 +1287,64 @@
         <div class="rollout-controls">
           <button class="toggle-rollouts">Play all</button>
           <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts for Plug in Ethernet Cable" disabled>
+          <button class="replay-rollouts">Replay all</button>
+        </div>
+      </div><div role="tabpanel" id="rollouts-pen" aria-labelledby="tab-pen" hidden>
+        <div class="rollout-grid">
+          <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-pen-grid.mp4?v=8fa58c855f"></video>
+          <div class="policy-column m0" role="group" aria-labelledby="policy-pen-0">
+          <h4 id="policy-pen-0" class="policy-name">All data</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 1"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 2"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m1" role="group" aria-labelledby="policy-pen-1">
+          <h4 id="policy-pen-1" class="policy-name">DemInf</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 1"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 2"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m2" role="group" aria-labelledby="policy-pen-2">
+          <h4 id="policy-pen-2" class="policy-name">FOCUS-extra</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 1"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 2"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m3" role="group" aria-labelledby="policy-pen-3">
+          <h4 id="policy-pen-3" class="policy-name">FOCUS-history</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 1"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 2"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div>
+        </div>
+        <div class="rollout-controls">
+          <button class="toggle-rollouts">Play all</button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts for Place Pen in Cup" disabled>
           <button class="replay-rollouts">Replay all</button>
         </div>
       </div>
@@ -1696,7 +1697,7 @@ function setupRollouts(panel){
   motion.addEventListener('change',()=>{rolloutRun=!motion.matches;refresh()})
   return {refresh,restartRollouts}
 }
-const rolloutTabs=$$('#rollouts [role=tab]')
+const rolloutTabs=$$('#rollouts [role=tab]:enabled')
 const rolloutPlayers=rolloutTabs.map(tab=>{
   const panel=document.getElementById(tab.getAttribute('aria-controls'))
   return {tab,panel,...setupRollouts(panel)}
