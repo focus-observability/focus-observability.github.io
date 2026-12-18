@@ -640,6 +640,7 @@
     .rollout-tools,.rollout-tools>div,.policy-name{display:flex;align-items:center;gap:8px}
     .rollout-tools{justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
     .rollout-tools h3{font-size:21px}
+    .rollout-speed{color:var(--sub);font-size:14px;margin-right:4px}
     .rollout-tools button{background:#edf5f3;color:var(--teal);font-size:14px;border-radius:6px;padding:7px 12px}
     .rollout-tools button:hover{background:#dcece8}
     .rollout-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -1197,7 +1198,7 @@
       <h2>Policy Rollouts</h2>
       <div class="rollout-tools">
         <h3>Plug in Ethernet Cable</h3>
-        <div><button id="toggle-rollouts">Play all</button><button id="replay-rollouts">Replay all</button></div>
+        <div><span class="rollout-speed">2× speed</span><button id="toggle-rollouts">Play all</button><button id="replay-rollouts">Replay all</button></div>
       </div>
       <div class="rollout-grid"><div class="rollout-row" role="group" aria-label="Example 1"><div class="rollout-cell m0">
               <div class="policy-name">All data</div>
@@ -1532,56 +1533,76 @@ $('#zoom .close').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 document.addEventListener('visibilitychange',()=>demos.forEach(d=>d.refresh()))
 motion.addEventListener('change',()=>demos.forEach(d=>{d.run=!motion.matches;d.button();d.refresh()}))
-// Preserve each rollout's duration and keep the outcome visible until replay.
+// Each row waits for all four videos before starting or resuming.
 const rolloutToggle=$('#toggle-rollouts')
-const rolloutClips=$$('.rollout-clip').map(el=>{
-  const video=el.querySelector('video'), badge=el.querySelector('.outcome')
-  const icon=el.querySelector('.clip-action')
-  const clip={video,run:!motion.matches,visible:false,update}
-  function update(){
-    const ended=video.ended
-    badge.hidden=!ended
-    const action=ended?'Replay':clip.run?'Pause':'Play'
-    el.setAttribute('aria-label',action+' '+el.dataset.label+(ended?', '+badge.textContent:''))
-    icon.textContent=ended?'↻':clip.run?'Ⅱ':'▶'
-    icon.classList.toggle('paused',!ended && !clip.run)
-    if(!clip.visible || !clip.run || document.hidden || zoom.open)video.pause()
-    else if(!ended && video.paused)video.play().catch(err=>{
-      if(err.name==='AbortError')return
-      clip.run=false
-      update()
-    })
-    rolloutToggle.hidden=rolloutClips.every(c=>c.video.ended)
-    rolloutToggle.textContent=rolloutClips.some(c=>c.run && !c.video.ended)?'Pause all':'Play all'
+const rolloutRows=$$('.rollout-row').map(row=>{
+  const clips=[...row.querySelectorAll('.rollout-clip')].map(el=>({
+    el,video:el.querySelector('video'),badge:el.querySelector('.outcome'),icon:el.querySelector('.clip-action')
+  }))
+  const state={run:!motion.matches,visible:false,refresh,restart}
+  let timer=0
+  function cancelHold(){
+    clearTimeout(timer)
+    timer=0
   }
-  video.addEventListener('ended',update)
-  el.onclick=()=>{
-    clip.run=video.ended || !clip.run
-    if(video.ended)video.currentTime=0
-    update()
+  function restart(){
+    cancelHold()
+    for(const {video} of clips){
+      video.pause()
+      if(video.error)video.load()
+      else if(video.readyState)video.currentTime=0
+    }
+    state.run=true
+    refresh()
   }
-  return clip
+  function refresh(){
+    const active=state.visible && state.run && !document.hidden && !zoom.open
+    const finished=clips.every(c=>c.video.ended)
+    const ready=clips.every(({video:v})=>v.ended || (!v.seeking && v.readyState>=3))
+    for(const {el,video,badge,icon} of clips){
+      badge.hidden=!video.ended
+      const action=video.error?'Retry':video.ended?'Replay':state.run?'Pause':'Play'
+      el.setAttribute('aria-label',action+' row, '+el.dataset.label+(video.ended?', '+badge.textContent:''))
+      icon.textContent=video.error || video.ended?'↻':state.run?'Ⅱ':'▶'
+      icon.classList.toggle('paused',!video.ended && !state.run)
+      if(!active || !ready)video.pause()
+      else if(!video.ended && video.paused){
+        video.playbackRate=2
+        video.play().catch(err=>{
+          if(err.name==='AbortError')return
+          state.run=false
+          refresh()
+        })
+      }
+    }
+    if(!active || !finished)cancelHold()
+    else if(!timer)timer=setTimeout(restart,2000)
+    rolloutToggle.textContent=rolloutRows.some(r=>r.run)?'Pause all':'Play all'
+  }
+  for(const {el,video} of clips){
+    video.defaultPlaybackRate=2
+    for(const event of ['canplay','seeked','waiting','ended'])video.addEventListener(event,refresh)
+    video.addEventListener('error',()=>{state.run=false;refresh()})
+    el.onclick=()=>{
+      if(video.ended || video.error)return restart()
+      state.run=!state.run
+      refresh()
+    }
+  }
+  new IntersectionObserver(([entry])=>{
+    state.visible=entry.isIntersecting
+    if(state.visible)for(const {video} of clips)video.preload='auto'
+    refresh()
+  }).observe(row)
+  return state
 })
-function refreshRollouts(){rolloutClips.forEach(c=>c.update())}
-function setRollouts(run,replay=false){
-  for(const c of rolloutClips){
-    if(replay)c.video.currentTime=0
-    c.run=run
-  }
+function refreshRollouts(){rolloutRows.forEach(row=>row.refresh())}
+function setRollouts(run){
+  rolloutRows.forEach(row=>{row.run=run})
   refreshRollouts()
 }
-rolloutToggle.onclick=()=>setRollouts(!rolloutClips.some(c=>c.run && !c.video.ended))
-$('#replay-rollouts').onclick=()=>setRollouts(true,true)
-for(const row of $$('.rollout-row')){
-  const group=rolloutClips.filter(c=>row.contains(c.video))
-  new IntersectionObserver(([entry])=>{
-    for(const clip of group){
-      clip.visible=entry.isIntersecting
-      if(clip.visible && clip.video.preload==='none')clip.video.preload='metadata'
-      clip.update()
-    }
-  }).observe(row)
-}
+rolloutToggle.onclick=()=>setRollouts(!rolloutRows.some(row=>row.run))
+$('#replay-rollouts').onclick=()=>rolloutRows.forEach(row=>row.restart())
 document.addEventListener('visibilitychange',refreshRollouts)
 motion.addEventListener('change',()=>setRollouts(!motion.matches))
 zoom.addEventListener('close',refreshRollouts)
