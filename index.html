@@ -11,149 +11,152 @@
   <link rel="preload" href="assets/google-sans.ttf" as="font" type="font/ttf" crossorigin>
   <style>
     @font-face { font-family:"Google Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("assets/google-sans.ttf") format("truetype") }
-    :root { --ink:#303034; --text:#38383c; --quiet:#56585e; --line:#e7e7ea; --accent:#2468ac; --sans:"Google Sans",Arial,sans-serif; --serif:Georgia,"Times New Roman",serif }
-    * { box-sizing:border-box }
-    html { scroll-padding-top:12px }
-    body { margin:0; color:var(--text); font:17px/1.65 Arial,Helvetica,sans-serif; background:#fff; -webkit-font-smoothing:antialiased }
-    main, footer { width:min(940px,92%); margin:auto }
-    h1,h2,h3,p,figure { margin:0 }
-    a { color:var(--accent); text-decoration:none; text-underline-offset:4px }
-    a:hover { text-decoration:underline }
-    :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
-    header { padding:38px 0 32px; text-align:center; font-family:var(--sans) }
-    h1,h2 { color:var(--ink); font:500 31px/1.2 var(--sans); letter-spacing:-.025em; text-wrap:balance }
-    .wordmark { display:flex; justify-content:center; align-items:center; gap:12px; font:650 50px/1.1 var(--sans); color:var(--ink); letter-spacing:-.03em }
-    .wordmark svg { width:44px; height:44px }
-    h1 { margin:16px auto 0; font-size:clamp(28px,3vw,34px); font-weight:500; line-height:1.2 }
-    h1 span { display:block; text-wrap:balance }
-    .authors { margin-top:18px; font-size:19px; line-height:1.4; color:#55565b }
-    nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 25px; margin-top:19px; line-height:1.4 }
-    nav a { display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:500 }
-    nav svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
-    img { display:block; width:100%; height:auto }
-    figure a { display:block; cursor:zoom-in }
-    figcaption, .note { color:var(--quiet); font-size:15px; line-height:1.55 }
-    figcaption { margin:15px auto 0; max-width:810px; text-align:center; text-wrap:balance }
-    figcaption b { color:var(--ink); font-weight:600 }
-    .source { display:inline; font-size:14px; cursor:pointer; white-space:nowrap }
-    .opening { max-width:864px; margin:auto; font-family:var(--sans) }
-    .matrix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
-    [hidden] { display:none!important }
-    .view { position:relative; border-radius:6px; overflow:hidden; background:#eee }
-    .view img { aspect-ratio:1.48; object-fit:cover }
-    .full img { object-position:center top }
-    .view span { position:absolute; bottom:0; inset-inline:0; background:linear-gradient(transparent,#000a); padding:24px 12px 9px; color:#fff; font-weight:500; font-size:15px; line-height:1.3; text-shadow:0 1px 3px #0007 }
-    .view span:before { content:""; display:inline-block; margin:0 7px 2px 0; background:#65e6c2; width:8px; height:8px; border-radius:50% }
-    .partial span:before { background:#ffb15f }
-    .opening figcaption { margin:12px auto 0; font-size:17px; line-height:1.5; color:var(--text); max-width:800px }
-    .controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px }
-    button { padding:0; border:0; color:inherit; font:inherit; cursor:pointer; background:transparent }
-    .arrow { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; color:#50555c }
-    .arrow:hover { background:#f1f3f5 }
-    .arrow svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-width:2 }
-    .dot { padding:10px 5px }
-    .dot:before { content:""; display:block; background:#c9cdd3; border-radius:50%; width:9px; height:9px }
-    .dot[aria-pressed=true]:before { background:var(--accent) }
-    .pages { display:flex }
-    section { margin-top:48px; padding-top:39px; border-top:1px solid var(--line) }
-    .copy { max-width:840px; margin-inline:auto }
-    h2 { margin-bottom:22px; text-align:center }
-    p + p { margin-top:14px }
-    strong { color:var(--ink); font-weight:600 }
-    .copy p { text-wrap:pretty }
-    .paper-figure { margin:28px auto; max-width:880px }
-    .equation { text-align:center; margin:17px auto; font:21px/1.45 var(--serif); color:var(--ink) }
-    sub { vertical-align:sub; line-height:0; font-size:72% }
-    .pick { font-family:var(--sans) }
-    footer { display:flex; justify-content:space-between; align-items:center }
-    .pick { display:flex; justify-content:center; gap:24px; margin:24px 0 26px }
-    .pick label { font-size:16px; line-height:1.6; padding:4px 1px; cursor:pointer; color:var(--quiet); border-bottom:2px solid transparent }
-    .pick input { position:absolute; width:1px; height:1px; opacity:0 }
-    .pick input:checked + label { color:var(--accent); border-color:currentColor }
-    .pick input:focus-visible + label { outline:2px solid var(--accent); outline-offset:4px }
-    .pick label:hover { color:var(--ink) }
-    .pick:has(#aux:checked) ~ .policy, .pick:has(#policy:checked) ~ .aux,
-    .pick:has(#success:checked) ~ .offline, .pick:has(#ranking:checked) ~ .online { display:none }
-    #results > .copy p { text-wrap:balance; text-align:center }
-    .panel { margin:24px auto 0 }
-    .panel + .copy, .setup { margin-top:28px }
-    .legend,.plot { display:block; overflow:hidden }
-    .legend { aspect-ratio:1140/36; margin-bottom:14px }
-    .plot { aspect-ratio:1140/457 }
-    .online .plot img { transform:translateY(-56.05%) }
-    .offline .plot img { transform:translateY(-7.45%) }
-    .panel p { margin:22px auto 0 }
-    .panel p.note { margin-top:14px }
-    .note { margin:22px auto 0; max-width:840px }
-    .example { display:grid; grid-template-columns:1fr 42%; gap:52px; align-items:center; max-width:900px; margin-inline:auto }
-    .example h2 { text-align:left; font-size:29px }
-    footer { border-top:1px solid var(--line); padding:24px 0 32px; margin-top:48px; gap:14px; color:var(--quiet); font-size:13px }
-    @media(max-width:760px) {
-      body { font-size:16px; line-height:1.65 }
-      header { padding:28px 0 24px }
-      .wordmark { font-size:41px; gap:9px }
-      .wordmark svg { width:36px; height:36px }
-      h1 { margin-top:12px; font-size:clamp(21px,4.15vw,28px) }
-      h2 { font-size:26px; margin-bottom:16px }
-      .authors { font-size:17px; margin-top:14px }
-      nav { gap:10px 18px; margin-top:14px }
-      nav a { font-size:15px }
-      .matrix { gap:5px }
-      .view img { aspect-ratio:1.15 }
-      .view span { font-size:13px; padding:19px 7px 6px }
-      .opening figcaption { font-size:16px }
-      .controls { margin-top:6px }
-      section { margin-top:32px; padding-top:30px }
-      .example { display:block }
-      .example h2 { text-align:center; font-size:26px }
-      .example figure { max-width:350px; margin:26px auto 0 }
-      .legend { margin-bottom:8px }
-      .pick { gap:16px; margin:20px auto }
-      footer { flex-wrap:wrap }
+    :root{--ink:#242c30;--sub:#536168;--teal:#007b70;--rust:#b95611;--line:#dce4e3;--sans:"Google Sans",Arial,sans-serif}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;color:var(--ink);font:16.5px/1.63 Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,nav,.authors,button,summary,.placeholder,.gallery,.chart,.slots,.methods{font-family:var(--sans)}
+    h1,h2,h3,figure,p{margin:0}
+    h1,h2,h3{text-wrap:balance;line-height:1.18;font-weight:640}
+    h1{font-size:clamp(28px,3.7vw,43px);letter-spacing:-.036em;margin:12px auto;max-width:1010px}
+    h1 span{display:block;font-size:.85em;margin-top:5px}
+    h2{font-size:31px;letter-spacing:-.026em;text-align:center;margin-bottom:22px}
+    h3{font-size:22px;text-align:center;margin:36px auto 18px;letter-spacing:-.015em}
+    p+p{margin-top:14px}
+    a{color:var(--teal);text-underline-offset:3px}
+    button{cursor:pointer;border:0;background:none;color:inherit;font-size:15px;padding:8px 14px;font-weight:530;line-height:1.3}
+    button:hover,summary:hover,a:hover{color:#00594e}
+    :focus-visible{outline:3px solid #1684b0;outline-offset:3px}
+    img,video{display:block;width:100%;height:auto}
+    header{text-align:center;padding:43px 4% 0;background:linear-gradient(white 0%,transparent 45%,white 100%),linear-gradient(95deg,#fff1dd,white 54%,#dff7f1)}
+    .wordmark{display:flex;align-items:center;justify-content:center;gap:8px;font:680 24px/1 var(--sans);letter-spacing:.04em}
+    .wordmark svg{width:30px}
+    .authors{font-size:19px;color:var(--sub)}
+    nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:18px auto 28px}
+    nav a{background:#30373a;color:white;border-radius:24px;padding:7px 16px;font-size:15px;text-decoration:none;font-weight:500}
+    nav a:hover{color:white;background:var(--teal)}
+    .placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;aspect-ratio:16/9;border-radius:10px;color:#647071;background:#f2f5f4;gap:6px;font-size:14px}
+    .placeholder svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.55;fill:none}
+    #project{max-width:810px;margin:auto}
+    #project .placeholder{margin:auto;max-width:356px;background:linear-gradient(135deg,#f8f6ef,#edf6f4);border:1px solid #e1e9e5}
+    #project .placeholder strong{font-size:18px;font-weight:570;color:var(--ink)}
+    main,footer{width:min(950px,92%);margin:auto}
+    section,footer{margin-top:68px;scroll-margin-top:24px}
+    .copy,figcaption,.note{max-width:775px;margin-inline:auto}
+    .copy p{color:#333a3e}
+    figcaption,.note{font-size:15px;line-height:1.57;color:var(--sub);margin-top:15px}
+    #walkthrough{width:min(100%,820px);margin:39px auto 0}
+    #walkthrough video{aspect-ratio:8/5}
+    #walkthrough figcaption{text-align:center;font-size:17px;color:var(--ink);text-wrap:pretty;max-width:720px}
+    .player{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;max-width:690px}
+    .player button{position:relative;padding:11px 4px;font-size:15px;color:var(--sub)}
+    .player button[data-step]{flex:1;border-top:3px solid var(--line)}
+    .player button[data-step]::before{content:"";position:absolute;top:-3px;left:0;height:3px;width:var(--progress);background:var(--teal)}
+    .player button[aria-pressed=true]{color:var(--teal);font-weight:660}
+    #play{background:#edf5f3;border-radius:50%;width:36px;height:36px;display:grid;place-content:center;color:var(--teal)}
+    #play svg{width:17px;fill:currentColor}
+    .paper-figure{margin:27px auto 20px}
+    .paired-image+.paired-image{display:none}
+    .equation{font:22px Georgia,serif;text-align:center;margin:20px auto}
+    .switch{display:flex;justify-content:center;background:#eef2f1;width:fit-content;max-width:100%;margin:18px auto;padding:4px;border-radius:11px;gap:2px}
+    .switch button{border-radius:8px;color:var(--sub)}
+    .switch [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #263f3c20;font-weight:640}
+    .tasks{display:grid;grid-template-columns:1fr 2fr;gap:16px;text-align:center;margin:26px auto 18px}
+    .tasks>div{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+    .tasks span{grid-column:1/-1;font:530 14px var(--sans);color:var(--sub);padding-bottom:5px;border-bottom:1px solid var(--line)}
+    .tasks button{border-bottom:2px solid var(--line);padding:11px 3px;line-height:1.18}
+    .tasks [aria-pressed=true]{background:#eff8f6;border-color:var(--teal);color:var(--teal);font-weight:650}
+    .gallery{max-width:835px;margin:auto;display:grid;grid-template-columns:80px repeat(3,1fr);gap:9px;text-align:center;align-items:center;font-weight:570}
+    .gallery small{display:block;color:var(--sub);font-size:13px;font-weight:430}
+    .gallery a,.overview a{overflow:hidden;border-radius:7px;cursor:zoom-in}
+    .gallery a:hover img,.overview a:hover img{transform:scale(1.04)}
+    .gallery img,.overview img{transition:transform .3s}
+    .full{color:var(--teal)}.partial{color:var(--rust)}
+    .gallery b,.overview b{font-weight:620}
+    .overview{display:grid;grid-template-columns:74px repeat(6,1fr);text-align:center;align-items:center;gap:5px;font:540 14px var(--sans)}
+    .overview+.overview{margin-top:15px}
+    .setup{margin-top:24px}
+    .metrics{margin:30px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .metrics h3,.metrics .switch{margin:0}
+    .metrics>div{display:flex;align-items:center;gap:9px;color:var(--sub);font-size:14px}
+    .methods{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin:24px auto 16px}
+    .methods span,.slots h4{font-size:15px;font-weight:540;display:flex;align-items:center;gap:6px}
+    .methods span:before,.slots h4:before{content:"";display:inline-block;width:12px;height:12px;background:var(--bar);border-radius:3px}
+    .chart{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 26px;margin:15px 0 25px}
+    .graph{text-align:center;min-width:0}
+    .graph h4{font-size:16px;font-weight:610;margin:0 0 27px}
+    .area{position:relative;display:flex;align-items:flex-end;justify-content:space-evenly;margin:0 5px 0 31px;height:155px;border-bottom:1px solid #99a5a5}
+    .tick{position:absolute;width:100%;border-top:1px solid #e4e9e8;left:0;pointer-events:none}
+    .tick span{position:absolute;right:102%;color:var(--sub);font-size:12px;transform:translateY(-52%)}
+    .bar{width:17%;height:var(--h);border-radius:4px 4px 0 0;position:relative;background:var(--bar);transition:height .48s ease;cursor:default}
+    .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:14px;font-weight:620;line-height:1.45;background:#ffffffdf;padding-inline:2px;border-radius:3px;z-index:1}
+    .bar:hover,.bar:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+    .bar:hover:after,.bar:focus-visible:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 26px);width:124px;left:50%;transform:translateX(-50%);background:#233236;color:white;padding:7px 6px;border-radius:6px;z-index:3;font:500 14px/1.4 var(--sans);white-space:pre}
+    .bar:last-child:after{margin-left:-30px}
+    .tick+.bar:after{margin-left:28px}
+    .baseline{border-top:1.5px dashed #46545ab0;position:absolute;left:0;right:0;pointer-events:none}
+    details{max-width:860px;margin:24px auto;border-block:1px solid var(--line);padding-block:13px}
+    summary{cursor:pointer;color:var(--teal);font-weight:560;font-size:16px}
+    .table-wrap{overflow:auto}
+    table{border-collapse:collapse;text-align:right;font-size:14px;width:100%;margin:12px auto}
+    td,th{padding:7px;border-bottom:1px solid var(--line);white-space:nowrap}
+    td:first-child,th:first-child{text-align:left}
+    .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .slots h4{margin:4px 0 10px;justify-content:center}
+    .slots video{aspect-ratio:16/9;background:#111;object-fit:contain}
+    footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:14px}
+    dialog{padding:0;border:0;border-radius:9px;max-width:min(94vw,85vh);background:#182020;color:white}
+    dialog::backdrop{background:#071015bd}
+    dialog img{max-height:76vh;object-fit:contain}
+    dialog div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:14px}
+    dialog button,dialog button:hover{font-size:23px;color:white;padding:2px 8px}
+    @media(max-width:820px){
+      .chart{grid-template-columns:repeat(2,1fr)}
+      .slots{grid-template-columns:repeat(2,1fr)}
+      .tasks{display:block}.tasks>div+div{margin-top:13px}
+      .tasks button{font-size:14px}
+      .overview{grid-template-columns:62px repeat(3,1fr)}
+      .overview:nth-child(n+2){margin-top:16px}
     }
-    @media(max-width:580px) {
-      main,nav,footer { width:calc(100% - 32px) }
-      h1 span { max-width:315px; margin:auto }
-      nav { width:100%; gap:12px }
-      nav a { font-size:14px; gap:4px }
-      nav svg { display:none }
-      .view img { aspect-ratio:1 }
-      .view span { position:static; display:block; font-size:clamp(10px,2.75vw,13px); line-height:1.4; padding:4px 0; text-align:center; color:#343638; font-weight:500; background:white; text-shadow:none }
-      .view span:before { width:6px; height:6px; margin:0 4px 1px 0; background:#098778 }
-      .partial span:before { background:#dc811a }
-      .opening figcaption { font-size:15px; margin-top:7px }
-      .paper-figure { margin-block:20px }
-      .pick label { font-size:14px }
-      .pick { gap:12px }
-      figcaption { font-size:14px }
-      .paired-image { display:block; overflow:hidden }
-      .paired-image img { width:200%; max-width:none }
-      .paired-image + .paired-image { margin-top:14px }
-      .paired-image + .paired-image img { transform:translateX(-50%) }
-      .method-pair .paired-image img { width:206.7% }
-      .method-pair .paired-image + .paired-image img { transform:translateX(-51.62%) }
-      .task-pair .paired-image { aspect-ratio:1.08 }
-      .task-pair .paired-image img { width:204% }
-      .task-pair .paired-image + .paired-image img { transform:translateX(-51%) }
-      .policy .task-pair .paired-image { aspect-ratio:.91 }
-      .legend { display:none }
-      .mobile-key { display:flex; max-width:360px; margin:auto; gap:3px 12px; flex-wrap:wrap; font-size:12px; padding-bottom:12px; justify-content:center }
-      .mobile-key span::before { content:""; display:inline-block; width:13px; margin:0 4px 3px 0; border-top:2px solid var(--series) }
-      .mobile-key span:last-child::before { border-top-style:dashed }
-      .plot-scroll { overflow-x:auto; scrollbar-width:thin }
-      .plot { width:695px }
-      .plot-hint { display:block; color:var(--quiet); font-size:12px; text-align:center; margin-top:6px }
+    @media(max-width:640px){
+      body{font-size:16px}
+      header{padding-top:29px}
+      h1 span{font-size:.83em;margin-top:8px}
+      h2{font-size:27px;margin-bottom:17px}
+      nav{gap:6px;margin:15px auto 21px}
+      nav a{font-size:13px;padding:6px 10px}
+      #project .placeholder{max-width:265px}
+      section,footer{margin-top:48px}
+      #walkthrough{margin-top:32px}
+      #walkthrough figcaption{font-size:15px}
+      .player{gap:5px;margin-top:7px}
+      .player button{font-size:13px}
+      .paired-image,.paired-image+.paired-image{display:block;overflow:hidden}
+      .paired-image img{width:206.7%;max-width:none}
+      .paired-image+.paired-image img{transform:translateX(-51.62%)}
+      .paired-image+.paired-image{margin-top:16px}
+      .gallery{grid-template-columns:38px repeat(3,1fr);font-size:14px;gap:5px}
+      .gallery small{font-size:11px}
+      .gallery b{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center}
+      .switch button{font-size:14px;padding:8px 10px}
+      .metrics{justify-content:center}
+      .methods{display:grid;grid-template-columns:auto auto;gap:3px 16px}
+      .chart{gap:28px 10px}
+      .graph h4{font-size:14px;height:40px;line-height:1.16;margin-bottom:20px;display:grid;place-items:center}
+      .area{margin:0 1px 0 22px;height:131px}
+      .tick span{font-size:10px}
+      .bar span{font-size:12px}
+      .bar{width:19%}
+      .bar:hover:after,.bar:focus-visible:after{width:100px;font-size:12px}
+      .slots h4{font-size:14px}
+      .slots .placeholder{font-size:13px}
+      footer{font-size:12px}
     }
-
-    @media(min-width:581px) {
-      .paired-image { display:block }
-      .paired-image + .paired-image,.plot-hint,.mobile-key { display:none }
-    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body id="top">
-  <main>
-    <header>
+  <header>
       <div class="wordmark">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <g stroke-width="3.8" stroke-linecap="round">
@@ -167,52 +170,23 @@
       </div>
       <h1>What Your Policy Cannot See:<span>Robot Data Curation via Observability Estimation</span></h1>
       <p class="authors">Anonymous authors</p>
-      <nav aria-label="Paper sections">
-        <a href="#abstract"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Abstract</a>
-        <a href="#method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Method</a>
-        <a href="#experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/></svg>Experiments</a>
-        <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>Results</a>
-      </nav>
-    </header>
-    <figure class="opening" aria-label="Compare wrist camera observations">
-      <div class="matrix" >
-        <a class="view full" href="assets/pen-full.webp" target="_blank" rel="noopener" title="Place Pen in Cup"><img src="assets/pen-full.webp" width="600" height="600" alt="Place Pen in Cup wrist view"><span>Cup opening visible</span></a>
-        <a class="view full" href="assets/cup-full.webp" target="_blank" rel="noopener" title="Hang Cup"><img src="assets/cup-full.webp" width="600" height="600" alt="Hang Cup wrist view"><span>Handle visible</span></a>
-        <a class="view full" href="assets/tool-full.webp" target="_blank" rel="noopener" title="Insert Tool into Holder"><img src="assets/tool-full.webp" width="600" height="600" alt="Insert Tool into Holder wrist view"><span>Hole visible</span></a>
-        <a class="view partial" href="assets/pen-partial.webp" target="_blank" rel="noopener" title="Place Pen in Cup"><img src="assets/pen-partial.webp" width="600" height="600" alt="Place Pen in Cup wrist view"><span>Cup opening hidden</span></a>
-        <a class="view partial" href="assets/cup-partial.webp" target="_blank" rel="noopener" title="Hang Cup"><img src="assets/cup-partial.webp" width="600" height="600" alt="Hang Cup wrist view"><span>Handle hidden</span></a>
-        <a class="view partial" href="assets/tool-partial.webp" target="_blank" rel="noopener" title="Insert Tool into Holder"><img src="assets/tool-partial.webp" width="600" height="600" alt="Insert Tool into Holder wrist view"><span>Hole hidden</span></a>
+
+    <nav aria-label="Paper sections">
+      <a href="#walkthrough">Overview</a><a href="#abstract">Abstract</a><a href="#method">Approach</a><a href="#experiments">Experiments</a><a href="#results">Results</a><a href="#rollouts">Rollouts</a>
+    </nav>
+    <div id="project"></div>
+  </header>
+  <main>
+    <figure id="walkthrough">
+      <video id="story" width="1440" height="900" muted loop playsinline preload="metadata" poster="assets/walkthrough.webp" src="assets/walkthrough.mp4" aria-describedby="story-caption" controls></video>
+      <div class="player" role="group" aria-label="Walkthrough controls">
+        <button id="play" aria-label="Play animation"></button>
+        <button data-step="0" aria-pressed="true">Actions</button>
+        <button data-step="1" aria-pressed="false">Observability</button>
+        <button data-step="2" aria-pressed="false">Curation</button>
       </div>
-      <div class="matrix" hidden>
-        <a class="view full" href="assets/needle-full.webp" target="_blank" rel="noopener" title="Thread Needle"><img src="assets/needle-full.webp" width="600" height="600" alt="Thread Needle wrist view"><span>Ring visible</span></a>
-        <a class="view full" href="assets/fork-full.webp" target="_blank" rel="noopener" title="Insert Fork on Holder"><img src="assets/fork-full.webp" width="600" height="600" alt="Insert Fork on Holder wrist view"><span>Slot visible</span></a>
-        <a class="view full" href="assets/ethernet-full.webp" target="_blank" rel="noopener" title="Plug in Ethernet Cable"><img src="assets/ethernet-full.webp" width="600" height="600" alt="Plug in Ethernet Cable wrist view"><span>Port visible</span></a>
-        <a class="view partial" href="assets/needle-partial.webp" target="_blank" rel="noopener" title="Thread Needle"><img src="assets/needle-partial.webp" width="600" height="600" alt="Thread Needle wrist view"><span>Ring hidden</span></a>
-        <a class="view partial" href="assets/fork-partial.webp" target="_blank" rel="noopener" title="Insert Fork on Holder"><img src="assets/fork-partial.webp" width="600" height="600" alt="Insert Fork on Holder wrist view"><span>Slot hidden</span></a>
-        <a class="view partial" href="assets/ethernet-partial.webp" target="_blank" rel="noopener" title="Plug in Ethernet Cable"><img src="assets/ethernet-partial.webp" width="600" height="600" alt="Plug in Ethernet Cable wrist view"><span>Port hidden</span></a>
-      </div>
-      <div class="controls" role="group" aria-label="Demonstration groups">
-        <button class="arrow" aria-label="Previous examples"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
-        <div class="pages">
-          <button class="dot" aria-pressed="true" aria-label="Pen, cup and tool examples"></button>
-          <button class="dot" aria-pressed="false" aria-label="Needle, fork and Ethernet examples"></button>
-        </div>
-        <button class="arrow" aria-label="Next examples"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
-      </div>
-      <figcaption>Both rows show successful demonstrations. Only the top row clearly shows the target. <strong>FOCUS</strong> ranks demonstrations by how well the policy’s observations explain the action.</figcaption>
+      <figcaption id="story-caption">Two demonstrations can look nearly identical yet require opposite actions. <strong>FOCUS</strong> ranks demonstrations by how well the policy’s observations explain the actions and trains on the highest-ranked examples.</figcaption>
     </figure>
-    <script>
-      const groups = document.querySelectorAll('.matrix')
-      const dots = document.querySelectorAll('.dot')
-      function choose(index) {
-        groups.forEach((group,i) => {
-          group.hidden = i !== index
-          dots[i].setAttribute('aria-pressed',String(i === index))
-        })
-      }
-      dots.forEach((dot,i) => dot.addEventListener('click',()=>choose(i)))
-      document.querySelectorAll('.arrow').forEach(button => button.addEventListener('click',()=>choose(groups[0].hidden ? 0 : 1)))
-    </script>
     <section id="abstract">
       <div class="copy">
         <h2>Abstract</h2>
@@ -223,7 +197,7 @@
     </section>
     <section id="method">
       <div class="copy">
-        <h2>How FOCUS Works</h2>
+        <h2>Approach</h2>
         <p>Can an extra observation help explain the demonstrator’s action? We fit two models to the same demonstrations. One predicts the action from the current observation. The other also receives an auxiliary observation.</p>
       </div>
       <figure class="paper-figure">
@@ -240,89 +214,220 @@
         <p>We average the scores across all time steps in a demonstration and keep the highest-scoring demonstrations for policy training. <a href="assets/tool-insertion.webp" target="_blank" rel="noopener">See the tool insertion example in Figure 1 ↗</a></p>
       </div>
     </section>
+
     <section id="experiments">
+      <h2>Experiments</h2>
       <div class="copy">
-        <h2 id="focus-extra-cameras">Camera Views Across Six Tasks</h2>
-        <p>All six tasks use successful demonstrations. We label each demonstration according to whether the exterior and wrist cameras clearly show the target during the critical interaction. For example, the Ethernet plug can hide the port just as the robot needs to align them.</p>
+        <p>We study two simulated tasks in robosuite and four real-world tasks on a Franka Panda. Both demonstrations for each task succeed. In the <strong class="full">full</strong> example, the policy can see the target at the critical step. In the <strong class="partial">partial</strong> example, the target is obscured.</p>
       </div>
-      <div class="pick" role="group" aria-label="Compare camera views">
-        <input type="radio" id="policy" name="views"><label for="policy">Policy views</label>
-        <input type="radio" id="aux" name="views" checked><label for="aux">Policy views + extra camera</label>
+      <div class="switch" role="group" aria-label="Camera display">
+        <button aria-pressed="true" id="three">Three cameras</button><button aria-pressed="false" id="wrist">Wrist overview</button>
       </div>
-      <figure class="policy">
-        <a class="task-pair" href="assets/policy-views.webp" target="_blank" rel="noopener" title="Open full figure">
-          <span class="paired-image"><img src="assets/policy-views.webp" width="2600" height="1482" loading="lazy" alt="Exterior and wrist views of fully and partially observable demonstrations for six tasks, including plugging in an Ethernet cable."></span>
-          <span class="paired-image" aria-hidden="true"><img src="assets/policy-views.webp" width="2600" height="1482" loading="lazy" alt=""></span>
-        </a>
-        <figcaption><b>Figure 3.</b> Each pair shows the exterior and wrist views. Teal outlines mark views that contain the target. Orange outlines mark views that miss it.</figcaption>
+      <figure id="examples">
+        <div class="tasks" id="camera-tasks" role="group" aria-label="Demonstration task"></div>
+        <div id="grid" class="gallery"></div>
+        <figcaption id="camera-note" aria-live="polite"></figcaption>
       </figure>
-      <figure class="aux">
-        <a class="task-pair" href="assets/auxiliary-views.webp" target="_blank" rel="noopener" title="Open full figure">
-          <span class="paired-image"><img src="assets/auxiliary-views.webp" width="2820" height="1373" loading="lazy" alt="For each of six tasks, an additional exterior camera shows the target in the partially observable example."></span>
-          <span class="paired-image" aria-hidden="true"><img src="assets/auxiliary-views.webp" width="2820" height="1373" loading="lazy" alt=""></span>
-        </a>
-        <figcaption><b>Figure 3, with auxiliary views.</b> The last column in each group shows the second exterior camera for the partially observable example. FOCUS-extra uses this view to score demonstrations. The policy never receives it.</figcaption>
+      <figure id="overview" hidden>
+        <div id="all-wrists"></div>
+        <figcaption>Wrist images from the same six pairs of demonstrations. Select any image to enlarge it.</figcaption>
       </figure>
       <div class="copy setup">
-        <p><strong>Tasks.</strong> We simulate Thread Needle and Insert Fork on Holder in robosuite. A Franka Panda performs the other four tasks, placing a pen in a cup, hanging a cup, inserting a tool into a holder and plugging in an Ethernet cable.</p>
-        <p><strong>Policy training.</strong> We fine-tune π<sub>0.5</sub> with LoRA on the demonstrations FOCUS selects without human labels. The policy receives the exterior and wrist images, robot state and a language instruction, and predicts 16-step action chunks.</p>
+        <p>FOCUS-extra uses the extra camera only to score demonstrations. We fine-tune π<sub>0.5</sub> with LoRA on the selected demonstrations without human labels. The policy receives the exterior and wrist images, robot state and a language instruction, and predicts 16-step action chunks.</p>
       </div>
     </section>
     <section id="results">
-      <div class="copy">
-        <h2>Experimental Results</h2>
-        <p>At 60% retention, FOCUS-extra improves average success by <strong>17.2 percentage points</strong> and FOCUS-history by <strong>23.8 percentage points</strong> over full-dataset training.</p>
-      </div>
-      <div class="pick" role="group" aria-label="Compare evaluation metrics">
-        <input type="radio" id="success" name="metric" checked><label for="success">Policy success</label>
-        <input type="radio" id="ranking" name="metric"><label for="ranking">Offline ranking</label>
-      </div>
-      <div class="online panel">
-        <figure>
-          <div class="mobile-key"><span style="--series:#ff8b1c">FOCUS-extra</span><span style="--series:#be382d">FOCUS-history</span><span style="--series:#7b62a5">DemInf</span><span style="--series:#337625">QoQ</span><span style="--series:#515151">Human labels</span><span style="--series:#3178b9">Random</span><span style="--series:#9f795a">Full dataset</span></div>
-          <div class="plot-scroll"><a href="assets/six-tasks.webp" target="_blank" rel="noopener" aria-label="Open Figure 4 with all six tasks">
-            <span class="legend"><img src="assets/six-tasks.webp" width="3024" height="2750" loading="lazy" alt=""></span>
-            <span class="plot"><img src="assets/six-tasks.webp" width="3024" height="2750" loading="lazy" alt=""></span>
-          </a></div>
-          <span class="plot-hint">Scroll sideways to compare tasks</span>
-          <figcaption><b>Figure 4b.</b> Closed-loop policy success after fine-tuning. The horizontal axis shows the fraction removed, so 0.4 means 60% retained. <a class="source" href="assets/six-tasks.webp" target="_blank" rel="noopener">Full figure ↗</a></figcaption>
-        </figure>
-        <p class="copy">On Plug in Ethernet Cable, FOCUS-history reaches 55% success at 60% retention. FOCUS-extra and training on all demonstrations both reach 15%. On Thread Needle, FOCUS-extra falls below full-data training at the same retention ratio.</p>
-        <p class="note">We train one policy per condition, with 100 evaluation rollouts on Thread Needle, 200 on Insert Fork on Holder and 20 per real-robot task. These rollouts do not measure variation across independent training runs.</p>
-      </div>
-      <div class="offline panel">
-        <figure>
-          <div class="mobile-key"><span style="--series:#ff8b1c">FOCUS-extra</span><span style="--series:#be382d">FOCUS-history</span><span style="--series:#7b62a5">DemInf</span><span style="--series:#337625">QoQ</span><span style="--series:#515151">Human labels</span><span style="--series:#3178b9">Random</span><span style="--series:#9f795a">Full dataset</span></div>
-          <div class="plot-scroll"><a href="assets/six-tasks.webp" target="_blank" rel="noopener" aria-label="Open Figure 4 with all six tasks">
-            <span class="legend"><img src="assets/six-tasks.webp" width="3024" height="2750" loading="lazy" alt=""></span>
-            <span class="plot"><img src="assets/six-tasks.webp" width="3024" height="2750" loading="lazy" alt=""></span>
-          </a></div>
-          <span class="plot-hint">Scroll sideways to compare tasks</span>
-          <figcaption><b>Figure 4a.</b> Mean human observability label among retained demonstrations. The horizontal axis shows the fraction removed, so 0.4 means 60% retained. <a class="source" href="assets/six-tasks.webp" target="_blank" rel="noopener">Full figure ↗</a></figcaption>
-        </figure>
-        <p class="copy">History helps identify poorly observed Ethernet demonstrations, while the extra camera aligns more closely with human judgments on tool insertion. Human labels are used for evaluation and the human-curated reference set.</p>
-        <p class="note">We assign 1 to partially observable demonstrations and 2 to fully observable ones. Shading shows the standard error across three density-model seeds.</p>
-      </div>
-    </section>
-    <section id="analysis">
-      <div class="example">
-        <div>
-          <h2>Observability During Tool Insertion</h2>
-          <p>As the gripper closes, the wrist camera can lose sight of the target. The scores fall in both demonstrations around the grasp.</p>
-          <p>During alignment, the opening becomes visible in one demonstration and stays hidden in the other. The scores separate at this point. FOCUS responds both to brief occlusions and to missing information at a critical step.</p>
+      <h2>Main Results</h2>
+      <p id="finding" class="copy" aria-live="polite"></p>
+      <div class="metrics">
+        <h3>Policy success rate (%)</h3>
+        <div>Data retained
+          <div class="switch" role="group" aria-label="Fraction of demonstrations retained">
+            <button data-rate="40" aria-pressed="false">40%</button><button data-rate="60" aria-pressed="true">60%</button><button data-rate="80" aria-pressed="false">80%</button>
+          </div>
         </div>
-        <figure>
-          <a href="assets/alignment.webp" target="_blank" rel="noopener">
-            <img src="assets/alignment.webp" width="1270" height="1458" loading="lazy" alt="Illustrative scores for grasping and aligning a tool in fully and partially observable demonstrations.">
-          </a>
-          <figcaption><b>Figure 5.</b> Arrows connect wrist images to time steps. Score curves are illustrative.</figcaption>
-        </figure>
       </div>
+      <div class="methods"></div>
+      <figure>
+        <div class="chart"></div>
+        <figcaption>The dashed line marks training on all demonstrations. Select a bar to see the change in percentage points. We train one policy per condition and evaluate it over 100 rollouts for Thread Needle, 200 for Insert Fork on Holder and 20 for each real-robot task. These trials do not measure variation across training runs.</figcaption>
+      </figure>
+      <details>
+        <summary>All baselines and offline ranking</summary>
+        <div class="table-wrap"></div>
+        <p class="note">The table follows the retention setting above. QoQ was evaluated only in simulation. Human uses observability labels to select demonstrations.</p>
+        <h3>Agreement with human judgments</h3>
+        <a href="assets/six-tasks.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/six-tasks.webp" width="3024" height="2750" alt="Figure 4 shows mean human observability labels on retained demonstrations and closed-loop success rates across six tasks."></a>
+        <p class="note">In the upper plots, fully observable demonstrations score 2 and partially observable ones score 1. Shading shows the standard error across three density-model seeds. The horizontal axis measures the fraction removed, so 0.4 corresponds to 60% retained.</p>
+      </details>
+    </section>
+    <section id="rollouts">
+      <h2>Policy Rollouts</h2>
+      <div class="tasks" id="rollout-tasks" role="group" aria-label="Rollout task"></div>
+      <div id="clips" class="slots"></div>
     </section>
   </main>
+  <dialog id="zoom" aria-label="Camera image"><img alt=""><div><span></span><button aria-label="Close image">×</button></div></dialog>
   <footer>
     <span>Design adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
     <a href="#top">Back to top ↑</a>
   </footer>
+  <script>
+const $ = selector => document.querySelector(selector)
+const $$ = selector => [...document.querySelectorAll(selector)]
+const tasks = [
+  ['needle','Thread Needle','Needle','ring'],
+  ['fork','Insert Fork on Holder','Fork','slot'],
+  ['pen','Place Pen in Cup','Pen','cup opening'],
+  ['cup','Hang Cup','Cup','handle'],
+  ['tool','Insert Tool into Holder','Tool','hole in the holder'],
+  ['ethernet','Plug in Ethernet Cable','Ethernet','Ethernet port']
+]
+const methods = ['All Data','DemInf','FOCUS-extra','FOCUS-history','Random','Human','QoQ']
+const colors = ['#96a4ae','#967bb7','#e89843','#148879']
+const rates = {"80":[[50,49,33,46,40,57,35],[49,48,72,70,35,74,48],[35,65,40,45,30,35,null],[60,60,55,60,55,75,null],[60,70,80,75,55,80,null],[15,5,10,40,0,50,null]],"60":[[50,30,35,54,26,53,34],[49,60,82,78,62,75,40],[35,35,85,80,20,70,null],[60,60,65,65,55,75,null],[60,65,90,80,50,85,null],[15,10,15,55,5,40,null]],"40":[[50,23,56,36,27,62,27],[49,69,98,81,51,84,54],[35,30,90,75,15,100,null],[60,70,50,55,55,85,null],[60,80,75,65,65,90,null],[15,20,15,20,0,25,null]]}
+const pressed = (el,on) => el.setAttribute('aria-pressed',String(on))
+const story = $('#story'), play = $('#play')
+const steps = $$('[data-step]')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let auto = !motion.matches
+story.controls = false
+function updatePlayer(){
+  play.setAttribute('aria-label',story.paused?'Play animation':'Pause animation')
+  play.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(story.paused?'M5 2L18 10L5 18Z':'M4 3h4v14H4zM12 3h4v14h-4z')+'"/></svg>'
+  steps.forEach((b,i)=>{
+    const offset = story.currentTime/6-i
+    b.style.setProperty('--progress',Math.max(0,Math.min(1,offset))*100+'%')
+    pressed(b,offset>=0 && offset<1)
+  })
+}
+for (const e of ['play','pause','timeupdate','seeked']) story.addEventListener(e,updatePlayer)
+updatePlayer()
+const start = () => story.play().catch(updatePlayer)
+play.onclick = () => {auto=story.paused; if(auto) start(); else story.pause()}
+let seekableMovie
+async function seek(time){
+  if(story.seekable.length && story.seekable.end(0)>=time){
+    story.currentTime=time
+    return
+  }
+  // A server without range requests can report a seekable interval of zero.
+  if(!seekableMovie) seekableMovie=fetch(story.src).then(r=>r.blob()).then(URL.createObjectURL)
+  try{
+    const url=await seekableMovie
+    if(story.src!==url)story.src=url
+    story.currentTime=time
+    if(auto)start()
+  }catch{story.controls=true}
+}
+steps.forEach((b,i)=>b.onclick=()=>seek(i*6+(story.paused?5:.32)))
+new IntersectionObserver(([entry])=>{
+  if(entry.intersectionRatio<.32) story.pause()
+  else if(auto) start()
+},{threshold:.32}).observe(story)
+motion.addEventListener('change',()=>{auto=false;story.pause()})
+
+function taskTabs(id,initial,change){
+  const container = $(id)
+  ;[[0,2,'Simulation'],[2,6,'Real robot']].forEach(([a,b,title])=>{
+    const group=document.createElement('div')
+    group.style.setProperty('--n',b-a)
+    group.innerHTML='<span>'+title+'</span>'
+    tasks.slice(a,b).forEach((task,j)=>{
+      const button=document.createElement('button')
+      button.textContent=task[1]
+      button.onclick=()=>{
+        container.querySelectorAll('button').forEach(el=>pressed(el,el===button))
+        change(a+j)
+      }
+      pressed(button,initial===a+j)
+      group.append(button)
+    })
+    container.append(group)
+  })
+  change(initial)
+}
+const zoom = $('#zoom')
+function photo(i,condition,cam){
+  const [key,name] = tasks[i]
+  const src='assets/'+key+'-'+condition+(cam==='wrist'?'':'-'+cam)+'.webp'
+  const label=name+' · '+condition+' · '+(cam==='scene'?'exterior':cam)+' camera'
+  return '<a href="'+src+'" class="photo"><img loading="lazy" width="600" height="600" src="'+src+'" alt="'+label+'"></a>'
+}
+$('#experiments').addEventListener('click',e=>{
+  const a=e.target.closest('.photo')
+  if(!a||e.ctrlKey||e.metaKey) return
+  e.preventDefault()
+  $('#zoom img').src=a.href
+  $('#zoom img').alt=$('#zoom span').textContent=a.firstElementChild.alt
+  zoom.showModal()
+})
+zoom.onclick=()=>zoom.close()
+taskTabs('#camera-tasks',4,i=>{
+  let grid='<span></span><span>Exterior<small>Policy</small></span><span>Wrist<small>Policy</small></span><span>Extra<small>FOCUS-extra</small></span>'
+  for(const c of ['full','partial']){
+    grid+='<b class="'+c+'">'+(c==='full'?'Full':'Partial')+'</b>'
+    for(const cam of ['scene','wrist','extra']) grid+=photo(i,c,cam)
+  }
+  $('#grid').innerHTML=grid
+  $('#camera-note').innerHTML='<strong>'+tasks[i][1]+'.</strong> Compare the '+tasks[i][3]+' in the two wrist images. The extra camera shows the target even in the partially observable demonstration.'
+})
+const narrow=matchMedia('(max-width:820px)')
+function drawOverview(){
+  $('#all-wrists').innerHTML=(narrow.matches?[[0,1,2],[3,4,5]]:[[0,1,2,3,4,5]]).map(ids=>{
+    let row='<div class="overview"><span></span>'+ids.map(i=>'<span>'+tasks[i][2]+'</span>').join('')
+    for(const c of ['full','partial']) row+='<b class="'+c+'">'+(c==='full'?'Full':'Partial')+'</b>'+ids.map(i=>photo(i,c,'wrist')).join('')
+    return row+'</div>'
+  }).join('')
+}
+narrow.addEventListener('change',drawOverview)
+for(const button of [$('#three'),$('#wrist')])button.onclick=()=>{
+  const all=button.id==='wrist'
+  pressed($('#three'),!all);pressed($('#wrist'),all)
+  $('#examples').hidden=all;$('#overview').hidden=!all
+  if(all) drawOverview()
+}
+
+$('.methods').innerHTML=colors.map((c,i)=>'<span style="--bar:'+c+'">'+methods[i]+'</span>').join('')
+$('.chart').innerHTML=tasks.map(task=>'<div class="graph"><h4>'+task[1]+'</h4><div class="area">'+
+  [0,50,100].map(v=>'<div class="tick" style="bottom:'+v+'%"><span>'+v+'</span></div>').join('')+
+  colors.map(c=>'<div role="img" tabindex="0" class="bar" style="--bar:'+c+'"><span></span></div>').join('')+
+  '<div class="baseline"></div></div></div>').join('')
+function plot(k){
+  const rows=rates[k]
+  $$('[data-rate]').forEach(b=>pressed(b,+b.dataset.rate===k))
+  const gain=j=>(rows.reduce((sum,r)=>sum+r[j]-r[0],0)/rows.length).toFixed(1)
+  const detail={40:'FOCUS-extra reaches 98% on fork insertion, compared with 49% for All Data. On Hang Cup, both variants fall below All Data.',60:'On Ethernet, FOCUS-history reaches 55%, while FOCUS-extra and All Data both reach 15%. On Thread Needle, FOCUS-extra falls from the full-data baseline of 50% to 35%.',80:'On Thread Needle, both variants fall below the full-data baseline. On tool insertion, FOCUS-extra reaches 80%, compared with 60% for All Data.'}
+  $('#finding').innerHTML='With <strong>'+k+'% of demonstrations</strong> retained, average success across six tasks improves by <strong>'+gain(2)+' percentage points</strong> for FOCUS-extra and <strong>'+gain(3)+' points</strong> for FOCUS-history over training on all data. '+detail[k]
+  $$('.graph').forEach((g,i)=>{
+    const r=rows[i]
+    g.querySelector('.baseline').style.bottom=r[0]+'%'
+    g.querySelectorAll('.bar').forEach((b,j)=>{
+      b.style.setProperty('--h',r[j]+'%')
+      b.firstChild.textContent=r[j]
+      const delta=r[j]-r[0]
+      const label=methods[j]+'\n'+r[j]+'%'+(j?' ('+(delta>0?'+':'')+delta+' pp)':'')
+      b.dataset.tip=label
+      b.setAttribute('aria-label',tasks[i][1]+' '+label)
+      b.onclick=()=>b.focus()
+    })
+  })
+  $('.table-wrap').innerHTML='<table><caption>Success rates (%) at '+k+'% retention</caption><thead><tr><th>Task</th>'+methods.map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+tasks[i][1]+'</td>'+r.map(v=>'<td>'+(v??'–')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+$$('[data-rate]').forEach(b=>b.onclick=()=>plot(+b.dataset.rate))
+plot(60)
+
+// Set project to a local MP4 path. Each task accepts four paths in the order in methods.
+const videos={project:null,needle:[],fork:[],pen:[],cup:[],tool:[],ethernet:[]}
+function media(path,label,hero=false){
+  if(path)return '<video aria-label="'+label+'" muted playsinline controls loop preload="metadata" src="'+path+'"></video>'
+  return '<div class="placeholder"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg>'+(hero?'<strong>Project video</strong>':'')+'Coming soon</div>'
+}
+$('#project').innerHTML=media(videos.project,'Project video',true)
+taskTabs('#rollout-tasks',4,i=>{
+  const [key,title]=tasks[i]
+  $('#clips').innerHTML=colors.map((c,j)=>'<div><h4 style="--bar:'+c+'">'+methods[j]+'</h4>'+media(videos[key][j],title+' · '+methods[j])+'</div>').join('')
+})
+  </script>
 </body>
 </html>
