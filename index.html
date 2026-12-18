@@ -640,6 +640,7 @@
     .rollout-tools,.rollout-tools>div,.policy-name{display:flex;align-items:center;gap:8px}
     .rollout-tools{justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
     .rollout-tools h3{font-size:21px}
+    .rollout-tools>div{flex-wrap:wrap}
     .rollout-speed{color:var(--sub);font-size:14px;margin-right:4px}
     .rollout-tools button{background:#edf5f3;color:var(--teal);font-size:14px;border-radius:6px;padding:7px 12px}
     .rollout-tools button:hover{background:#dcece8}
@@ -1198,13 +1199,13 @@
       <h2>Policy Rollouts</h2>
       <div class="rollout-tools">
         <h3>Plug in Ethernet Cable</h3>
-        <div><span class="rollout-speed">2× speed</span><button id="toggle-rollouts">Play all</button><button id="replay-rollouts">Replay all</button></div>
+        <div><span class="rollout-speed">Speeds adjusted for comparison</span><button id="toggle-rollouts">Play all</button><button id="replay-rollouts">Replay all</button></div>
       </div>
       <div class="rollout-grid"><div class="rollout-row" role="group" aria-label="Example 1"><div class="rollout-cell m0">
               <div class="policy-name">All data</div>
               <button type="button" class="rollout-clip" data-label="All data, example 1" aria-label="Play All data, example 1">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-1.mp4?v=c70ea733ba"></video>
-                <span class="outcome success" hidden>Success</span>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-2.mp4?v=c7276f88bb"></video>
+                <span class="outcome failure" hidden>Failure</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
             </div><div class="rollout-cell m1">
@@ -1217,22 +1218,22 @@
             </div><div class="rollout-cell m2">
               <div class="policy-name">FOCUS-extra</div>
               <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 1" aria-label="Play FOCUS-extra, example 1">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-1.mp4?v=e9652ab0ca"></video>
-                <span class="outcome success" hidden>Success</span>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-3.mp4?v=2888e9ff45"></video>
+                <span class="outcome failure" hidden>Failure</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
             </div><div class="rollout-cell m3">
               <div class="policy-name">FOCUS-history</div>
               <button type="button" class="rollout-clip" data-label="FOCUS-history, example 1" aria-label="Play FOCUS-history, example 1">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-1.mp4?v=3b2d1cc785"></video>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-2.mp4?v=1746bbb0c7"></video>
                 <span class="outcome success" hidden>Success</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
             </div></div><div class="rollout-row" role="group" aria-label="Example 2"><div class="rollout-cell m0">
               <div class="policy-name">All data</div>
               <button type="button" class="rollout-clip" data-label="All data, example 2" aria-label="Play All data, example 2">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-2.mp4?v=c7276f88bb"></video>
-                <span class="outcome failure" hidden>Failure</span>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-all-1.mp4?v=c70ea733ba"></video>
+                <span class="outcome success" hidden>Success</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
             </div><div class="rollout-cell m1">
@@ -1245,14 +1246,14 @@
             </div><div class="rollout-cell m2">
               <div class="policy-name">FOCUS-extra</div>
               <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 2" aria-label="Play FOCUS-extra, example 2">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-2.mp4?v=8e50bf4819"></video>
-                <span class="outcome failure" hidden>Failure</span>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-1.mp4?v=e9652ab0ca"></video>
+                <span class="outcome success" hidden>Success</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
             </div><div class="rollout-cell m3">
               <div class="policy-name">FOCUS-history</div>
               <button type="button" class="rollout-clip" data-label="FOCUS-history, example 2" aria-label="Play FOCUS-history, example 2">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-2.mp4?v=1746bbb0c7"></video>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-history-1.mp4?v=3b2d1cc785"></video>
                 <span class="outcome success" hidden>Success</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
@@ -1273,7 +1274,7 @@
             </div><div class="rollout-cell m2">
               <div class="policy-name">FOCUS-extra</div>
               <button type="button" class="rollout-clip" data-label="FOCUS-extra, example 3" aria-label="Play FOCUS-extra, example 3">
-                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-3.mp4?v=2888e9ff45"></video>
+                <video muted playsinline preload="none" src="assets/rollout-ethernet-focus-extra-2.mp4?v=8e50bf4819"></video>
                 <span class="outcome failure" hidden>Failure</span>
                 <span class="clip-action" aria-hidden="true">▶</span>
               </button>
@@ -1533,7 +1534,9 @@ $('#zoom .close').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 document.addEventListener('visibilitychange',()=>demos.forEach(d=>d.refresh()))
 motion.addEventListener('change',()=>demos.forEach(d=>{d.run=!motion.matches;d.button();d.refresh()}))
-// Each row waits for all four videos before starting or resuming.
+// Fit each complete recording into the same viewing time. Each row waits
+// for all four clips before starting, resuming, or looping.
+const rolloutSeconds=8.6
 const rolloutToggle=$('#toggle-rollouts')
 const rolloutRows=$$('.rollout-row').map(row=>{
   const clips=[...row.querySelectorAll('.rollout-clip')].map(el=>({
@@ -1567,7 +1570,7 @@ const rolloutRows=$$('.rollout-row').map(row=>{
       icon.classList.toggle('paused',!video.ended && !state.run)
       if(!active || !ready)video.pause()
       else if(!video.ended && video.paused){
-        video.playbackRate=2
+        video.playbackRate=video.duration/rolloutSeconds
         video.play().catch(err=>{
           if(err.name==='AbortError')return
           state.run=false
@@ -1580,7 +1583,6 @@ const rolloutRows=$$('.rollout-row').map(row=>{
     rolloutToggle.textContent=rolloutRows.some(r=>r.run)?'Pause all':'Play all'
   }
   for(const {el,video} of clips){
-    video.defaultPlaybackRate=2
     for(const event of ['canplay','seeked','waiting','ended'])video.addEventListener(event,refresh)
     video.addEventListener('error',()=>{state.run=false;refresh()})
     el.onclick=()=>{
