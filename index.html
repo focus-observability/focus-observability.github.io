@@ -153,8 +153,8 @@
     .demo-strip :is(.full,.partial) text,.time-strip text:first-child{font-weight:bold}
     .time-strip .selected{fill:currentColor}
     .time-strip text:last-of-type{fill:var(--ink)}
-    .demo-strip .connector,.time-strip .connector,.time-strip .fan{stroke:currentColor;stroke-width:2;fill:none}
-    .time-strip .fan{stroke-width:1.2}
+    .demo-strip .connector,.time-strip .fan{stroke:currentColor;stroke-width:2;fill:none;stroke-dasharray:1 1.1}
+    .time-strip .fan{stroke-width:1.5}
     .inserts small{display:block;font-size:.94em;font-weight:450;color:var(--sub);margin-bottom:2px}
     .pair,.cams{display:grid;grid-template-columns:repeat(2,1fr);gap:4%}
     .photo{position:relative}
@@ -236,7 +236,8 @@
     .trajectory rect{transform-box:fill-box;transform-origin:left center}
     .trajectory.full .decision,.train{font-weight:600}
     .route,.train{color:var(--teal)}
-    .route [pathLength],.guides path{stroke-dasharray:1}
+    .route [pathLength]{stroke-dasharray:1}
+    .guides path{stroke-dasharray:1 1.1}
     .curve circle{fill:var(--ink);stroke:white;stroke-width:2;transform-box:fill-box;transform-origin:center}
     .curve .choice{fill:#5648c9}
     .photo .rim{position:absolute;inset:0;pointer-events:none;color:#00796e}
@@ -281,10 +282,16 @@
       #method-animation.animating{--loop:26s ease-in-out infinite}
       /* Reserve full layout while decoding. Do not preview later panels. */
       .diagram.preparing .build-panel:not(:first-child),
-      #walkthrough.preparing :is(.photo i,.guides,.reveal),
+      #walkthrough.preparing :is(.demo-strip path,.inserts),
       #method-animation.preparing :is(.rim,.distribution,.prediction,.keys,.aux,.aux-head){opacity:0}
       #walkthrough.animating .build-panel:nth-child(2){animation:showWrist var(--loop);animation-timing-function:step-end}
       #walkthrough.animating .selection{animation:showRanking var(--loop);animation-timing-function:step-end}
+      /* Trace each pair together, then reveal the views at full opacity. */
+      .animating .demo-strip .connector{animation:drawArrow var(--loop)}
+      .animating .demo-strip .arrowhead{animation:showHead var(--loop);animation-timing-function:step-end}
+      .animating .inserts{animation:showExterior var(--loop);animation-timing-function:step-end}
+      .animating .time-strip .fan{animation:drawFan var(--loop)}
+      .animating .wrists .photo{animation:showFrames var(--loop);animation-timing-function:step-end}
       .animating .inserts .photo i{animation:spot var(--loop)}
       .animating .guides path{animation:zoomLine var(--loop)}
       .animating .inserts .reveal img{animation:closeup var(--loop)}
@@ -337,28 +344,33 @@
       @keyframes showWrist{0%{opacity:0}23%,100%{opacity:1}}
       @keyframes showRanking{0%{opacity:0}45%,100%{opacity:1}}
       @keyframes showRight{0%{opacity:0}40%,100%{opacity:1}}
+      @keyframes drawArrow{0%,2%{stroke-dashoffset:1}5%,100%{stroke-dashoffset:0}}
+      @keyframes showHead{0%{opacity:0}5%,100%{opacity:1}}
+      @keyframes showExterior{0%{opacity:0}5.7%,100%{opacity:1}}
+      @keyframes drawFan{0%,25%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}
+      @keyframes showFrames{0%{opacity:0}28.5%,100%{opacity:1}}
       @keyframes spot{
         0%{opacity:0;animation-timing-function:step-end}
-        3%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}
-        8%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+        7%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}
+        10%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
       }
       @keyframes zoomLine{
-        0%,7%{stroke-dashoffset:1}
-        12%,100%{stroke-dashoffset:0}
+        0%,10%{stroke-dashoffset:1}
+        13%,100%{stroke-dashoffset:0}
       }
       @keyframes closeup{
-        0%,10%{clip-path:inset(0 0 100%)}
-        15%,100%{clip-path:inset(0)}
+        0%,13%{clip-path:inset(0 0 100%)}
+        16%,100%{clip-path:inset(0)}
       }
       @keyframes correct{
         0%{opacity:0;animation-timing-function:step-end}
-        15%{opacity:1;transform:translateX(var(--slide))}
+        16%{opacity:1;transform:translateX(var(--slide))}
         20%,100%{transform:none;opacity:1}
       }
       /* Hold the last full-color wrist frames. A missing sheet leaves the stills visible. */
       @keyframes approachFrames{
-        0%,27%{background-position:var(--camera-x,0%) 0%;animation-timing-function:steps(8,end)}
-        30.11111%,100%{background-position:var(--camera-x,0%) 100%}
+        0%,29%{background-position:var(--camera-x,0%) 0%;animation-timing-function:steps(8,end)}
+        32.11111%,100%{background-position:var(--camera-x,0%) 100%}
       }
       @keyframes penFrames{
         0%,3%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(29,end)}
@@ -373,10 +385,10 @@
       }
       @keyframes target{
         0%{opacity:0;animation-timing-function:step-end}
-        32%{opacity:1;transform:translate(-50%,-50%) scale(1.6)}
-        34%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+        33%{opacity:1;transform:translate(-50%,-50%) scale(1.6)}
+        35%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
       }
-      @keyframes explain{0%{opacity:0}34%,100%{opacity:1}}
+      @keyframes explain{0%{opacity:0}35%,100%{opacity:1}}
       @keyframes measure{
         0%,47%{transform:scaleX(0);fill:#97a5aa}
         53%{transform:scaleX(1);fill:#97a5aa}
@@ -686,26 +698,28 @@
           <text y="19">τ<tspan dy="3">N</tspan></text>
         </g>
         <g class="full">
-          <path class="connector" d="M181 27 V30 Q181 36 174 36 H79 Q72 36 72 43 V45"/>
-          <path d="M66 43 H78 L72 52 Z"/>
+          <path class="connector" pathLength="1" d="M181 27 V30 Q181 36 174 36 H79 Q72 36 72 43 V45"/>
+          <path class="arrowhead" d="M66 43 H78 L72 52 Z"/>
         </g>
         <g class="partial">
-          <path class="connector" d="M228 27 V45"/>
-          <path d="M222 43 H234 L228 52 Z"/>
+          <path class="connector" pathLength="1" d="M228 27 V45"/>
+          <path class="arrowhead" d="M222 43 H234 L228 52 Z"/>
         </g>
       </svg>
         <div class="pair inserts"><div class="full">
           <div class="photo"><img src="assets/adjust-right.webp" alt="The gripper hides the holder opening from the exterior camera."><i style="left:52%;top:43%;width:25%"></i></div>
           <div class="reveal">
             <svg class="guides" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M40 7L1 43 M64 7L99 43"/>
+              <path pathLength="1" d="M40 7L1 43"/>
+              <path pathLength="1" d="M64 7L99 43"/>
             </svg>
             <img src="assets/adjust-right-detail.webp" alt="Close-up showing why the tool must move right">
           <strong><small>Human action</small>Adjust right</strong></div></div><div class="partial">
           <div class="photo"><img src="assets/adjust-left.webp" alt="The gripper hides the holder opening from the exterior camera."><i style="left:52%;top:43%;width:25%"></i></div>
           <div class="reveal">
             <svg class="guides" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M40 7L1 43 M64 7L99 43"/>
+              <path pathLength="1" d="M40 7L1 43"/>
+              <path pathLength="1" d="M64 7L99 43"/>
             </svg>
             <img src="assets/adjust-left-detail.webp" alt="Close-up showing why the tool must move left">
           <strong><small>Human action</small>Adjust left</strong></div></div></div></div>
@@ -719,9 +733,8 @@
         <text x="10" y="19">τ<tspan dy="3">m</tspan></text>
         <rect x="26" y="7" width="16" height="16" rx="1.5"/><rect x="45" y="7" width="16" height="16" rx="1.5"/><rect x="83" y="7" width="16" height="16" rx="1.5"/><rect x="102" y="7" width="16" height="16" rx="1.5"/><rect class="selected" x="64" y="7" width="16" height="16" rx="1.5"/>
         <text x="134" y="19">t</text>
-        <path class="fan" d="M64 23 L2 53 M80 23 L142 53"/>
-        <path class="connector" d="M72 23 V45"/>
-        <path d="M66 43 H78 L72 52 Z"/>
+        <path class="fan" pathLength="1" d="M64 23 L2 53"/>
+        <path class="fan" pathLength="1" d="M80 23 L142 53"/>
       </svg>
           <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-approach-paired.webp"></span><i style="left:66%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target visible<small>Action explained ✓</small></strong></div><div class="partial">
@@ -730,9 +743,8 @@
         <text x="10" y="19">τ<tspan dy="3">n</tspan></text>
         <rect x="26" y="7" width="16" height="16" rx="1.5"/><rect x="45" y="7" width="16" height="16" rx="1.5"/><rect x="83" y="7" width="16" height="16" rx="1.5"/><rect x="102" y="7" width="16" height="16" rx="1.5"/><rect class="selected" x="64" y="7" width="16" height="16" rx="1.5"/>
         <text x="134" y="19">t</text>
-        <path class="fan" d="M64 23 L2 53 M80 23 L142 53"/>
-        <path class="connector" d="M72 23 V45"/>
-        <path d="M66 43 H78 L72 52 Z"/>
+        <path class="fan" pathLength="1" d="M64 23 L2 53"/>
+        <path class="fan" pathLength="1" d="M80 23 L142 53"/>
       </svg>
           <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-approach-paired.webp"></span><i style="left:77%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target hidden<small>Action ambiguous ✗</small></strong></div></div>
