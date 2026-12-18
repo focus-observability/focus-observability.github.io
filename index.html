@@ -278,6 +278,10 @@
       .animating .inserts .full{--slide:-10px}
       .animating .inserts .partial{--slide:10px}
       .animating .wrists{animation:wristPair var(--loop)}
+      .animating .approach-frames{
+        position:absolute;inset:0;border-radius:4px;background-size:100% 3000%;background-repeat:no-repeat;
+        animation:approachFrames var(--loop)
+      }
       .animating .wrists .photo i{animation-name:target}
       .animating .wrists .reveal{animation:explain var(--loop)}
       .animating .curation{animation:scores var(--loop)}
@@ -320,11 +324,17 @@
         20%,96%{transform:none;opacity:1}
       }
       @keyframes wristPair{0%,23%,100%{opacity:.24}27%,96%{opacity:1}}
-      @keyframes target{
-        0%,27%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
-        31%,96%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      /* 30 consecutive frames at 10 fps, then expose the original still underneath. */
+      @keyframes approachFrames{
+        0%,26%{background-position:0 0;opacity:1;animation-timing-function:steps(29,end)}
+        34.05556%,34.34%{background-position:0 100%;opacity:1}
+        35.5%,100%{background-position:0 100%;opacity:0}
       }
-      @keyframes explain{0%,31%,100%{opacity:0}35%,96%{opacity:1}}
+      @keyframes target{
+        0%,35%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+        38%,96%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      }
+      @keyframes explain{0%,37%,100%{opacity:0}40%,96%{opacity:1}}
       @keyframes scores{0%,45%,100%{opacity:.3}49%,96%{opacity:1}}
       @keyframes measure{
         0%,47%,100%{transform:scaleX(0);fill:#97a5aa}
@@ -636,11 +646,11 @@
         <h3>(b) Does the view explain the action?</h3>
         <div class="pair wrists"><div class="full">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>m</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible">
+          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" style="background-image:url(assets/fig1b-visible-strip.webp)"></span>
       <i style="left:66%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target visible<small>Action explained ✓</small></strong></div><div class="partial">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>n</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden">
+          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" style="background-image:url(assets/fig1b-hidden-strip.webp)"></span>
       <i style="left:77%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target hidden<small>Action ambiguous ✗</small></strong></div></div>
         <p class="panel-caption">In a different pair of demonstrations, seeing the target helps explain the correction, while occlusion leaves it ambiguous.</p>
@@ -698,10 +708,10 @@
           <h3 class="full">(a) Target clearly visible</h3><div class="cams">
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
-          <div class="photo"><img src="assets/paper-pen-front.webp" alt="Exterior camera view of the pen and cup"></div>
-          <div class="full"><div class="photo"><img src="assets/paper-pen-hand.webp" alt="Wrist camera with the cup opening visible">
-      <i style="left:41%;top:16%;width:29%"></i></div></div>
-          <div class="aux"><div class="photo"><img src="assets/paper-pen-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
+          <div class="photo"><img src="assets/fig2-full-front.webp" alt="Exterior camera view of the pen and cup"></div>
+          <div class="full"><div class="photo"><img src="assets/fig2-full-hand.webp" alt="Wrist camera with the cup opening visible">
+      <i style="left:68%;top:22%;width:26%"></i></div></div>
+          <div class="aux"><div class="photo"><img src="assets/fig2-full-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> barely changes the action distribution</div>
           <div class="prediction">
@@ -713,10 +723,10 @@
           <h3 class="partial">(b) Target occluded or indistinct</h3><div class="cams">
           <div class="art-label policy-head">Policy observation <i>O</i></div>
           <div class="art-label aux-head">Auxiliary <i>O</i><sub>aux</sub><small>e.g., extra camera</small></div>
-          <div class="photo"><img src="assets/paper-blocked-front.webp" alt="Exterior camera view of the pen and cup"></div>
-          <div class="partial"><div class="photo"><img src="assets/paper-blocked-hand.webp" alt="Wrist camera with the cup opening obscured">
-      <i style="left:37%;top:52%;width:25%"></i></div></div>
-          <div class="aux"><div class="photo"><img src="assets/paper-blocked-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
+          <div class="photo"><img src="assets/fig2-partial-front.webp" alt="Exterior camera view of the pen and cup"></div>
+          <div class="partial"><div class="photo"><img src="assets/fig2-partial-hand.webp" alt="Wrist camera with the cup opening obscured">
+      <i style="left:52%;top:49%;width:21%"></i></div></div>
+          <div class="aux"><div class="photo"><img src="assets/fig2-partial-side.webp" alt="Extra camera view of the pen relative to the cup"></div></div>
         </div>
           <div class="distribution"><i>O</i><sub>aux</sub> substantially changes the action distribution</div>
           <div class="prediction">
