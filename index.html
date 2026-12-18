@@ -291,7 +291,7 @@
       .animating .wrists .partial,.animating .cams .aux{--camera-x:100%}
       .animating .cams :is(.full,.partial){--camera-x:50%}
       .animating .approach-frames{
-        position:absolute;inset:0;border-radius:4px;background-size:200% 4000%;background-repeat:no-repeat;
+        position:absolute;inset:0;border-radius:4px;background-size:200% 900%;background-repeat:no-repeat;
         animation:approachFrames var(--loop)
       }
       .animating .cams .approach-frames{
@@ -352,11 +352,11 @@
         20%,96%{transform:none;opacity:1}
       }
       @keyframes wristPair{0%,23%,100%{opacity:.24}27%,96%{opacity:1}}
-      /* The two wrist crops share 40 paired frames at 10 fps. */
+      /* The two wrist crops share 9 consecutive frames per side at 140 ms per frame. */
       @keyframes approachFrames{
-        0%,27%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(39,end)}
-        37.83333%,38.11%{background-position:var(--camera-x,0%) 100%;opacity:1}
-        39%,100%{background-position:var(--camera-x,0%) 100%;opacity:0}
+        0%,27%{background-position:var(--camera-x,0%) 0%;opacity:1;animation-timing-function:steps(8,end)}
+        30.11111%,30.5%{background-position:var(--camera-x,0%) 100%;opacity:1}
+        31.8%,100%{background-position:var(--camera-x,0%) 100%;opacity:0}
       }
       /* Each row contains all three cameras at the same instant. */
       @keyframes penFrames{
@@ -380,10 +380,10 @@
         26%,100%{opacity:0;background-position:100% 100%}
       }
       @keyframes target{
-        0%,39%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
-        41%,96%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+        0%,32%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
+        34%,96%{opacity:1;transform:translate(-50%,-50%) scale(1)}
       }
-      @keyframes explain{0%,41%,100%{opacity:0}43%,96%{opacity:1}}
+      @keyframes explain{0%,34%,100%{opacity:0}36%,96%{opacity:1}}
       @keyframes scores{0%,45%,100%{opacity:.3}49%,96%{opacity:1}}
       @keyframes measure{
         0%,47%,100%{transform:scaleX(0);fill:#97a5aa}
@@ -696,10 +696,10 @@
         <h3>(b) Does the view explain the action?</h3>
         <div class="pair wrists"><div class="full">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>m</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-grasp-paired.webp"></span><i style="left:66%;top:11%;width:20%"></i></div>
+          <div class="photo"><img src="assets/paper-wrist-visible.webp" alt="Tool tip with the target visible"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-approach-paired.webp"></span><i style="left:66%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target visible<small>Action explained ✓</small></strong></div><div class="partial">
           <div class="time-strip" aria-hidden="true"><i>τ<sub>n</sub></i><b></b><b></b><b></b><b></b><b></b><i>t</i></div>
-          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-grasp-paired.webp"></span><i style="left:77%;top:11%;width:20%"></i></div>
+          <div class="photo"><img src="assets/paper-wrist-hidden.webp" alt="Tool tip with the target hidden"><span class="approach-frames" aria-hidden="true" data-sheet="assets/fig1b-approach-paired.webp"></span><i style="left:77%;top:11%;width:20%"></i></div>
           <strong class="reveal">Target hidden<small>Action ambiguous ✗</small></strong></div></div>
         <p class="panel-caption">In a different pair of demonstrations, seeing the target helps explain the correction, while occlusion leaves it ambiguous.</p>
       </div>
