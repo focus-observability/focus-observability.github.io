@@ -655,15 +655,23 @@
     @media(min-width:950px){.rank-legend{gap:6px 14px;font-size:14px}.rank-legend small{font-size:13px}}
 
     .rollout-tools,.rollout-controls{display:flex;align-items:center;gap:12px}
-    .rollout-tools{justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:5px}
-    .rollout-tools h3{font-size:21px}
+    .rollout-tools{justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:14px}
+    .rollout-tools [role=tablist]{display:flex;padding:3px;background:#eef1f5;border-radius:10px;gap:2px}
+    .rollout-tools [role=tab]{border-radius:7px;color:var(--sub);font-weight:600}
+    .rollout-tools [role=tab]:hover{background:#dfe6ee}
+    .rollout-tools [aria-selected=true],.rollout-tools [aria-selected=true]:hover{background:#334259;color:white}
+    @media(max-width:600px){
+      .rollout-tools [role=tablist]{width:100%}
+      .rollout-tools [role=tab]{font-size:14px;flex:1;padding:8px 4px;text-wrap:balance}
+      .rollout-tools .rollout-speed{font-size:13px}
+    }
     .rollout-speed{color:var(--sub);font-size:14px}
     .rollout-training{color:var(--sub);font-size:15px;margin-bottom:14px}
     .rollout-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;cursor:pointer}
-    #rollout-track{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .rollout-track{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .policy-column{border-top:3px solid var(--bar);background:color-mix(in srgb,var(--bar) 9%,white);padding:0 5px 5px;border-radius:3px}
     .policy-name{font-size:16px;font-weight:600;text-align:center;line-height:1.3;margin:9px 0}
-    .rollout-clip{position:relative;aspect-ratio:16/9;background:#e9eeed;overflow:hidden;border-radius:3px}
+    .rollout-clip{position:relative;background:#e9eeed;overflow:hidden;border-radius:3px}
     .rollout-clip+.rollout-clip{margin-top:5px}
     .rollout-grid:not(.loaded) canvas{visibility:hidden}
     .rollout-clip canvas{display:block;width:100%;height:auto}
@@ -1216,14 +1224,74 @@
     </section>
     <section id="rollouts">
       <h2>Policy Rollouts</h2>
+      <p class="rollout-training">We trained the DemInf and FOCUS policies on the <strong>top 60%</strong> of demonstrations.</p>
       <div class="rollout-tools">
-        <h3>Plug in Ethernet Cable</h3>
+        <div role="tablist" aria-label="Rollout task"><button role="tab" id="tab-pen" aria-controls="rollouts-pen" aria-selected="true" tabindex="0">Place Pen in Cup</button><button role="tab" id="tab-ethernet" aria-controls="rollouts-ethernet" aria-selected="false" tabindex="-1">Plug in Ethernet Cable</button></div>
         <span class="rollout-speed">Speeds adjusted for comparison</span>
       </div>
-      <p class="rollout-training">We trained the DemInf and FOCUS policies on the <strong>top 60%</strong> of demonstrations.</p>
-      <div class="rollout-grid"><video id="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-ethernet-grid.mp4?v=7f700d1ef7"></video>
-        <div class="policy-column m0" role="group" aria-labelledby="policy-0">
-          <h4 id="policy-0" class="policy-name">All data</h4>
+      <div role="tabpanel" id="rollouts-pen" aria-labelledby="tab-pen">
+        <div class="rollout-grid">
+          <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-pen-grid.mp4?v=8fa58c855f"></video>
+          <div class="policy-column m0" role="group" aria-labelledby="policy-pen-0">
+          <h4 id="policy-pen-0" class="policy-name">All data</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 1"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 2"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="All data, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m1" role="group" aria-labelledby="policy-pen-1">
+          <h4 id="policy-pen-1" class="policy-name">DemInf</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 1"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 2"></canvas>
+              <span class="outcome failure">Failure</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="DemInf, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m2" role="group" aria-labelledby="policy-pen-2">
+          <h4 id="policy-pen-2" class="policy-name">FOCUS-extra</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 1"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 2"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-extra, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div><div class="policy-column m3" role="group" aria-labelledby="policy-pen-3">
+          <h4 id="policy-pen-3" class="policy-name">FOCUS-history</h4>
+          <div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 1"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 2"></canvas>
+              <span class="outcome success">Success</span>
+            </div><div class="rollout-clip">
+              <canvas width="512" height="512" role="img" aria-label="FOCUS-history, example 3"></canvas>
+              <span class="outcome success">Success</span>
+            </div>
+        </div>
+        </div>
+        <div class="rollout-controls">
+          <button class="toggle-rollouts">Play all</button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts for Place Pen in Cup" disabled>
+          <button class="replay-rollouts">Replay all</button>
+        </div>
+      </div><div role="tabpanel" id="rollouts-ethernet" aria-labelledby="tab-ethernet" hidden>
+        <div class="rollout-grid">
+          <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-ethernet-grid.mp4?v=7f700d1ef7"></video>
+          <div class="policy-column m0" role="group" aria-labelledby="policy-ethernet-0">
+          <h4 id="policy-ethernet-0" class="policy-name">All data</h4>
           <div class="rollout-clip">
               <canvas width="512" height="288" role="img" aria-label="All data, example 1"></canvas>
               <span class="outcome failure">Failure</span>
@@ -1234,8 +1302,8 @@
               <canvas width="512" height="288" role="img" aria-label="All data, example 3"></canvas>
               <span class="outcome failure">Failure</span>
             </div>
-        </div><div class="policy-column m1" role="group" aria-labelledby="policy-1">
-          <h4 id="policy-1" class="policy-name">DemInf</h4>
+        </div><div class="policy-column m1" role="group" aria-labelledby="policy-ethernet-1">
+          <h4 id="policy-ethernet-1" class="policy-name">DemInf</h4>
           <div class="rollout-clip">
               <canvas width="512" height="288" role="img" aria-label="DemInf, example 1"></canvas>
               <span class="outcome failure">Failure</span>
@@ -1246,8 +1314,8 @@
               <canvas width="512" height="288" role="img" aria-label="DemInf, example 3"></canvas>
               <span class="outcome failure">Failure</span>
             </div>
-        </div><div class="policy-column m2" role="group" aria-labelledby="policy-2">
-          <h4 id="policy-2" class="policy-name">FOCUS-extra</h4>
+        </div><div class="policy-column m2" role="group" aria-labelledby="policy-ethernet-2">
+          <h4 id="policy-ethernet-2" class="policy-name">FOCUS-extra</h4>
           <div class="rollout-clip">
               <canvas width="512" height="288" role="img" aria-label="FOCUS-extra, example 1"></canvas>
               <span class="outcome failure">Failure</span>
@@ -1258,8 +1326,8 @@
               <canvas width="512" height="288" role="img" aria-label="FOCUS-extra, example 3"></canvas>
               <span class="outcome failure">Failure</span>
             </div>
-        </div><div class="policy-column m3" role="group" aria-labelledby="policy-3">
-          <h4 id="policy-3" class="policy-name">FOCUS-history</h4>
+        </div><div class="policy-column m3" role="group" aria-labelledby="policy-ethernet-3">
+          <h4 id="policy-ethernet-3" class="policy-name">FOCUS-history</h4>
           <div class="rollout-clip">
               <canvas width="512" height="288" role="img" aria-label="FOCUS-history, example 1"></canvas>
               <span class="outcome success">Success</span>
@@ -1270,11 +1338,13 @@
               <canvas width="512" height="288" role="img" aria-label="FOCUS-history, example 3"></canvas>
               <span class="outcome failure">Failure</span>
             </div>
-        </div></div>
-      <div class="rollout-controls">
-        <button id="toggle-rollouts">Play all</button>
-        <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts" disabled>
-        <button id="replay-rollouts">Replay all</button>
+        </div>
+        </div>
+        <div class="rollout-controls">
+          <button class="toggle-rollouts">Play all</button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Seek all policy rollouts for Plug in Ethernet Cable" disabled>
+          <button class="replay-rollouts">Replay all</button>
+        </div>
       </div>
     </section>
     <section id="citation">
@@ -1524,106 +1594,138 @@ $('#zoom .close').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 document.addEventListener('visibilitychange',()=>demos.forEach(d=>d.refresh()))
 motion.addEventListener('change',()=>demos.forEach(d=>{d.run=!motion.matches;d.button();d.refresh()}))
-// One decoded frame supplies every cell, even when the columns wrap.
-const rolloutGrid=$('.rollout-grid')
-const track=$('#rollout-track')
-const rolloutToggle=$('#toggle-rollouts')
-const rolloutRange=$('.rollout-controls input')
-const tiles=$$('.policy-column canvas').map((canvas,i)=>({
-  ctx:canvas.getContext('2d',{alpha:false}),
-  x:Math.floor(i/3)*canvas.width, y:(i%3)*canvas.height,
-  w:canvas.width, h:canvas.height
-}))
-let rolloutVisible=false, rolloutRun=!motion.matches, scrubbing=false
-let holdTimer=0, paintId=0
-function paintRollouts(){
-  if(track.readyState<2 || track.seeking)return
-  for(const {ctx,x,y,w,h} of tiles)ctx.drawImage(track,x,y,w,h,0,0,w,h)
-  if(!scrubbing)rolloutRange.value=Math.round(1000*track.currentTime/track.duration)
-  rolloutGrid.classList.add('loaded')
-  rolloutGrid.classList.toggle('complete',track.ended || track.currentTime>=track.duration)
+// Each task uses one decoded frame for all twelve examples.
+function setupRollouts(panel){
+  const rolloutGrid=panel.querySelector('.rollout-grid')
+  const track=panel.querySelector('.rollout-track')
+  const rolloutToggle=panel.querySelector('.toggle-rollouts')
+  const rolloutRange=panel.querySelector('.rollout-controls input')
+  const tiles=[...panel.querySelectorAll('.policy-column canvas')].map((canvas,i)=>({
+    ctx:canvas.getContext('2d',{alpha:false}),
+    x:Math.floor(i/3)*canvas.width, y:(i%3)*canvas.height,
+    w:canvas.width, h:canvas.height
+  }))
+  let rolloutVisible=false, rolloutRun=!motion.matches, scrubbing=false
+  let holdTimer=0, paintId=0
+  function paintRollouts(){
+    if(track.readyState<2 || track.seeking)return
+    for(const {ctx,x,y,w,h} of tiles)ctx.drawImage(track,x,y,w,h,0,0,w,h)
+    if(!scrubbing)rolloutRange.value=Math.round(1000*track.currentTime/track.duration)
+    rolloutGrid.classList.add('loaded')
+    rolloutGrid.classList.toggle('complete',track.ended || track.currentTime>=track.duration)
+  }
+  function drawRollouts(){
+    paintRollouts()
+    if(!track.paused)paintId=requestAnimationFrame(drawRollouts)
+  }
+  function cancelHold(){
+    clearTimeout(holdTimer)
+    holdTimer=0
+  }
+  function restartRollouts(autoplay=true){
+    cancelHold()
+    rolloutRun=autoplay
+    if(track.error)track.load()
+    else if(track.readyState)track.currentTime=0
+    rolloutGrid.classList.remove('complete')
+    rolloutRange.value=0
+    refresh()
+  }
+  function refresh(){
+    const active=!panel.hidden && rolloutRun && rolloutVisible && !scrubbing && !document.hidden && !zoom.open
+    rolloutToggle.textContent=track.error?'Retry':rolloutRun?'Pause all':'Play all'
+    if(!active || !track.ended)cancelHold()
+    if(!active || track.error){
+      track.pause()
+      return
+    }
+    if(track.ended){
+      if(!holdTimer)holdTimer=setTimeout(restartRollouts,3500)
+    }else if(track.paused && !track.seeking && track.readyState>=3){
+      track.play().catch(err=>{
+        if(err.name==='AbortError')return
+        rolloutRun=false
+        refresh()
+      })
+    }
+  }
+  // A server without byte ranges only allows seeking to zero. Use a local
+  // seekable copy in that case, just as for the paired demonstrations.
+  track.onloadedmetadata=()=>{
+    if(track.src.startsWith('blob:') || (track.seekable.length && track.seekable.end(0)))return
+    fetch(track.src).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})
+      .then(blob=>{track.src=URL.createObjectURL(blob)})
+      .catch(()=>{rolloutRange.disabled=true})
+  }
+  track.onloadeddata=()=>{
+    rolloutRange.disabled=!track.seekable.length || !track.seekable.end(0)
+    paintRollouts()
+  }
+  track.oncanplay=refresh
+  track.onplaying=()=>{cancelAnimationFrame(paintId);drawRollouts()}
+  track.onpause=()=>{cancelAnimationFrame(paintId);paintRollouts()}
+  track.onseeked=track.onended=()=>{paintRollouts();refresh()}
+  track.onerror=()=>{rolloutRun=false;rolloutRange.disabled=true;refresh()}
+  rolloutGrid.onclick=rolloutToggle.onclick=()=>{
+    if(track.error)return restartRollouts()
+    rolloutRun=!rolloutRun
+    refresh()
+  }
+  panel.querySelector('.replay-rollouts').onclick=()=>restartRollouts()
+  rolloutRange.onpointerdown=e=>{
+    rolloutRange.setPointerCapture(e.pointerId)
+    scrubbing=true
+    refresh()
+  }
+  rolloutRange.oninput=()=>{
+    cancelHold()
+    track.currentTime=track.duration*rolloutRange.valueAsNumber/1000
+  }
+  rolloutRange.onlostpointercapture=()=>{scrubbing=false;refresh()}
+  const preloadRollouts=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return
+    track.preload='auto'
+    preloadRollouts.disconnect()
+  },{rootMargin:'450px'})
+  preloadRollouts.observe(rolloutGrid)
+  new IntersectionObserver(([entry])=>{
+    rolloutVisible=entry.isIntersecting && entry.intersectionRatio>=.25
+    refresh()
+  },{threshold:[0,.25]}).observe(rolloutGrid)
+  motion.addEventListener('change',()=>{rolloutRun=!motion.matches;refresh()})
+  return {refresh,restartRollouts}
 }
-function drawRollouts(){
-  paintRollouts()
-  if(!track.paused)paintId=requestAnimationFrame(drawRollouts)
-}
-function cancelHold(){
-  clearTimeout(holdTimer)
-  holdTimer=0
-}
-function restartRollouts(){
-  cancelHold()
-  rolloutRun=true
-  if(track.error)track.load()
-  else if(track.readyState)track.currentTime=0
-  rolloutGrid.classList.remove('complete')
-  rolloutRange.value=0
-  refreshRollouts()
-}
+const rolloutTabs=$$('#rollouts [role=tab]')
+const rolloutPlayers=rolloutTabs.map(tab=>{
+  const panel=document.getElementById(tab.getAttribute('aria-controls'))
+  return {tab,panel,...setupRollouts(panel)}
+})
 function refreshRollouts(){
-  const active=rolloutRun && rolloutVisible && !scrubbing && !document.hidden && !zoom.open
-  rolloutToggle.textContent=track.error?'Retry':rolloutRun?'Pause all':'Play all'
-  if(!active || !track.ended)cancelHold()
-  if(!active || track.error){
-    track.pause()
-    return
-  }
-  if(track.ended){
-    if(!holdTimer)holdTimer=setTimeout(restartRollouts,3500)
-  }else if(track.paused && !track.seeking && track.readyState>=3){
-    track.play().catch(err=>{
-      if(err.name==='AbortError')return
-      rolloutRun=false
-      refreshRollouts()
-    })
-  }
+  rolloutPlayers.forEach(player=>player.refresh())
 }
-// A server without byte ranges only allows seeking to zero. Use a local
-// seekable copy in that case, just as for the paired demonstrations.
-track.onloadedmetadata=()=>{
-  if(track.src.startsWith('blob:') || (track.seekable.length && track.seekable.end(0)))return
-  fetch(track.src).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()})
-    .then(blob=>{track.src=URL.createObjectURL(blob)})
-    .catch(()=>{rolloutRange.disabled=true})
-}
-track.onloadeddata=()=>{
-  rolloutRange.disabled=!track.seekable.length || !track.seekable.end(0)
-  paintRollouts()
-}
-track.oncanplay=refreshRollouts
-track.onplaying=()=>{cancelAnimationFrame(paintId);drawRollouts()}
-track.onpause=()=>{cancelAnimationFrame(paintId);paintRollouts()}
-track.onseeked=track.onended=()=>{paintRollouts();refreshRollouts()}
-track.onerror=()=>{rolloutRun=false;rolloutRange.disabled=true;refreshRollouts()}
-rolloutGrid.onclick=rolloutToggle.onclick=()=>{
-  if(track.error)return restartRollouts()
-  rolloutRun=!rolloutRun
-  refreshRollouts()
-}
-$('#replay-rollouts').onclick=restartRollouts
-rolloutRange.onpointerdown=e=>{
-  rolloutRange.setPointerCapture(e.pointerId)
-  scrubbing=true
-  refreshRollouts()
-}
-rolloutRange.oninput=()=>{
-  cancelHold()
-  track.currentTime=track.duration*rolloutRange.valueAsNumber/1000
-}
-rolloutRange.onlostpointercapture=()=>{scrubbing=false;refreshRollouts()}
-const preloadRollouts=new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting)return
-  track.preload='auto'
-  preloadRollouts.disconnect()
-},{rootMargin:'450px'})
-preloadRollouts.observe(rolloutGrid)
-new IntersectionObserver(([entry])=>{
-  rolloutVisible=entry.isIntersecting && entry.intersectionRatio>=.25
-  refreshRollouts()
-},{threshold:[0,.25]}).observe(rolloutGrid)
 document.addEventListener('visibilitychange',refreshRollouts)
-motion.addEventListener('change',()=>{rolloutRun=!motion.matches;refreshRollouts()})
 zoom.addEventListener('close',refreshRollouts)
+rolloutTabs.forEach((tab,index)=>{
+  tab.onclick=()=>{
+    if(tab.getAttribute('aria-selected')==='true')return
+    for(const player of rolloutPlayers){
+      const selected=player.tab===tab
+      player.tab.setAttribute('aria-selected',String(selected))
+      player.tab.tabIndex=selected?0:-1
+      player.panel.hidden=!selected
+      if(selected)player.restartRollouts(!motion.matches)
+      else player.refresh()
+    }
+  }
+  tab.onkeydown=e=>{
+    const n=rolloutTabs.length
+    const dest={ArrowLeft:(index+n-1)%n,ArrowRight:(index+1)%n,Home:0,End:n-1}[e.key]
+    if(dest===undefined)return
+    e.preventDefault()
+    rolloutTabs[dest].focus()
+    rolloutTabs[dest].click()
+  }
+})
 
 // One selection controls the six-task summary and each task plot.
 const retentionButtons = $$('.rate-switch button')
