@@ -170,6 +170,8 @@
     .wrists .reveal small{display:block;color:var(--sub);font-weight:450;font-size:13px;margin-top:3px}
     #method{margin-top:30px}
     .method-intro{margin-bottom:22px}
+    .method-intro .focus-extra{color:#ad550d}
+    .method-intro .focus-history{color:#ac3527}
     main :is(h2,h3,h4){text-align:left}
     #abstract h2{text-align:center}
     #method-animation{grid-template-columns:1fr 1fr;margin:auto}
@@ -863,7 +865,7 @@
 
     <section id="method">
       <h2>Approach</h2>
-      <p class="method-intro"><strong>FOCUS-extra</strong> uses a synchronized view from an additional exterior camera. <strong>FOCUS-history</strong> uses a frame recorded earlier in the same trajectory by one of the policy’s cameras. Both use the auxiliary image <i>O</i><sub>aux</sub> only to score demonstrations.</p>
+      <p class="method-intro"><strong class="focus-extra">FOCUS-extra</strong> uses a synchronized view from an additional exterior camera. <strong class="focus-history">FOCUS-history</strong> uses a frame recorded earlier in the same trajectory by one of the policy’s cameras. Both use the auxiliary image <i>O</i><sub>aux</sub> only to score demonstrations.</p>
       <figure id="method-animation" class="diagram" aria-label="Figure 2. How FOCUS scores a transition">
       <div class="build-panel predict">
           <h3 class="full">(a) Target clearly visible</h3><div class="cams">
