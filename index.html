@@ -655,26 +655,27 @@
     @media(min-width:950px){.rank-legend{gap:6px 14px;font-size:14px}.rank-legend small{font-size:13px}}
 
     .rollout-tools,.rollout-controls{display:flex;align-items:center;gap:12px}
-    .rollout-tools{justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:14px}
-    .rollout-tools [role=tablist]{display:flex;padding:3px;background:#eef1f5;border-radius:10px;gap:2px}
-    .rollout-tools [role=tab]{border-radius:7px;color:var(--sub);font-weight:600}
-    .rollout-tools [role=tab]:hover{background:#dfe6ee}
-    .rollout-tools [aria-selected=true],.rollout-tools [aria-selected=true]:hover{background:#334259;color:white}
+    .rollout-tools{justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:15px;color:var(--sub)}
+    .rollout-speed{font-size:14px}
+    .rollout-training{font-size:15px}
+    #rollouts [role=tablist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+    #rollouts [role=tab]{font-size:19px;font-weight:600;letter-spacing:-.015em;min-height:50px;padding:10px 8px;line-height:1.2;text-wrap:balance;border-radius:7px;border:1px solid #b7cdca;background:#f4f8f7;color:#285958;transition:background .15s,border-color .15s}
+    #rollouts [role=tab]:hover{border-color:var(--teal);background:#e2f2ef}
+    #rollouts [role=tab][aria-selected=true]{background:var(--teal);border-color:var(--teal);color:white}
     @media(max-width:600px){
-      .rollout-tools [role=tablist]{width:100%}
-      .rollout-tools [role=tab]{font-size:14px;flex:1;padding:8px 4px;text-wrap:balance}
+      #rollouts [role=tablist]{gap:6px;margin-bottom:12px}
+      #rollouts [role=tab]{font-size:16px;padding:8px 6px}
       .rollout-tools .rollout-speed{font-size:13px}
     }
-    .rollout-speed{color:var(--sub);font-size:14px}
-    .rollout-training{color:var(--sub);font-size:15px;margin-bottom:14px}
     .rollout-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;cursor:pointer}
     .rollout-track{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .policy-column{border-top:3px solid var(--bar);background:color-mix(in srgb,var(--bar) 9%,white);padding:0 5px 5px;border-radius:3px}
     .policy-name{font-size:16px;font-weight:600;text-align:center;line-height:1.3;margin:9px 0}
-    .rollout-clip{position:relative;background:#e9eeed;overflow:hidden;border-radius:3px}
+    .rollout-clip{position:relative;aspect-ratio:6/5;background:#e9eeed;overflow:hidden;border-radius:3px}
     .rollout-clip+.rollout-clip{margin-top:5px}
     .rollout-grid:not(.loaded) canvas{visibility:hidden}
-    .rollout-clip canvas{display:block;width:100%;height:auto}
+    .rollout-clip canvas{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+    #rollouts-ethernet canvas{object-position:39% 50%}
     .outcome{display:none;position:absolute;top:6px;right:6px;color:white;font-size:13px;font-weight:600;border-radius:4px;padding:2px 8px;background:#ae3b29;box-shadow:0 1px 3px #0002}
     .outcome.success{background:#006a59}
     .rollout-grid.complete .outcome{display:block}
@@ -1224,11 +1225,11 @@
     </section>
     <section id="rollouts">
       <h2>Policy Rollouts</h2>
-      <p class="rollout-training">We trained the DemInf and FOCUS policies on the <strong>top 60%</strong> of demonstrations.</p>
       <div class="rollout-tools">
-        <div role="tablist" aria-label="Rollout task"><button role="tab" id="tab-pen" aria-controls="rollouts-pen" aria-selected="true" tabindex="0">Place Pen in Cup</button><button role="tab" id="tab-ethernet" aria-controls="rollouts-ethernet" aria-selected="false" tabindex="-1">Plug in Ethernet Cable</button></div>
+        <p class="rollout-training">We trained the DemInf and FOCUS policies on the <strong>top 60%</strong> of demonstrations.</p>
         <span class="rollout-speed">Speeds adjusted for comparison</span>
       </div>
+      <div role="tablist" aria-label="Rollout task"><button role="tab" id="tab-pen" aria-controls="rollouts-pen" aria-selected="true" tabindex="0">Place Pen in Cup</button><button role="tab" id="tab-ethernet" aria-controls="rollouts-ethernet" aria-selected="false" tabindex="-1">Plug in Ethernet Cable</button></div>
       <div role="tabpanel" id="rollouts-pen" aria-labelledby="tab-pen">
         <div class="rollout-grid">
           <video class="rollout-track" muted playsinline preload="none" aria-hidden="true" src="assets/rollout-pen-grid.mp4?v=8fa58c855f"></video>
