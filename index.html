@@ -102,6 +102,8 @@
     .authors{color:#1478b0;font-size:clamp(18px,1.65vw,22px);font-weight:450;line-height:1.55;text-wrap:balance}
     .authors span{display:inline-block}
     .authors span:not(:last-child):after{content:",";color:#405259}
+    .authors a{color:inherit;text-decoration:none}
+    .authors a:is(:hover,:focus-visible){color:#085b8b;text-decoration:underline}
     .authors sup{color:#2d4b4f;line-height:0}
     .affiliation{font-size:clamp(17px,1.55vw,20px);margin:6px 0 1px}
     .credits{font-size:15px;color:var(--sub)}
@@ -373,8 +375,8 @@
     <div class="intro">
       <h1>What Your Policy Cannot See:<span> Robot Data Curation via Observability Estimation</span></h1>
       <div class="authors">
-        <span>Tian Gao<sup>∗</sup></span> <span>Zhengxu Yan<sup>∗</sup></span> <span>Anubha Mahajan</span> <span>Rohan Tan Bhowmik</span>
-        <span>Joey Hejna</span> <span>Dorsa Sadigh</span> <span>Chelsea Finn</span>
+        <span><a href="https://skybhh19.github.io/" target="_blank" rel="noopener noreferrer">Tian Gao</a><sup>∗</sup></span> <span><a href="https://zhengxuyan.github.io/" target="_blank" rel="noopener noreferrer">Zhengxu Yan</a><sup>∗</sup></span> <span><a href="https://amahajan68.github.io/" target="_blank" rel="noopener noreferrer">Anubha Mahajan</a></span> <span><a href="https://rohan-tan-bhowmik.github.io/" target="_blank" rel="noopener noreferrer">Rohan Tan Bhowmik</a></span>
+        <span><a href="https://joeyhejna.com/" target="_blank" rel="noopener noreferrer">Joey Hejna</a></span> <span><a href="https://dorsa.fyi/" target="_blank" rel="noopener noreferrer">Dorsa Sadigh</a></span> <span><a href="https://ai.stanford.edu/~cbfinn/" target="_blank" rel="noopener noreferrer">Chelsea Finn</a></span>
       </div>
       <div class="affiliation">Stanford University</div>
       <div class="credits">∗ Equal contribution</div>
@@ -657,7 +659,25 @@
     </section>
     <section id="results">
       <h2>Main Results</h2>
-      <figure class="headline">
+      <div id="mean-results" aria-live="polite" aria-atomic="true"><figure class="headline" data-summary="40" hidden>
+        <figcaption><strong>+14.8 <small>percentage points</small></strong>
+        <p>Keeping the top <b>40%</b> of demonstrations raises average policy success from <b>44.8%</b> to <b>59.7%</b> across six tasks and both FOCUS variants.</p></figcaption>
+        <div class="means" style="--all:44.83333%">
+          <h3>Mean success across six tasks</h3><div class="mean-row m3">
+          <span>FOCUS-history</span><div class="mean-track"><i style="width:55.33333%"></i></div>
+          <b>55.3%</b><strong>+10.5 pp</strong>
+        </div><div class="mean-row m2">
+          <span>FOCUS-extra</span><div class="mean-track"><i style="width:64.00000%"></i></div>
+          <b>64.0%</b><strong>+19.2 pp</strong>
+        </div><div class="mean-row m0">
+          <span>All data</span><div class="mean-track"><i style="width:44.83333%"></i></div>
+          <b>44.8%</b><strong>Baseline</strong>
+        </div><div class="mean-row m1">
+          <span>DemInf</span><div class="mean-track"><i style="width:48.66667%"></i></div>
+          <b>48.7%</b><strong>+3.8 pp</strong>
+        </div>
+        </div>
+      </figure><figure class="headline" data-summary="60" >
         <figcaption><strong>+20.5 <small>percentage points</small></strong>
         <p>Keeping the top <b>60%</b> of demonstrations raises average policy success from <b>44.8%</b> to <b>65.3%</b> across six tasks and both FOCUS variants.</p></figcaption>
         <div class="means" style="--all:44.83333%">
@@ -675,12 +695,30 @@
           <b>43.3%</b><strong>−1.5 pp</strong>
         </div>
         </div>
-      </figure>
+      </figure><figure class="headline" data-summary="80" hidden>
+        <figcaption><strong>+7.3 <small>percentage points</small></strong>
+        <p>Keeping the top <b>80%</b> of demonstrations raises average policy success from <b>44.8%</b> to <b>52.2%</b> across six tasks and both FOCUS variants.</p></figcaption>
+        <div class="means" style="--all:44.83333%">
+          <h3>Mean success across six tasks</h3><div class="mean-row m3">
+          <span>FOCUS-history</span><div class="mean-track"><i style="width:56.00000%"></i></div>
+          <b>56.0%</b><strong>+11.2 pp</strong>
+        </div><div class="mean-row m2">
+          <span>FOCUS-extra</span><div class="mean-track"><i style="width:48.33333%"></i></div>
+          <b>48.3%</b><strong>+3.5 pp</strong>
+        </div><div class="mean-row m0">
+          <span>All data</span><div class="mean-track"><i style="width:44.83333%"></i></div>
+          <b>44.8%</b><strong>Baseline</strong>
+        </div><div class="mean-row m1">
+          <span>DemInf</span><div class="mean-track"><i style="width:49.50000%"></i></div>
+          <b>49.5%</b><strong>+4.7 pp</strong>
+        </div>
+        </div>
+      </figure></div>
       <figure class="breakdown">
         <div class="chart-tools">
           <div class="chart-heading"><h3>Policy success by task (%)</h3>
             <div class="rate-control">Data retained
-              <div role="group" aria-label="Data retained" class="rate-switch"><button type="button" data-rate="40" aria-pressed="false" aria-controls="task-plots">40%</button><button type="button" data-rate="60" aria-pressed="true" aria-controls="task-plots">60%</button><button type="button" data-rate="80" aria-pressed="false" aria-controls="task-plots">80%</button></div>
+              <div role="group" aria-label="Data retained" class="rate-switch"><button type="button" data-rate="40" aria-pressed="false" aria-controls="mean-results task-plots">40%</button><button type="button" data-rate="60" aria-pressed="true" aria-controls="mean-results task-plots">60%</button><button type="button" data-rate="80" aria-pressed="false" aria-controls="mean-results task-plots">80%</button></div>
             </div>
           </div>
           <div class="bar-legend"><span class="m0">All data</span><span class="m1">DemInf</span><span class="m6">QoQ</span><span class="m2">FOCUS-extra</span><span class="m3">FOCUS-history</span></div>
@@ -942,10 +980,11 @@ taskTabs('#rollout-tasks',0,i=>{
   $('#clips').innerHTML=colors.map((c,j)=>'<div><h4 style="--bar:'+c+'">'+methods[j]+'</h4>'+media(videos[key][j],title+' · '+methods[j])+'</div>').join('')
 })
 
-// The headline remains fixed at the paper's 60% result.
+// One selection controls the six-task summary and each task plot.
 const retentionButtons = $$('.rate-switch button')
 function showRetention(rate){
   for(const button of retentionButtons) pressed(button, button.dataset.rate===rate)
+  for(const summary of $$('#mean-results [data-summary]')) summary.hidden=summary.dataset.summary!==rate
   for(const area of $$('.bar-area')){
     for(const bar of area.querySelectorAll('.bar')){
       const value = Number(bar.dataset['v'+rate])
