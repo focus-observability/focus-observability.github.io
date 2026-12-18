@@ -325,13 +325,14 @@
       .animating .route .tip,.animating .train{animation:train var(--loop)}
       /* Reveal the entire right panel, including the title, at 10.4 s. */
       .animating .predict+.predict{--plot-delay:10.4s;animation:showRight var(--loop);animation-timing-function:step-end}
-      .animating .predict .rim{animation:cupTarget var(--loop)}
+      /* Reveal each key at the first frame of its curve, in both panels. */
+      .animating :is(.rim,.keys span:first-child,.plot .axes,.plot i){animation:policyView var(--loop);animation-timing-function:step-end}
       .animating .rim svg{animation:focusRim var(--loop)}
       .animating .line0{animation:predict var(--loop)}
       .animating .peaks circle{animation:markPeaks var(--loop)}
       .animating .distribution{animation:outcome var(--loop)}
       /* The Extra camera, its label and dashed legend appear together. */
-      .animating :is(.aux,.aux-head,.keys span+span){animation:extraView var(--loop)}
+      .animating :is(.aux,.aux-head,.keys span+span){animation:extraView var(--loop);animation-timing-function:step-end}
       .animating .line1{animation:compare var(--loop)}
       .animating .choice{animation:markChoice var(--loop)}
       .animating .verdict{animation:outcome var(--loop)}
@@ -339,7 +340,7 @@
       .animating .predict :is(.prediction *,.keys span,.distribution,.aux,.aux-head,.rim,.rim svg){animation-delay:var(--plot-delay,0s);animation-fill-mode:both}
       .animating:not(.running) *{animation-play-state:paused!important}
       /* On/off cues are discrete. Motion within each step stays continuous. */
-      .animating :is(.wrists .reveal,.decision,.route .tip,.train,.rim,.aux,.aux-head,.keys span+span,.verdict,.verdict strong,.distribution){
+      .animating :is(.wrists .reveal,.decision,.route .tip,.train,.verdict,.verdict strong,.distribution){
         animation-timing-function:step-end
       }
       @keyframes showWrist{0%{opacity:0}23%,100%{opacity:1}}
@@ -399,8 +400,11 @@
       @keyframes connect{0%,57%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
       @keyframes collect{0%,60%{stroke-dashoffset:1}64%,100%{stroke-dashoffset:0}}
       @keyframes train{0%{opacity:0}64%,100%{opacity:1}}
-      @keyframes cupTarget{0%{opacity:0}15%,100%{opacity:1}}
-      @keyframes predict{0%,15%{clip-path:inset(0 100% 0 0)}19%,100%{clip-path:inset(0)}}
+      @keyframes policyView{0%{opacity:0}15%,100%{opacity:1}}
+      @keyframes predict{
+        0%,15%{clip-path:inset(0 100% 0 0);animation-timing-function:linear}
+        19%,100%{clip-path:inset(0)}
+      }
       @keyframes markPeaks{
         0%,18%{transform:scale(0)}
         20%{transform:scale(1.3)}
