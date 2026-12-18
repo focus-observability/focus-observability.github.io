@@ -109,7 +109,7 @@
     .resources :is(a,button) svg{width:17px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
     .resources .code-soon:disabled{background:#e8edeb;color:#384645;cursor:default;opacity:1}
     .code-soon small{font-size:.82em;color:#51615f;border-left:1px solid #adbcb8;padding-left:8px}
-    #project:has(video){flex-basis:100%;margin-top:16px}
+    #project{max-width:960px;aspect-ratio:16/9;margin:clamp(20px,2.2vw,32px) auto 0;border-radius:8px;background:#fff}
     #project:has(.placeholder){flex-basis:100%;display:grid;justify-content:center}
     #project .placeholder{font-size:13px}
     #project .placeholder svg{width:16px}
@@ -729,8 +729,11 @@
         <a href="https://arxiv.org/abs/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 18M18 4 6 20M7 3l13 15"/></svg>arXiv</a>
         <a href="https://arxiv.org/pdf/2612.29411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper PDF</a>
         <button type="button" class="code-soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code <small>Coming soon</small></button>
-        <div id="project" hidden></div>
       </div>
+      <video id="project" width="1920" height="1080" autoplay muted playsinline controls preload="auto"
+             aria-label="FOCUS project overview" src="assets/focus-intro.mp4?v=25e25d7006">
+        <a href="assets/focus-intro.mp4?v=25e25d7006">Watch the FOCUS project overview</a>
+      </video>
     </div>
   </header>
   <main>
