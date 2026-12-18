@@ -46,17 +46,17 @@
     .copy p{color:#333a3e}
     figcaption,.note{font-size:15px;line-height:1.57;color:var(--sub);margin-top:15px}
     #walkthrough{width:min(100%,820px);margin:39px auto 0}
-    #walkthrough video{aspect-ratio:8/5}
+    .paper-figure video,#walkthrough video{aspect-ratio:8/5}
     #walkthrough figcaption{text-align:center;font-size:17px;color:var(--ink);text-wrap:pretty;max-width:720px}
     .player{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;max-width:690px}
     .player button{position:relative;padding:11px 4px;font-size:15px;color:var(--sub)}
     .player button[data-step]{flex:1;border-top:3px solid var(--line)}
-    .player button[data-step]::before{content:"";position:absolute;top:-3px;left:0;height:3px;width:var(--progress);background:var(--teal)}
+    .player button[data-step]::before{transition:width .2s linear;content:"";position:absolute;top:-3px;left:0;height:3px;width:var(--progress);background:var(--teal)}
     .player button[aria-pressed=true]{color:var(--teal);font-weight:660}
-    #play{background:#edf5f3;border-radius:50%;width:36px;height:36px;display:grid;place-content:center;color:var(--teal)}
-    #play svg{width:17px;fill:currentColor}
-    .paper-figure{margin:27px auto 20px}
-    .paired-image+.paired-image{display:none}
+    .player button:first-child{background:#edf5f3;border-radius:50%;width:36px;height:36px;display:grid;place-content:center;color:var(--teal)}
+    .player button:first-child svg{width:17px;fill:currentColor}
+    .paper-figure{width:min(100%,820px);margin:31px auto 23px;scroll-margin-top:18px}
+    .figure-links{display:block;margin-top:5px}
     .equation{font:22px Georgia,serif;text-align:center;margin:20px auto}
     .switch{display:flex;justify-content:center;background:#eef2f1;width:fit-content;max-width:100%;margin:18px auto;padding:4px;border-radius:11px;gap:2px}
     .switch button{border-radius:8px;color:var(--sub)}
@@ -131,10 +131,6 @@
       #walkthrough figcaption{font-size:15px}
       .player{gap:5px;margin-top:7px}
       .player button{font-size:13px}
-      .paired-image,.paired-image+.paired-image{display:block;overflow:hidden}
-      .paired-image img{width:206.7%;max-width:none}
-      .paired-image+.paired-image img{transform:translateX(-51.62%)}
-      .paired-image+.paired-image{margin-top:16px}
       .gallery{grid-template-columns:38px repeat(3,1fr);font-size:14px;gap:5px}
       .gallery small{font-size:11px}
       .gallery b{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center}
@@ -200,12 +196,15 @@
         <h2>Approach</h2>
         <p>Can an extra observation help explain the demonstrator’s action? We fit two models to the same demonstrations. One predicts the action from the current observation. The other also receives an auxiliary observation.</p>
       </div>
-      <figure class="paper-figure">
-        <a class="method-pair" href="assets/action-predictions.webp" target="_blank" rel="noopener" title="Open full figure">
-          <span class="paired-image"><img src="assets/action-predictions.webp" width="2520" height="964" loading="lazy" alt="When the cup opening is visible, the two predicted action distributions agree. When it is hidden, the extra view changes the prediction."></span>
-          <span class="paired-image" aria-hidden="true"><img src="assets/action-predictions.webp" width="2520" height="964" loading="lazy" alt=""></span>
-        </a>
-        <figcaption><b>Figure 2.</b> When the cup opening is visible, an extra camera barely changes the predicted action. When the opening is hidden, the extra view helps resolve the ambiguity.</figcaption>
+      <figure id="method-animation" class="paper-figure">
+        <video id="prediction" width="1440" height="900" muted loop playsinline preload="metadata" poster="assets/method-preview.webp" src="assets/method.mp4" aria-describedby="prediction-caption" controls></video>
+        <div class="player" role="group" aria-label="Figure 2 controls">
+          <button id="play-method" aria-label="Play Figure 2"></button>
+          <button data-step="0" aria-pressed="true">Visible</button>
+          <button data-step="1" aria-pressed="false">Occluded</button>
+          <button data-step="2" aria-pressed="false">Scoring</button>
+        </div>
+        <figcaption id="prediction-caption"><b>Figure 2.</b> The curves illustrate action predictions with the policy views alone (solid) and with an extra camera (dashed). The extra view makes little difference when the cup opening is visible but resolves the ambiguity when it is hidden.<span class="figure-links"><a href="assets/method.mp4" target="_blank" rel="noopener">Open animation ↗</a> · <a href="assets/action-predictions.webp" target="_blank" rel="noopener">View static figure ↗</a></span></figcaption>
       </figure>
       <div class="copy">
         <p>At each time step, FOCUS scores the observation using the negative KL divergence between the two action distributions. The expected score equals the negative conditional mutual information.</p>
@@ -287,45 +286,52 @@ const methods = ['All Data','DemInf','FOCUS-extra','FOCUS-history','Random','Hum
 const colors = ['#96a4ae','#967bb7','#e89843','#148879']
 const rates = {"80":[[50,49,33,46,40,57,35],[49,48,72,70,35,74,48],[35,65,40,45,30,35,null],[60,60,55,60,55,75,null],[60,70,80,75,55,80,null],[15,5,10,40,0,50,null]],"60":[[50,30,35,54,26,53,34],[49,60,82,78,62,75,40],[35,35,85,80,20,70,null],[60,60,65,65,55,75,null],[60,65,90,80,50,85,null],[15,10,15,55,5,40,null]],"40":[[50,23,56,36,27,62,27],[49,69,98,81,51,84,54],[35,30,90,75,15,100,null],[60,70,50,55,55,85,null],[60,80,75,65,65,90,null],[15,20,15,20,0,25,null]]}
 const pressed = (el,on) => el.setAttribute('aria-pressed',String(on))
-const story = $('#story'), play = $('#play')
-const steps = $$('[data-step]')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-let auto = !motion.matches
-story.controls = false
-function updatePlayer(){
-  play.setAttribute('aria-label',story.paused?'Play animation':'Pause animation')
-  play.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(story.paused?'M5 2L18 10L5 18Z':'M4 3h4v14H4zM12 3h4v14h-4z')+'"/></svg>'
-  steps.forEach((b,i)=>{
-    const offset = story.currentTime/6-i
-    b.style.setProperty('--progress',Math.max(0,Math.min(1,offset))*100+'%')
-    pressed(b,offset>=0 && offset<1)
-  })
-}
-for (const e of ['play','pause','timeupdate','seeked']) story.addEventListener(e,updatePlayer)
-updatePlayer()
-const start = () => story.play().catch(updatePlayer)
-play.onclick = () => {auto=story.paused; if(auto) start(); else story.pause()}
-let seekableMovie
-async function seek(time){
-  if(story.seekable.length && story.seekable.end(0)>=time){
-    story.currentTime=time
-    return
+function bindPlayer(figure,label){
+  const story=figure.querySelector('video')
+  const play=figure.querySelector('.player button')
+  const steps=[...figure.querySelectorAll('[data-step]')]
+  let auto = !motion.matches
+  story.controls = false
+  function updatePlayer(){
+    play.setAttribute('aria-label',(story.paused?'Play ':'Pause ')+label)
+    play.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(story.paused?'M5 2L18 10L5 18Z':'M4 3h4v14H4zM12 3h4v14h-4z')+'"/></svg>'
+    steps.forEach((b,i)=>{
+      const offset = story.currentTime/6-i
+      b.style.setProperty('--progress',Math.max(0,Math.min(1,offset))*100+'%')
+      pressed(b,offset>=0 && offset<1)
+    })
   }
-  // A server without range requests can report a seekable interval of zero.
-  if(!seekableMovie) seekableMovie=fetch(story.src).then(r=>r.blob()).then(URL.createObjectURL)
-  try{
-    const url=await seekableMovie
-    if(story.src!==url)story.src=url
-    story.currentTime=time
-    if(auto)start()
-  }catch{story.controls=true}
+  for (const e of ['play','pause','timeupdate','seeked']) story.addEventListener(e,updatePlayer)
+  updatePlayer()
+  const start = () => story.play().catch(updatePlayer)
+  play.onclick = () => {auto=story.paused; if(auto) start(); else story.pause()}
+  let seekableMovie
+  async function seek(time){
+    if(story.seekable.length && story.seekable.end(0)>=time){
+      story.currentTime=time
+      return
+    }
+    // A server without range requests can report a seekable interval of zero.
+    if(!seekableMovie) seekableMovie=fetch(story.src).then(r=>r.blob()).then(URL.createObjectURL)
+    try{
+      const url=await seekableMovie
+      if(story.src!==url)story.src=url
+      story.currentTime=time
+      if(auto && visible)start()
+    }catch{story.controls=true}
+  }
+  steps.forEach((b,i)=>b.onclick=()=>seek(i*6+(story.paused?5:.32)))
+  let visible=false
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.32
+    if(!visible) story.pause()
+    else if(auto) start()
+  },{threshold:.32}).observe(story)
+  motion.addEventListener('change',()=>{auto=false;story.pause()})
 }
-steps.forEach((b,i)=>b.onclick=()=>seek(i*6+(story.paused?5:.32)))
-new IntersectionObserver(([entry])=>{
-  if(entry.intersectionRatio<.32) story.pause()
-  else if(auto) start()
-},{threshold:.32}).observe(story)
-motion.addEventListener('change',()=>{auto=false;story.pause()})
+bindPlayer($('#walkthrough'),'animation')
+bindPlayer($('#method-animation'),'Figure 2')
 
 function taskTabs(id,initial,change){
   const container = $(id)
